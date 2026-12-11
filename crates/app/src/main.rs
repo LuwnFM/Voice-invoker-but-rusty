@@ -8,12 +8,13 @@ fn main() -> io::Result<()> {
     let mut parser = Interpreter::default();
     while let Some(arg) = args.next() {
         match arg.to_str() {
-            Some("--check-words") => {
-                let path = PathBuf::from(args.next().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected words.txt path"))?);
+            Some("--check-words" | "--check-graph") => {
+                let path = PathBuf::from(args.next().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected word table or graph path"))?);
                 if args.next().is_some() {
                     return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument"));
                 }
-                let words = Vocabulary::read(File::open(path)?)?;
+                let file = File::open(path)?;
+                let words = if arg == "--check-graph" { Vocabulary::read_graph(file)? } else { Vocabulary::read(file)? };
                 let missing = words.missing_required();
                 println!("Vocabulary: {} entries; wake word Ada: {}", words.len(), words.contains("ада"));
                 println!("Missing required words: {}", missing.len());
