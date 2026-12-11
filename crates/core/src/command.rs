@@ -28,6 +28,7 @@ pub enum Target {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Command {
     Cast { ability: &'static str, target: Target },
+    NamedAbility { hero: &'static str, ability: &'static str, target: Target },
     Prepare { ability: &'static str },
     Move { target: Target },
     Stop,
@@ -62,6 +63,7 @@ pub struct Interpreter {
     pub grid_size: u8,
     pub expanded_model: bool,
     pub hero_spells: &'static [Spell],
+    pub selected_hero: Option<&'static str>,
 }
 
 impl Default for Interpreter {
@@ -71,6 +73,7 @@ impl Default for Interpreter {
             grid_size: 3,
             expanded_model: true,
             hero_spells: SPELLS,
+            selected_hero: None,
         }
     }
 }
@@ -126,6 +129,14 @@ fn number(words: &[&str]) -> Option<(u8, usize)> {
 }
 
 impl Interpreter {
+    /// Resolve against the pinned catalog; unknown selections leave the old state untouched.
+    pub fn select_hero(&mut self, value: &str) -> bool {
+        let Some(hero) = crate::hero_alias::hero_id(value) else { return false; };
+        self.selected_hero = Some(hero);
+        self.hero_spells = if hero == "npc_dota_hero_invoker" { SPELLS } else { &[] };
+        true
+    }
+
     pub(crate) fn target(&self, words: &[&str]) -> Result<Target, ParseError> {
         if words.is_empty() {
             return Ok(Target::CurrentCursor);
@@ -183,6 +194,19 @@ impl Interpreter {
         }
         if let Some(result) = universal::parse(self, &words) {
             return result;
+        }
+        if words.first() == Some(&"примени") {
+            let hero = self.selected_hero.ok_or(ParseError::UnknownCommand)?;
+            let rest = &words[1..];
+            let mut matched = None;
+            for alias in crate::hero_alias::for_hero(hero) {
+                let tokens: Vec<_> = alias.phrase.split_whitespace().collect();
+                if rest.starts_with(&tokens) && matched.as_ref().is_none_or(|(_, len)| tokens.len() > *len) {
+                    matched = Some((alias.ability, tokens.len()));
+                }
+            }
+            let (ability, used) = matched.ok_or(ParseError::UnknownCommand)?;
+            return Ok(Command::NamedAbility { hero, ability, target: self.target(&rest[used..])? });
         }
         let mut prepare = false;
         for prefix in PREPARE_PREFIXES {
@@ -318,5 +342,29 @@ mod tests {
                 target: Target::Grid { size: 3, cells: [6, 2, 0], depth: 2 },
             })
         );
+    }
+}
+
+#[cfg(test)]
+mod hero_tests {
+    use super::*;
+    #[test]
+    fn hero_scope_requires_explicit_verb_and_does_not_infer_slots() {
+        let mut p = Interpreter { address: AddressMode::Required, ..Interpreter::default() };
+        assert!(p.select_hero("pudge"));
+        assert_eq!(p.parse_final("ада примени хук шесть"), Ok(Command::NamedAbility {
+            hero: "npc_dota_hero_pudge", ability: "pudge_meat_hook",
+            target: Target::Grid { size: 3, cells: [6, 0, 0], depth: 1 }
+        }));
+        assert!(p.parse_final("ада хук").is_err());
+        assert!(p.parse_final("ада метеор").is_err());
+        assert!(p.parse_final("ада примени хук потом").is_err());
+        assert!(p.parse_final("ада не примени хук").is_err());
+        assert!(p.select_hero("lion"));
+        assert!(p.parse_final("ада примени хук").is_err());
+        assert!(matches!(p.parse_final("ада примени хекс"), Ok(Command::NamedAbility { ability: "lion_voodoo", .. })));
+        assert!(!p.select_hero("unknown"));
+        assert!(p.select_hero("invoker"));
+        assert!(matches!(p.parse_final("ада метеор"), Ok(Command::Cast { .. })));
     }
 }

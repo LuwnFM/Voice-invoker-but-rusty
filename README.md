@@ -47,3 +47,7 @@ cargo run -p ada
 Экспериментальная ограниченная грамматика: `grammar-smoke` / `grammar-mic` в native probe. Словарь проверяется через native Vosk, фразы с отсутствующими словами пропускаются целиком. Обычный режим остаётся по умолчанию.
 
 Офлайн-тест: `wav` / `grammar-wav` с одной PCM16 WAV-записью. Вывод времени загрузки, декодирования, RTF и решений парсера. Это не замер задержки реального микрофона.
+
+### Герои
+
+`cargo run -p ada -- --hero pudge --required-address` — «Ада примени хук шесть». `--hero lion` — «Ада примени хекс». Native probe accepts trailing `--hero pudge` in mic, wav and smoke modes. 215 original manually curated spoken aliases for 39 heroes, tied to pinned IDs; not official localization or acoustic validation. Named abilities are intents, not a guarantee of cast availability, target mode or slot. Other heroes retain universal numbered slots. Legacy Invoker phrases remain unchanged. No automatic hero detection yet.

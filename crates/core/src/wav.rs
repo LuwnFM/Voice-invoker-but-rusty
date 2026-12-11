@@ -35,10 +35,15 @@ pub fn read(reader: impl Read) -> io::Result<MonoWav> {
         let padded = n.checked_add(n % 2).ok_or_else(|| invalid("chunk overflow"))?;
         let (payload, rest) = chunks[8..].split_at_checked(padded).ok_or_else(|| invalid("truncated payload"))?;
         let payload = &payload[..n];
-        match name {
-            b"fmt " => { if fmt.replace(payload).is_some() { return Err(invalid("duplicate fmt")); } }
-            b"data" => { if pcm.replace(payload).is_some() { return Err(invalid("duplicate data")); } }
-            _ => {}
+        let slot = match name {
+            b"fmt " => Some(&mut fmt),
+            b"data" => Some(&mut pcm),
+            _ => None,
+        };
+        if let Some(slot) = slot {
+            if slot.replace(payload).is_some() {
+                return Err(invalid("duplicate fmt or data"));
+            }
         }
         chunks = rest;
     }

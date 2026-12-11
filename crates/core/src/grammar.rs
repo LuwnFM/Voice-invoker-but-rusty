@@ -33,6 +33,15 @@ pub fn candidates(parser: &Interpreter) -> BTreeSet<String> {
             }
         }
     }
+    if let Some(hero) = parser.selected_hero {
+        for alias in crate::hero_alias::for_hero(hero) {
+            bodies.insert(format!("примени {}", alias.phrase));
+            bodies.insert(format!("примени {} по взгляду", alias.phrase));
+            for target in NUMBERS {
+                bodies.insert(format!("примени {} {target}", alias.phrase));
+            }
+        }
+    }
     for prefix in ["способность", "предмет"] {
         for number in &NUMBERS[..6] {
             bodies.insert(format!("{prefix} {number}"));

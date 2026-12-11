@@ -11,3 +11,4 @@ pub mod game_catalog;
 pub mod knowledge;
 pub mod grammar;
 pub mod wav;
+pub mod hero_alias;

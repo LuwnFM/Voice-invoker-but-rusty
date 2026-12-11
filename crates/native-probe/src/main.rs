@@ -12,11 +12,13 @@ struct Diagnostics {
 }
 
 impl Diagnostics {
-    fn new() -> Self {
-        Self {
-            parser: Interpreter { address: AddressMode::Required, ..Interpreter::default() },
+    fn new(hero: Option<&str>) -> Result<Self, Box<dyn Error>> {
+        let mut parser = Interpreter { address: AddressMode::Required, ..Interpreter::default() };
+        if hero.is_some_and(|id| !parser.select_hero(id)) { return Err("unknown hero ID".into()); }
+        Ok(Self {
+            parser,
             gate: FinalGate::default(),
-        }
+        })
     }
 
     fn observe(&mut self, event: &Transcript) -> Decision {
@@ -43,8 +45,8 @@ impl Diagnostics {
     }
 }
 
-fn smoke(library: &Path, model: &Path, grammar: bool) -> Result<(), Box<dyn Error>> {
-    let mut diagnostics = Diagnostics::new();
+fn smoke(library: &Path, model: &Path, grammar: bool, hero: Option<&str>) -> Result<(), Box<dyn Error>> {
+    let mut diagnostics = Diagnostics::new(hero)?;
     let mut engine = if grammar { NativeVosk::open_mode(library, model, 48_000, Some(&diagnostics.parser)) } else { NativeVosk::open(library, model, 48_000) }.map_err(|e| format!("{e:?}"))?;
     let block = [0_i16; 960];
     for _ in 0..50 { diagnostics.feed(&mut engine, &block)?; }
@@ -85,7 +87,7 @@ fn capture<T: cpal::SizedSample + Copy>(
     }
 }
 
-fn microphone(library: &Path, model: &Path, seconds: u64, grammar: bool) -> Result<(), Box<dyn Error>> {
+fn microphone(library: &Path, model: &Path, seconds: u64, grammar: bool, hero: Option<&str>) -> Result<(), Box<dyn Error>> {
     if !(1..=120).contains(&seconds) { return Err("duration must be 1..120 seconds".into()); }
     let host = cpal::default_host();
     let device = host.default_input_device().ok_or("no default microphone")?;
@@ -94,7 +96,7 @@ fn microphone(library: &Path, model: &Path, seconds: u64, grammar: bool) -> Resu
     let channels = format.channels();
     let rate = format.sample_rate();
     println!("Input: {} Hz, {} channels, {:?}", rate, channels, config.sample_format());
-    let mut diagnostics = Diagnostics::new();
+    let mut diagnostics = Diagnostics::new(hero)?;
     let mut engine = if grammar { NativeVosk::open_mode(library, model, rate, Some(&diagnostics.parser)) } else { NativeVosk::open(library, model, rate) }.map_err(|e| format!("{e:?}"))?;
     let (mut producer, mut consumer) = RingBuffer::new(rate as usize * 2);
     let failed = Arc::new(AtomicBool::new(false));
@@ -142,9 +144,9 @@ fn microphone(library: &Path, model: &Path, seconds: u64, grammar: bool) -> Resu
     diagnostics.finish(&mut engine)
 }
 
-fn offline(library: &Path, model: &Path, file: &Path, grammar: bool) -> Result<(), Box<dyn Error>> {
+fn offline(library: &Path, model: &Path, file: &Path, grammar: bool, hero: Option<&str>) -> Result<(), Box<dyn Error>> {
     let wav = ada_core::wav::read(std::fs::File::open(file)?)?;
-    let mut diagnostics = Diagnostics::new();
+    let mut diagnostics = Diagnostics::new(hero)?;
     let start = Instant::now();
     let mut engine = if grammar { NativeVosk::open_mode(library, model, wav.rate, Some(&diagnostics.parser)) } else { NativeVosk::open(library, model, wav.rate) }.map_err(|e| format!("{e:?}"))?;
     let load = start.elapsed();
@@ -161,14 +163,19 @@ fn offline(library: &Path, model: &Path, file: &Path, grammar: bool) -> Result<(
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
-    let args: Vec<_> = std::env::args_os().skip(1).collect();
-    if args.len() < 3 { return Err("usage: ada-native-probe smoke|grammar-smoke|mic|grammar-mic|wav|grammar-wav <trusted-libvosk> <model-dir> [seconds|file.wav]".into()); }
+    let mut args: Vec<_> = std::env::args_os().skip(1).collect();
+    let hero = if args.len() >= 2 && args[args.len()-2] == "--hero" {
+        let value = args.pop().unwrap().into_string().map_err(|_| "invalid hero ID")?;
+        args.pop();
+        Some(value)
+    } else { None };
+    if args.len() < 3 { return Err("usage: ada-native-probe smoke|grammar-smoke|mic|grammar-mic|wav|grammar-wav <trusted-libvosk> <model-dir> [seconds|file.wav] [--hero ID]".into()); }
     let library = Path::new(&args[1]);
     let model = Path::new(&args[2]);
     match args[0].to_str() {
-        Some(mode @ ("smoke" | "grammar-smoke")) if args.len() == 3 => smoke(library, model, mode == "grammar-smoke"),
-        Some(mode @ ("mic" | "grammar-mic")) if args.len() == 4 => microphone(library, model, args[3].to_str().ok_or("invalid duration")?.parse()?, mode == "grammar-mic"),
-        Some(mode @ ("wav" | "grammar-wav")) if args.len() == 4 => offline(library, model, Path::new(&args[3]), mode == "grammar-wav"),
+        Some(mode @ ("smoke" | "grammar-smoke")) if args.len() == 3 => smoke(library, model, mode == "grammar-smoke", hero.as_deref()),
+        Some(mode @ ("mic" | "grammar-mic")) if args.len() == 4 => microphone(library, model, args[3].to_str().ok_or("invalid duration")?.parse()?, mode == "grammar-mic", hero.as_deref()),
+        Some(mode @ ("wav" | "grammar-wav")) if args.len() == 4 => offline(library, model, Path::new(&args[3]), mode == "grammar-wav", hero.as_deref()),
         _ => Err("invalid mode or arguments".into()),
     }
 }
@@ -180,7 +187,7 @@ mod tests {
 
     #[test]
     fn native_diagnostics_gates_transcripts_without_dispatch() {
-        let mut d = Diagnostics::new();
+        let mut d = Diagnostics::new(None).unwrap();
         let event = |utterance, kind, text: &str| Transcript { utterance, kind, text: text.into() };
         assert_eq!(d.observe(&event(1, TranscriptKind::Partial, "ада выбери куру")), Decision::Preview);
         assert_eq!(d.observe(&event(1, TranscriptKind::Final, "ада выбери куру")), Decision::Accepted(Command::SelectCourier));
