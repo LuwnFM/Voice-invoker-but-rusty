@@ -11,3 +11,5 @@ External sources for later evaluation/import:
 - https://dota2luckycase.com/ru/blog/community/memy-dota-2 — meme vocabulary reference, not a corpus license.
 
 Future import: require source/license, explicit user permission for private data, remove IDs, names of private persons, contact details, toxicity labels and sensitive personal info. Keep copyrighted material out of committed datasets unless rights allow. External model tools optional, no training or download at app startup.
+
+`glossary.tsv` is a compact UTF-8 snapshot of glossary.jsonl for native read-only lookup in Rust. Keep both in sync with knowledge-qa.jsonl. CLI `--meaning` never enters the command pipeline.

@@ -178,13 +178,13 @@
 {"id":"ru-0178","category":"heroes","term":"эзалор","definition":"Keeper of the Light.","source":"original_curated_seed","actionable":false}
 {"id":"ru-0179","category":"heroes","term":"котл","definition":"Keeper of the Light.","source":"original_curated_seed","actionable":false}
 {"id":"ru-0180","category":"heroes","term":"дазл","definition":"Dazzle.","source":"original_curated_seed","actionable":false}
-{"id":"ru-0181","category":"heroes","term":"шейд","definition":"Неоднозначный разговорный термин; требует уточнения.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0181","category":"play","term":"пинг","definition":"Сигнал на карте или задержка сетевого соединения, в зависимости от контекста.","source":"original_curated_seed","actionable":false}
 {"id":"ru-0182","category":"culture","term":"322","definition":"Мем о договорном матче, часто ироничное обозначение подозрительной ошибки. Не доказательство нарушения.","source":"original_curated_seed","actionable":false}
 {"id":"ru-0183","category":"culture","term":"гг","definition":"Good game, сообщение о завершении или оценке игры.","source":"original_curated_seed","actionable":false}
 {"id":"ru-0184","category":"culture","term":"гг изи","definition":"Ироничная или провокационная оценка лёгкой победы.","source":"original_curated_seed","actionable":false}
 {"id":"ru-0185","category":"culture","term":"изи катка","definition":"Разговорная оценка лёгкой игры, часто сарказм.","source":"original_curated_seed","actionable":false}
 {"id":"ru-0186","category":"culture","term":"папич","definition":"Прозвище известного русскоязычного стримера; не игровой приказ.","source":"original_curated_seed","actionable":false}
-{"id":"ru-0187","category":"culture","term":"рампага","definition":"Разговорное обозначение Rampage, серии убийств пяти противников.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0187","category":"culture","term":"рампага","definition":"Разговорное обозначение Rampage, серии из пяти убийств за ограниченное время.","source":"original_curated_seed","actionable":false}
 {"id":"ru-0188","category":"culture","term":"ульт в молоко","definition":"Шутка о способности, которая не попала в цель.","source":"original_curated_seed","actionable":false}
 {"id":"ru-0189","category":"culture","term":"пудж пятёрка","definition":"Может описывать необычный выбор героя на позицию пять или служить шуткой.","source":"original_curated_seed","actionable":false}
 {"id":"ru-0190","category":"culture","term":"пудж на миде","definition":"Обсуждение выбора Pudge на центральную линию, не команда.","source":"original_curated_seed","actionable":false}

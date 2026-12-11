@@ -1,5 +1,5 @@
 //! Hero-independent text commands. Intents only; no OS input.
-use crate::command::{Command, Interpreter, ParseError, Target};
+use crate::command::{Command, Interpreter, ParseError};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Direction { Up, Down, Left, Right }
@@ -64,7 +64,7 @@ pub fn parse(parser: &Interpreter, words: &[&str]) -> Option<Result<Command, Par
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::command::AddressMode;
+    use crate::command::{AddressMode, Target};
 
     #[test]
     fn universal_works_without_any_hero_module() {

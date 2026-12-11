@@ -8,3 +8,4 @@ pub mod speech;
 pub mod vocabulary;
 pub mod universal;
 pub mod game_catalog;
+pub mod knowledge;

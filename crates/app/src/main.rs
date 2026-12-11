@@ -23,6 +23,21 @@ fn main() -> io::Result<()> {
                 }
                 return Ok(());
             }
+            Some("--meaning") => {
+                let term = args.next().and_then(|v| v.into_string().ok())
+                    .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected term"))?;
+                if args.next().is_some() {
+                    return Err(io::Error::new(io::ErrorKind::InvalidInput, "quote multiword terms"));
+                }
+                let results = ada_core::knowledge::lookup(&term);
+                if results.is_empty() {
+                    println!("No definition found.");
+                }
+                for entry in results {
+                    println!("{} [{}]: {}", entry.term, entry.category, entry.explanation);
+                }
+                return Ok(());
+            }
             Some("--catalog") => {
                 if args.next().is_some() {
                     return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument"));
