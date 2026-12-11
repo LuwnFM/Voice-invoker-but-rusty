@@ -76,3 +76,5 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [x] V2 per-hero vocabulary audit across all legacy and named aliases; CI reports missing words and phrases without modifying model or claiming acoustic recognition.
 
 - [x] Integrated optional GSI microphone diagnostics: shared local receiver, context revisions, reuse acoustic model when replacing decoder, discard old PCM and partials. No game input; real device/GSI validation pending.
+
+- [x] Read-only Win32 foreground/process/client-pixel/DPI probe and explicit F8/Mouse4/Mouse5 PTT transition diagnostics. No native dispatch, focus/chat/permissions real-world validation pending.

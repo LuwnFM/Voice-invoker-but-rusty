@@ -59,3 +59,5 @@ Russian spoken aliases seed expanded to 600 manually curated aliases for 468 abi
 `cargo run -p ada -- --audit-hero-graph model-Gr.fst` — аудит точного словарного покрытия 743 алиасов по каждому герою. Отчёт CI включает отсутствующие слова; не проверяет акустику или целые команды с префиксом.
 
 GSI + микрофон: native probe `grammar-mic <lib> <model> 120 --gsi-port 53000` (или `mic`). При изменении героя заменяется декодер без повторной загрузки акустической модели, старые фразы отбрасываются; только диагностика.
+
+Windows diagnostic: `ada-native-probe window-probe 30 mouse4` (or `f8`, `mouse5`). Reports Dota foreground client rectangle, DPI, grid center, PTT transitions. No simulated keystrokes or mouse movement.

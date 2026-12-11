@@ -22,3 +22,5 @@ Restart Dota if needed. No automatic editing of game settings. Receiver expires 
 References: https://github.com/xzion/dota2-gsi ; https://github.com/Daniel-EST/dota2gsipy ; https://docs.rs/dota-gsi/latest/dota/index.html .
 
 Integrated mode: `grammar-mic <lib> <model> 120 --gsi-port 53000` (or `mic` for unrestricted decoding), token from environment as before. No simultaneous manual `--hero`. On any context revision the old decoder and pending audio are discarded, a replacement decoder is built against the same loaded model, and the final gate is reset. While state is unavailable no speech is interpreted. Diagnostics only. Real GSI/physical mic validation pending.
+
+The Windows diagnostic independently checks foreground process and geometry; GSI alone cannot establish focus or chat visibility. Neither is currently a permission to emit input.
