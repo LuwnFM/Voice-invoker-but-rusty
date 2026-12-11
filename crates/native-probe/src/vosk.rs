@@ -100,6 +100,18 @@ impl NativeVosk {
         // SAFETY: valid NUL-terminated path, owned model and recognizer handles.
         let model = NonNull::new(unsafe { (api.model_new)(path.as_ptr()) })
             .ok_or(SpeechError::ModelUnavailable)?;
+        let result = Self::create_recognizer(&api, model, rate, parser);
+        let recognizer = match result {
+            Ok(handle) => handle,
+            Err(error) => {
+                unsafe { (api.model_free)(model.as_ptr()) };
+                return Err(error);
+            }
+        };
+        Ok(Self { api, model, recognizer, rate, utterance: 1, finished: false, grammar_capable })
+    }
+
+    fn create_recognizer(api: &Api, model: NonNull<c_void>, rate: u32, parser: Option<&Interpreter>) -> Result<NonNull<c_void>, SpeechError> {
         // Build and validate the grammar before entering the native constructor.
         let result = (|| -> Result<*mut c_void, SpeechError> {
             if let Some(parser) = parser {
@@ -121,14 +133,21 @@ impl NativeVosk {
                 Ok(unsafe { (api.recognizer_new)(model.as_ptr(), rate as f32) })
             }
         })();
-        let recognizer = match result.and_then(|ptr| NonNull::new(ptr).ok_or_else(|| backend("recognizer creation failed"))) {
-            Ok(handle) => handle,
-            Err(error) => {
-                unsafe { (api.model_free)(model.as_ptr()) };
-                return Err(error);
-            }
-        };
-        Ok(Self { api, model, recognizer, rate, utterance: 1, finished: false, grammar_capable })
+        result.and_then(|ptr| NonNull::new(ptr).ok_or_else(|| backend("recognizer creation failed")))
+    }
+
+    /// Build a replacement before freeing the previous decoder. The acoustic model is shared.
+    /// Caller must discard buffered audio and never finalize the old stream.
+    pub fn replace_decoder(&mut self, parser: Option<&Interpreter>) -> Result<(), SpeechError> {
+        if parser.is_some() && !self.grammar_capable { return Err(backend("dynamic graph unavailable")); }
+        let next_id = self.utterance.checked_add(1).ok_or_else(|| backend("utterance counter exhausted"))?;
+        let next = Self::create_recognizer(&self.api, self.model, self.rate, parser)?;
+        // SAFETY: replacement was successfully created, old handle is uniquely owned.
+        unsafe { (self.api.recognizer_free)(self.recognizer.as_ptr()) };
+        self.recognizer = next;
+        self.utterance = next_id;
+        self.finished = false;
+        Ok(())
     }
 
     fn emit(&mut self, kind: TranscriptKind, function: ResultFn) -> Result<Vec<Transcript>, SpeechError> {

@@ -22,6 +22,13 @@ impl Diagnostics {
         })
     }
 
+    fn set_gsi(&mut self, state: gsi::State) {
+        self.parser.selected_hero = None;
+        self.parser.hero_spells = &[];
+        if let gsi::State::Hero(id) = state { self.parser.select_hero(id); }
+        self.gate.reset();
+    }
+
     fn observe(&mut self, event: &Transcript) -> Decision {
         self.gate.read(&self.parser, event)
     }
@@ -55,6 +62,11 @@ fn smoke(library: &Path, model: &Path, grammar: bool, hero: Option<&str>) -> Res
     engine.reset().map_err(|e| format!("{e:?}"))?;
     diagnostics.feed(&mut engine, &block)?;
     diagnostics.finish(&mut engine)?;
+    diagnostics.set_gsi(gsi::State::Hero("npc_dota_hero_pudge"));
+    engine.replace_decoder(grammar.then_some(&diagnostics.parser)).map_err(|e| format!("{e:?}"))?;
+    diagnostics.feed(&mut engine, &block)?;
+    diagnostics.finish(&mut engine)?;
+    engine.replace_decoder(None).map_err(|e| format!("{e:?}"))?;
     println!("NATIVE_VOSK_SMOKE_OK");
     Ok(())
 }
@@ -113,8 +125,17 @@ fn choose_device(host: &cpal::Host, requested: Option<&str>) -> Result<cpal::Dev
     Ok(device)
 }
 
-fn microphone(library: &Path, model: &Path, seconds: u64, grammar: bool, hero: Option<&str>, requested: Option<&str>) -> Result<(), Box<dyn Error>> {
+struct MicOptions<'a> {
+    grammar: bool,
+    hero: Option<&'a str>,
+    requested: Option<&'a str>,
+    gsi_port: Option<u16>,
+}
+
+fn microphone(library: &Path, model: &Path, seconds: u64, options: MicOptions<'_>) -> Result<(), Box<dyn Error>> {
     if !(1..=120).contains(&seconds) { return Err("duration must be 1..120 seconds".into()); }
+    let MicOptions { grammar, hero, requested, gsi_port } = options;
+    if gsi_port.is_some() && hero.is_some() { return Err("manual hero and GSI are mutually exclusive".into()); }
     let host = cpal::default_host();
     let device = choose_device(&host, requested)?;
     println!("Device: {:?}", device.name()?);
@@ -124,7 +145,12 @@ fn microphone(library: &Path, model: &Path, seconds: u64, grammar: bool, hero: O
     let rate = format.sample_rate();
     println!("Input: {} Hz, {} channels, {:?}", rate, channels, config.sample_format());
     let mut diagnostics = Diagnostics::new(hero)?;
+    if gsi_port.is_some() { diagnostics.set_gsi(gsi::State::Unavailable); }
     let mut engine = if grammar { NativeVosk::open_mode(library, model, rate, Some(&diagnostics.parser)) } else { NativeVosk::open(library, model, rate) }.map_err(|e| format!("{e:?}"))?;
+    let session = gsi_port.map(|port| -> Result<_, Box<dyn Error>> {
+        Ok(gsi::Session::start(port, seconds + 5, std::env::var("ADA_GSI_TOKEN")?)?)
+    }).transpose()?;
+    let mut active = (gsi::State::Unavailable, 0);
     let (mut producer, mut consumer) = RingBuffer::new(rate as usize * 2);
     let failed = Arc::new(AtomicBool::new(false));
     let failure = failed.clone();
@@ -146,10 +172,31 @@ fn microphone(library: &Path, model: &Path, seconds: u64, grammar: bool, hero: O
         if failed.load(Ordering::Acquire) {
             return Err("audio device failure, non-finite data or ring overflow; stream invalidated".into());
         }
+        if let Some(session) = &session {
+            let snapshot = session.snapshot()?;
+            if snapshot != active {
+                block.clear();
+                diagnostics.set_gsi(snapshot.0);
+                engine.replace_decoder(grammar.then_some(&diagnostics.parser)).map_err(|e| format!("{e:?}"))?;
+                // Drop pending old-context PCM, including audio accumulated during rebuild.
+                for _ in 0..rate as usize * 2 { if consumer.pop().is_err() { break; } }
+                active = snapshot;
+                println!("GSI decoder context={:?}", active.0);
+                continue;
+            }
+            if active.0 == gsi::State::Unavailable {
+                for _ in 0..rate.div_ceil(50) { if consumer.pop().is_err() { break; } }
+                std::thread::sleep(Duration::from_millis(2));
+                continue;
+            }
+        }
         while let Ok(sample) = consumer.pop() {
             block.push(sample);
             if block.len() == block_len {
-                diagnostics.feed(&mut engine, &block)?;
+                let events = engine.accept_pcm(&block).map_err(|e| format!("{e:?}"))?;
+                if !failed.load(Ordering::Acquire) && session.as_ref().map(|s| s.snapshot()).transpose()?.is_none_or(|s| s == active) {
+                    diagnostics.report(events);
+                }
                 block.clear();
                 break;
             }
@@ -160,6 +207,8 @@ fn microphone(library: &Path, model: &Path, seconds: u64, grammar: bool, hero: O
     }
     drop(stream);
     if failed.load(Ordering::Acquire) { return Err("capture failed".into()); }
+    // Automatic sessions never finalize on shutdown; the context may have changed.
+    if session.is_some() { return Ok(()); }
     while let Ok(sample) = consumer.pop() {
         block.push(sample);
         if block.len() == block_len {
@@ -198,25 +247,27 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     let mut hero = None;
     let mut requested = None;
+    let mut gsi_port = None;
     while args.len() >= 2 {
         let target = match args[args.len()-2].to_str() {
             Some("--hero") => &mut hero,
             Some("--device") => &mut requested,
+            Some("--gsi-port") => &mut gsi_port,
             _ => break,
         };
         if target.is_some() { return Err("duplicate option".into()); }
         *target = Some(args.pop().unwrap().into_string().map_err(|_| "invalid option value")?);
         args.pop();
     }
-    if requested.is_some() && !matches!(args.first().and_then(|s| s.to_str()), Some("mic" | "grammar-mic")) {
-        return Err("--device only applies to microphone modes".into());
+    if (requested.is_some() || gsi_port.is_some()) && !matches!(args.first().and_then(|s| s.to_str()), Some("mic" | "grammar-mic")) {
+        return Err("--device and --gsi-port only apply to microphone modes".into());
     }
-    if args.len() < 3 { return Err("usage: ada-native-probe smoke|grammar-smoke|mic|grammar-mic|wav|grammar-wav <trusted-libvosk> <model-dir> [seconds|file.wav] [--hero ID] [--device NAME]; or devices".into()); }
+    if args.len() < 3 { return Err("usage: ada-native-probe smoke|grammar-smoke|mic|grammar-mic|wav|grammar-wav <trusted-libvosk> <model-dir> [seconds|file.wav] [--hero ID] [--device NAME] [--gsi-port PORT]; or devices".into()); }
     let library = Path::new(&args[1]);
     let model = Path::new(&args[2]);
     match args[0].to_str() {
         Some(mode @ ("smoke" | "grammar-smoke")) if args.len() == 3 => smoke(library, model, mode == "grammar-smoke", hero.as_deref()),
-        Some(mode @ ("mic" | "grammar-mic")) if args.len() == 4 => microphone(library, model, args[3].to_str().ok_or("invalid duration")?.parse()?, mode == "grammar-mic", hero.as_deref(), requested.as_deref()),
+        Some(mode @ ("mic" | "grammar-mic")) if args.len() == 4 => microphone(library, model, args[3].to_str().ok_or("invalid duration")?.parse()?, MicOptions { grammar: mode == "grammar-mic", hero: hero.as_deref(), requested: requested.as_deref(), gsi_port: gsi_port.as_deref().map(str::parse).transpose()? }),
         Some(mode @ ("wav" | "grammar-wav")) if args.len() == 4 => offline(library, model, Path::new(&args[3]), mode == "grammar-wav", hero.as_deref()),
         _ => Err("invalid mode or arguments".into()),
     }

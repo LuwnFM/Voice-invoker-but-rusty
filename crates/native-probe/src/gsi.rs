@@ -1,14 +1,14 @@
 //! Local read-only GSI receiver. No input, no remote access or payload logging.
 use ada_core::{command::{AddressMode, Interpreter}, grammar, hero_alias};
 use serde_json::Value;
-use std::{io::{self, Read, Write}, net::{Ipv4Addr, TcpListener, TcpStream}, time::{Duration, Instant}};
+use std::{io::{self, Read, Write}, net::{Ipv4Addr, TcpListener, TcpStream}, time::{Duration, Instant}, sync::{Arc, Mutex, atomic::{AtomicBool, Ordering}}, thread::JoinHandle};
 
 const MAX_HEADER: usize = 8192;
 const MAX_BODY: usize = 256 * 1024;
 const FRESH: Duration = Duration::from_secs(5);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum State { Unavailable, Hero(&'static str) }
+pub enum State { Unavailable, Hero(&'static str) }
 
 fn decode(body: &[u8], token: &str) -> Result<State, &'static str> {
     if body.len() > MAX_BODY { return Err("oversized body"); }
@@ -27,10 +27,16 @@ fn decode(body: &[u8], token: &str) -> Result<State, &'static str> {
 
 struct Tracker {
     last: Option<(Instant, State)>,
+    revision: u64,
 }
 impl Tracker {
-    fn new() -> Self { Self { last: None } }
-    fn update(&mut self, now: Instant, state: State) { self.last = Some((now, state)); }
+    fn new() -> Self { Self { last: None, revision: 0 } }
+    fn update(&mut self, now: Instant, state: State) {
+        if self.current(now) != state || self.last.is_some_and(|(_, old)| old != self.current(now)) {
+            self.revision = self.revision.saturating_add(1);
+        }
+        self.last = Some((now, state));
+    }
     fn current(&self, now: Instant) -> State {
         self.last.filter(|(t, _)| now.saturating_duration_since(*t) <= FRESH)
             .map_or(State::Unavailable, |(_, state)| state)
@@ -102,36 +108,79 @@ fn respond(stream: &mut TcpStream, status: &str) {
     let _ = write!(stream, "HTTP/1.1 {status}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
 }
 
-pub fn listen(port: u16, seconds: u64, token: &str) -> Result<(), Box<dyn std::error::Error>> {
-    if port == 0 || !(1..=600).contains(&seconds) || token.len() < 16 || token.len() > 128 {
-        return Err("invalid port, duration (1..600) or token length (16..128)".into());
-    }
+fn bind(port: u16, token: &str) -> io::Result<TcpListener> {
+    if port == 0 || !(16..=128).contains(&token.len()) { return Err(invalid("invalid port or token length")); }
     let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, port))?;
     listener.set_nonblocking(true)?;
-    let deadline = Instant::now() + Duration::from_secs(seconds);
-    let mut tracker = Tracker::new();
-    let mut previous = State::Unavailable;
-    println!("GSI listening on 127.0.0.1:{port} (diagnostics only)");
-    while Instant::now() < deadline {
+    Ok(listener)
+}
+
+fn serve(listener: TcpListener, token: &str, tracker: &Mutex<Tracker>, stop: &AtomicBool, deadline: Instant) -> io::Result<()> {
+    while !stop.load(Ordering::Acquire) && Instant::now() < deadline {
         match listener.accept() {
-            Ok((mut stream, _)) => {
-                match request(&mut stream) {
-                    Ok(body) => match decode(&body, token) {
-                        Ok(state) => {
-                            tracker.update(Instant::now(), state);
-                            respond(&mut stream, "200 OK");
-                        }
-                        Err("unauthorized") => respond(&mut stream, "403 Forbidden"),
-                        Err(_) => respond(&mut stream, "400 Bad Request"),
-                    },
+            Ok((mut stream, _)) => match request(&mut stream) {
+                Ok(body) => match decode(&body, token) {
+                    Ok(state) => {
+                        tracker.lock().map_err(|_| invalid("state poisoned"))?.update(Instant::now(), state);
+                        respond(&mut stream, "200 OK");
+                    }
+                    Err("unauthorized") => respond(&mut stream, "403 Forbidden"),
                     Err(_) => respond(&mut stream, "400 Bad Request"),
-                }
-            }
+                },
+                Err(_) => respond(&mut stream, "400 Bad Request"),
+            },
             Err(e) if e.kind() == io::ErrorKind::WouldBlock => std::thread::sleep(Duration::from_millis(20)),
-            Err(e) => return Err(e.into()),
+            Err(e) => return Err(e),
         }
-        let state = tracker.current(Instant::now());
-        if previous != state { describe(state); previous = state; }
+    }
+    Ok(())
+}
+
+pub struct Session {
+    tracker: Arc<Mutex<Tracker>>,
+    stop: Arc<AtomicBool>,
+    worker: Option<JoinHandle<io::Result<()>>>,
+}
+
+impl Session {
+    pub fn start(port: u16, seconds: u64, token: String) -> io::Result<Self> {
+        if !(1..=600).contains(&seconds) { return Err(invalid("duration must be 1..600")); }
+        let listener = bind(port, &token)?;
+        let tracker = Arc::new(Mutex::new(Tracker::new()));
+        let stop = Arc::new(AtomicBool::new(false));
+        let shared = tracker.clone();
+        let cancel = stop.clone();
+        let worker = std::thread::Builder::new().name("ada-gsi".into()).spawn(move || {
+            let result = serve(listener, &token, &shared, &cancel, Instant::now() + Duration::from_secs(seconds));
+            cancel.store(true, Ordering::Release);
+            result
+        })?;
+        println!("GSI listening on 127.0.0.1:{port} (diagnostics only)");
+        Ok(Self { tracker, stop, worker: Some(worker) })
+    }
+
+    pub fn snapshot(&self) -> io::Result<(State, u64)> {
+        if self.stop.load(Ordering::Acquire) { return Err(invalid("GSI session stopped")); }
+        let tracker = self.tracker.lock().map_err(|_| invalid("state poisoned"))?;
+        Ok((tracker.current(Instant::now()), tracker.revision))
+    }
+}
+
+impl Drop for Session {
+    fn drop(&mut self) {
+        self.stop.store(true, Ordering::Release);
+        if let Some(worker) = self.worker.take() { let _ = worker.join(); }
+    }
+}
+
+pub fn listen(port: u16, seconds: u64, token: &str) -> Result<(), Box<dyn std::error::Error>> {
+    let session = Session::start(port, seconds, token.to_owned())?;
+    let mut previous = State::Unavailable;
+    let deadline = Instant::now() + Duration::from_secs(seconds);
+    while Instant::now() < deadline {
+        let (state, _) = session.snapshot()?;
+        if state != previous { describe(state); previous = state; }
+        std::thread::sleep(Duration::from_millis(20));
     }
     Ok(())
 }
@@ -161,6 +210,9 @@ mod tests {
         tracker.update(now, state);
         assert_eq!(tracker.current(now + Duration::from_secs(4)), state);
         assert_eq!(tracker.current(now + Duration::from_secs(6)), State::Unavailable);
+        let revision = tracker.revision;
+        tracker.update(now + Duration::from_secs(7), state);
+        assert!(tracker.revision > revision);
         tracker.update(now + Duration::from_secs(7), State::Hero("npc_dota_hero_lion"));
         assert_eq!(tracker.current(now + Duration::from_secs(7)), State::Hero("npc_dota_hero_lion"));
     }
