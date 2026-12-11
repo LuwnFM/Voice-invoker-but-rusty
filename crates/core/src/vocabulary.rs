@@ -108,7 +108,8 @@ impl Vocabulary {
         const UNIVERSAL: &str = "отмена стоп выбери героя камера на меня сетка иди взгляд по взгляду ячейка один два три четыре пять шесть семь восемь девять десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать двадцать тридцать сорок пятьдесят шестьдесят семьдесят восемьдесят";
         SPELLS.iter().flat_map(|spell| spell.phrases(true))
             .chain(PREPARE_PREFIXES.iter().copied())
-            .chain([ADDRESS, UNIVERSAL])
+            .chain([ADDRESS, UNIVERSAL, crate::universal::SLOT_WORDS])
+            .chain(crate::universal::FIXED.iter().map(|(phrase, _)| *phrase))
             .flat_map(str::split_whitespace)
             .filter(|word| !self.contains(word))
             .map(str::to_string)

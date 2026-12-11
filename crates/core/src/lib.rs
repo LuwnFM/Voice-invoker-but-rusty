@@ -6,3 +6,5 @@ pub mod command;
 pub mod grid;
 pub mod speech;
 pub mod vocabulary;
+pub mod universal;
+pub mod game_catalog;

@@ -1,5 +1,5 @@
 //! Final transcript interpreter. Never executes native input.
-use crate::{catalog::{Spell, SPELLS}, grid};
+use crate::{catalog::{Spell, SPELLS}, grid, universal::{self, Direction, InventorySlot}};
 
 pub const ADDRESS: &str = "ада";
 
@@ -35,6 +35,15 @@ pub enum Command {
     SelectHero,
     CenterCamera,
     ShowGrid,
+    Attack { target: Target },
+    AbilitySlot { slot: u8, target: Target },
+    UseItem { slot: InventorySlot, target: Target },
+    SelectCourier,
+    DeliverItems,
+    OpenShop,
+    CloseShop,
+    Scoreboard,
+    PanCamera(Direction),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -117,7 +126,7 @@ fn number(words: &[&str]) -> Option<(u8, usize)> {
 }
 
 impl Interpreter {
-    fn target(&self, words: &[&str]) -> Result<Target, ParseError> {
+    pub(crate) fn target(&self, words: &[&str]) -> Result<Target, ParseError> {
         if words.is_empty() {
             return Ok(Target::CurrentCursor);
         }
@@ -172,15 +181,8 @@ impl Interpreter {
         if words.is_empty() {
             return Err(ParseError::Empty);
         }
-        match words.as_slice() {
-            ["стоп"] => return Ok(Command::Stop),
-            ["выбери", "героя"] => return Ok(Command::SelectHero),
-            ["камера", "на", "меня"] => return Ok(Command::CenterCamera),
-            ["сетка"] => return Ok(Command::ShowGrid),
-            ["иди", rest @ ..] if !rest.is_empty() => {
-                return Ok(Command::Move { target: self.target(rest)? });
-            }
-            _ => {}
+        if let Some(result) = universal::parse(self, &words) {
+            return result;
         }
         let mut prepare = false;
         for prefix in PREPARE_PREFIXES {

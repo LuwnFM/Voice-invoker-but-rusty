@@ -23,6 +23,19 @@ fn main() -> io::Result<()> {
                 }
                 return Ok(());
             }
+            Some("--catalog") => {
+                if args.next().is_some() {
+                    return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument"));
+                }
+                for hero in ada_core::game_catalog::heroes() {
+                    println!("{}: {}", hero.internal, hero.name);
+                    for (id, name) in ada_core::game_catalog::hero_abilities(hero.internal) {
+                        println!("  {id}: {name}");
+                    }
+                }
+                return Ok(());
+            }
+            Some("--universal") => parser.hero_spells = &[],
             Some("--required-address") => parser.address = AddressMode::Required,
             Some("--grid") => {
                 let size = args.next().and_then(|v| v.into_string().ok()).and_then(|v| v.parse::<u8>().ok());
