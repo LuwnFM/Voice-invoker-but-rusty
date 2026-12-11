@@ -64,3 +64,7 @@ UI: список моделей, импорт папки/архива, выбо�
 - https://alphacephei.com/vosk/lm
 - https://github.com/alphacep/vosk-space/blob/master/adaptation.md
 - https://docs.rs/vosk/latest/vosk/struct.Recognizer.html
+
+## Реализованный фундамент
+
+Модуль audio: проверка частоты/каналов, downmix PCM16/float без выделения памяти при преобразовании, ограниченная история 250 мс и сброс при разрыве. Это не WASAPI callback, не SPSC очередь и не ресемплер. Модуль speech: trait Recognizer, typed partial/final events, защита от повторного финального результата и потери префикса подготовки. Модуль vocabulary: read-only проверка Vosk words.txt с ограничением 32 MiB и проверкой точных токенов. Нативный backend, обработка реальных устройств и измерение задержки остаются следующим этапом.
