@@ -1,4 +1,4 @@
-# Архитектура Voice Invoker Rust
+# Архитектура Церы / Cera
 
 ## Решения
 
@@ -50,3 +50,7 @@ All app logic is Rust; vendor components are tracked separately. Pin versions an
 ## Replaceable recognition models
 
 Recognition backend is independent of command parsing. A versioned model manifest declares backend, model format, language, supported PCM/sample rate, capabilities, provenance/license and hashes. Built-in V2 is the default fallback. Import only compatible data files, not arbitrary DLLs/plugins/scripts; validate archives, limit extracted size and entries, reject traversal/symlinks, verify hashes and load/test before atomic activation. Switching is explicit, drains recognition safely, and leaves previous working model available. Native Vosk first; other engines require a compiled and tested adapter, not merely a different file extension. Optional external tooling for text/phonetic graph adaptation and acoustic training is separate from the installer. No recording/upload/training without explicit user action. See [AUDIO_AND_MODELS.md](AUDIO_AND_MODELS.md).
+
+## Universal input platform
+
+The command interpreter selects a hero catalog independently of universal commands. Grid, gaze, cursor and later head/hand are separate targeting providers. Speech, intent interpretation and target resolution never issue OS input directly. All commands are explicit user intents; real input integration remains a later gated milestone. See [CERA.md](CERA.md) and [RESEARCH.md](RESEARCH.md).

@@ -1,5 +1,5 @@
 //! Final transcript interpreter. Never executes native input.
-use crate::{catalog::SPELLS, grid};
+use crate::{catalog::{Spell, SPELLS}, grid};
 
 pub const PREPARE_PREFIXES: &[&str] = &[
     "запиши в фолиант",
@@ -50,6 +50,7 @@ pub struct Interpreter {
     pub address: AddressMode,
     pub grid_size: u8,
     pub expanded_model: bool,
+    pub hero_spells: &'static [Spell],
 }
 
 impl Default for Interpreter {
@@ -58,11 +59,12 @@ impl Default for Interpreter {
             address: AddressMode::Optional,
             grid_size: 3,
             expanded_model: true,
+            hero_spells: SPELLS,
         }
     }
 }
 
-fn number(word: &str) -> Option<u8> {
+fn unit(word: &str) -> Option<u8> {
     match word {
         "один" => Some(1),
         "два" => Some(2),
@@ -73,8 +75,43 @@ fn number(word: &str) -> Option<u8> {
         "семь" => Some(7),
         "восемь" => Some(8),
         "девять" => Some(9),
-        _ => word.parse().ok(),
+        _ => None,
     }
+}
+
+// Greedy spoken tens: "двадцать один шесть" means cells 21, 6.
+// For two separate cells 20 and 1, use "двадцать ячейка один".
+fn number(words: &[&str]) -> Option<(u8, usize)> {
+    let first = *words.first()?;
+    if let Some(value) = unit(first) {
+        return Some((value, 1));
+    }
+    let value = match first {
+        "десять" => 10,
+        "одиннадцать" => 11,
+        "двенадцать" => 12,
+        "тринадцать" => 13,
+        "четырнадцать" => 14,
+        "пятнадцать" => 15,
+        "шестнадцать" => 16,
+        "семнадцать" => 17,
+        "восемнадцать" => 18,
+        "девятнадцать" => 19,
+        "двадцать" => 20,
+        "тридцать" => 30,
+        "сорок" => 40,
+        "пятьдесят" => 50,
+        "шестьдесят" => 60,
+        "семьдесят" => 70,
+        "восемьдесят" => 80,
+        _ => return first.parse::<u8>().ok().map(|n| (n, 1)),
+    };
+    if value >= 20 {
+        if let Some(next) = words.get(1).and_then(|w| unit(w)) {
+            return Some((value + next, 2));
+        }
+    }
+    Some((value, 1))
 }
 
 impl Interpreter {
@@ -85,19 +122,26 @@ impl Interpreter {
         if words == ["взгляд"] || words == ["по", "взгляду"] {
             return Ok(Target::Gaze);
         }
-        if words.len() > grid::MAX_DEPTH {
-            return Err(ParseError::InvalidTarget);
-        }
         let mut cells = [0; 3];
-        for (i, word) in words.iter().enumerate() {
-            cells[i] = number(word).ok_or(ParseError::InvalidTarget)?;
+        let mut depth = 0;
+        let mut remaining = words;
+        while !remaining.is_empty() {
+            if depth == grid::MAX_DEPTH {
+                return Err(ParseError::InvalidTarget);
+            }
+            if remaining[0] == "ячейка" {
+                remaining = &remaining[1..];
+            }
+            let (cell, consumed) = number(remaining).ok_or(ParseError::InvalidTarget)?;
+            cells[depth] = cell;
+            depth += 1;
+            remaining = &remaining[consumed..];
         }
-        grid::center(self.grid_size, &cells[..words.len()])
-            .map_err(|_| ParseError::InvalidTarget)?;
+        grid::center(self.grid_size, &cells[..depth]).map_err(|_| ParseError::InvalidTarget)?;
         Ok(Target::Grid {
             size: self.grid_size,
             cells,
-            depth: words.len() as u8,
+            depth: depth as u8,
         })
     }
 
@@ -152,7 +196,7 @@ impl Interpreter {
         }
         // Longest exact phrase wins; the remaining words must be a valid target.
         let mut matched = None;
-        for spell in SPELLS {
+        for spell in self.hero_spells {
             for phrase in spell.phrases(self.expanded_model) {
                 let tokens: Vec<_> = phrase.split_whitespace().collect();
                 if words.starts_with(&tokens)
@@ -224,6 +268,31 @@ mod tests {
         assert!(parser.parse_final("метеор шесть два пожалуйста").is_err());
         assert!(parser.parse_final("инвиз шесть").is_err());
         assert!(parser.parse_final("подготовь метеор шесть").is_err());
+    }
+
+    #[test]
+    fn large_grid_supports_spoken_compound_numbers() {
+        let parser = Interpreter { grid_size: 9, ..Interpreter::default() };
+        assert_eq!(
+            parser.parse_final("метеор восемьдесят один шесть"),
+            Ok(Command::Cast {
+                ability: "invoker_chaos_meteor",
+                target: Target::Grid { size: 9, cells: [81, 6, 0], depth: 2 },
+            })
+        );
+        assert_eq!(
+            parser.parse_final("иди двадцать ячейка один"),
+            Ok(Command::Move { target: Target::Grid { size: 9, cells: [20, 1, 0], depth: 2 } })
+        );
+        assert!(parser.parse_final("метеор восемьдесят два").is_err());
+        assert!(parser.parse_final("метеор шесть ячейка").is_err());
+    }
+
+    #[test]
+    fn hero_catalog_can_be_swapped_without_changing_universal_commands() {
+        let parser = Interpreter { hero_spells: &[], ..Interpreter::default() };
+        assert_eq!(parser.parse_final("метеор"), Err(ParseError::UnknownCommand));
+        assert_eq!(parser.parse_final("стоп"), Ok(Command::Stop));
     }
 
     #[test]

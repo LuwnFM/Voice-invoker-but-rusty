@@ -1,4 +1,6 @@
-# План разработки
+# План разработки Церы / Cera
+
+Универсальная платформа; Инвокер — первый модуль. [Концепция](CERA.md) · [Исследование](RESEARCH.md). Первый текстовый прототип реализован; CI и реальная интеграция проверяются отдельно.
 
 ## P0 — эталон и технические прототипы
 - [ ] Зафиксировать исходный коммит 1.1.2a: 311d71e1a72848c1476744a9a077dc83db0b3247 (старый репозиторий не изменять).
@@ -34,3 +36,12 @@
 No kernel driver, injection, VAC bypass, silent privilege escalation, automatic rewriting of Quickcast/hero bindings, or claim of universal compatibility. Do not change the original repository. Pure Rust ASR is a separate feasibility experiment; model compatibility and accuracy take priority.
 
 Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning-only commits.
+
+## Универсальная платформа после паритета Invoker
+
+- [ ] Optional/required wake address, акустическая проверка слова «Цера», русских чисел и уточнений.
+- [ ] Независимые модульные каталоги героев и статические данные с привязкой к патчу.
+- [ ] Нативная сетка 3/5/7/9, физические координаты окна, голосовая навигация, отмена и проверка устаревших целей.
+- [ ] Универсальные команды героя, камеры, курьера, предметов и магазина, с явным решением пользователя.
+- [ ] Опциональные провайдеры взгляда, головы, жестов; не загружать при выключении.
+- [ ] Локальный LLM/intent classifier benchmark, ограниченный типизированный вывод, отказ при неопределённости; без обязательных весов в Installer.
