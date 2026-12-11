@@ -4,13 +4,15 @@
 - [ ] Зафиксировать исходный коммит 1.1.2a: 311d71e1a72848c1476744a9a077dc83db0b3247 (старый репозиторий не изменять).
 - [ ] Инвентаризировать 143 фразы, 11 способностей, 6 префиксов, предметы, касты, очередь, хоткеи, настройки и диагностические сценарии; переносить данные без изменения значений, проверить права распространения.
 - [ ] Проверить native Vosk x64 с Invoker V2: 46 102 389 bytes, SHA256 dcba103f27b209415fae50065d420ab59f171bff7da047f60f3801c09de8ba90. Сравнить native decoder с WASM на одинаковых WAV; проверить зависимые DLL, лицензии и воспроизводимость.
-- [ ] WASAPI capture + resampler + тест речи без игровых нажатий.
+- [ ] WASAPI shared capture, native formats, 250 ms pre-roll, resampler and no-input speech test. Compare raw capture and optional DSP with existing Chromium echo/noise processing.
+- [ ] Model registry and interchangeable recognizer interface; validated import, selection, rollback, V2 fallback, model test without game actions.
 - [ ] Native GUI/GDI overlay prototype on Windows 10/11, no GPU requirement.
 - [ ] Cargo workspace, CI and mock integrations.
 
 ## P1 — ядро и совместимость
 - [ ] Typed configuration with migration, safe defaults, bounded queues and errors.
 - [ ] Exact command/phrase parity, custom phrases, dictionary validation, preparation, item slots/named items, deduplication.
+- [ ] External model toolkit: manifest/pack/validate, offline PCM/WAV evaluation, pronunciation/graph adaptation recipe, documented acoustic adaptation prerequisites; compare additional engines only after V2 baseline.
 - [ ] Preserve normal 35/90/60/30/40, fast 20/90/30/20/20, turbo 10/90/10/10/10 ms (key/cast/click/alt/chain) and slot wait 1500 ms before benchmarking; optional held input 0/40 ms as legacy.
 - [ ] GSI parser, mock fixtures, stale/no-hero/chat/focus cases, read-only binding import, manual modes and actual cast mode diagnostics.
 - [ ] Standard Windows permissions detection, explicit UAC relaunch or normal game restart; verify with local test application, never bypass integrity restrictions.
@@ -23,7 +25,7 @@
 - [ ] OBS compatibility optional; GSI remains local HTTP, GUI does not use a web server.
 
 ## P3 — validation and first alpha
-- [ ] Compare old/new recognition accuracy and p50/p95/p99 latency, CPU, process-tree RAM, GPU, disk, install size, startup; report measured results, not estimates.
+- [ ] Compare old/new recognition accuracy and p50/p95/p99 latency, CPU, process-tree RAM, GPU, disk, install size, startup; report measured results, not estimates. Use same PCM to isolate decoder, and paired captures to evaluate audio preprocessing; count false commands, missed commands, wrong commands, clipping, overruns and real-time factor. Hold out speakers/recordings from adaptation.
 - [ ] Windows 10/11: ordinary/elevated Dota (consent/refusal), clean install, USB/Bluetooth/default mic, 44.1/48 kHz, multi-monitor/DPI, borderless, GPU-disabled scenario, disconnect/reconnect, long sessions.
 - [ ] CI green including native integration tests and offline install, manual real game training validation with user and affected Win11 tester.
 - [ ] Publish separate alpha only after gates, SHA256 and release notes; stable 1.1.2a remains independent.

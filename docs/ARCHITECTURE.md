@@ -5,7 +5,7 @@
 - Windows 10 22H2 / Windows 11 x64 — первая целевая матрица. ARM64 и другие ОС отдельно после проверки зависимостей.
 - Продуктовый код на Rust, Cargo workspace, MSVC toolchain. Один GUI EXE, внутренние потоки, без Windows-службы, внешнего лаунчера, Electron, WebView, npm, Python и отдельного ASR-сервера. Нативная библиотека Vosk (C/C++) и модель — допустимые пакетные зависимости, не отдельные процессы. Полностью Rust ASR — исследовательская альтернатива после сравнительных тестов.
 - Интерфейс: компактный Win32 с программной отрисовкой/GDI; сравнить с egui/eframe в прототипе, не принимать зависимость от GPU как обязательную. Windows bindings: windows/windows-sys. Оверлей — отдельное окно того же процесса, без фокуса и перехвата мыши, DPI/монитор Dota, без внедрения в игру. Эксклюзивный fullscreen не гарантируется.
-- Аудио: CPAL/WASAPI shared либо прямой WASAPI после прототипа, выбор endpoint, горячее подключение и смена устройства. Фактическая частота устройства (часто 48 кГц), преобразование в mono PCM 16 кГц при необходимости, качественный ресемплинг, ограниченный кольцевой буфер, никаких блокирующих операций в audio callback. Локальный Vosk через нативную библиотеку, ограниченная грамматика, профилирование частичных/финальных результатов и дедупликации.
+- Аудио: CPAL/WASAPI shared по умолчанию, прямой WASAPI только при подтверждённой необходимости. Выбор endpoint, горячее подключение и смена устройства. Нативная частота и формат устройства, mono PCM, однократное качественное преобразование частоты только по контракту движка, ограниченный кольцевой буфер, никаких блокирующих операций в callback. Сохранить предварительный буфер 250 мс и проверить задержку/дедупликацию. В 1.1.2a getUserMedia запрашивает echoCancellation=true, noiseSuppression=true и mono; AudioWorklet агрегирует 1024 отсчёта, а Vosk получает частоту AudioContext. Нативный захват не гарантирует эквивалентную обработку: сравнить raw и DSP, опциональное шумоподавление, усиление и эхоподавление при наличии корректного render reference. Не форсировать 48 кГц всем устройствам и не выполнять двойной ресемплинг. [Аудио и модели](AUDIO_AND_MODELS.md).
 - GSI: локальный HTTP только loopback, прежний формат и токен с проверкой, лимит тела и времени, проверка свежести, типизированный snapshot, отдельное подтверждение состояния игры и результата отправки ввода. OBS-выдача опциональна, не нужна для GUI/ASR.
 - Настройки: serde JSON, версионированная схема, атомарное сохранение и backup. Импорт прежнего config.json только после явного выбора, оригинал не менять; новый каталог данных отдельно. Импорт Steam/Dota только для чтения; не переписывать индивидуальные бинды и Quickcast. Конфликтующие LaunchOptions только по отдельному подтверждённому сценарию при закрытом Steam, после проверки аккаунта и резервной копии.
 - Установщик: один офлайн EXE (NSIS как исходный кандидат), содержит приложение, модель, библиотеки, лицензии и необходимые VC runtime компоненты при необходимости. Проверить статический CRT/совместимость ABI; не обещать один физический файл после установки. Ярлык, обновление, ремонт, деинсталляция с сохранением данных по умолчанию, запуск после установки без повышения. Хеши, SBOM, подпись при наличии сертификата. Никаких скачиваний зависимостей при обычном запуске.
@@ -16,12 +16,13 @@
 crates/
   core/          типы, команды, настройки, состояние, безопасное тестирование
   audio/         WASAPI capture, ring buffer, resampler
-  speech/        Vosk adapter, grammar, recognition results
+  speech/        recognizer trait, native Vosk adapter, model registry, grammar, results
   dota/          GSI, discovery, read-only bindings, launch settings
   platform/      Windows process identity, permissions, window/tray lifecycle
   ui/            settings, support, native overlay
   app/           composition root, supervisor, single-instance
 assets/          model manifest, fonts, icon, phrases (with provenance)
+tools/model/     external preparation, adaptation, packaging, validation and benchmarking
 installer/       offline package, update/repair/uninstall
 tests/           parity fixtures, audio, mock GSI, Windows integration
 docs/
@@ -45,3 +46,7 @@ All app logic is Rust; vendor components are tracked separately. Pin versions an
 - https://docs.rs/vosk/latest/vosk/
 - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-updatelayeredwindow
 - https://store.steampowered.com/subscriber_agreement/
+
+## Replaceable recognition models
+
+Recognition backend is independent of command parsing. A versioned model manifest declares backend, model format, language, supported PCM/sample rate, capabilities, provenance/license and hashes. Built-in V2 is the default fallback. Import only compatible data files, not arbitrary DLLs/plugins/scripts; validate archives, limit extracted size and entries, reject traversal/symlinks, verify hashes and load/test before atomic activation. Switching is explicit, drains recognition safely, and leaves previous working model available. Native Vosk first; other engines require a compiled and tested adapter, not merely a different file extension. Optional external tooling for text/phonetic graph adaptation and acoustic training is separate from the installer. No recording/upload/training without explicit user action. See [AUDIO_AND_MODELS.md](AUDIO_AND_MODELS.md).
