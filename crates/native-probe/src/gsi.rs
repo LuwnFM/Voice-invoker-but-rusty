@@ -54,6 +54,7 @@ fn invalid(message: &'static str) -> io::Error {
 }
 
 fn request(stream: &mut TcpStream) -> io::Result<Vec<u8>> {
+    stream.set_nonblocking(false)?;
     let deadline = Instant::now() + Duration::from_secs(2);
     let mut buffer = Vec::new();
     let mut chunk = [0; 4096];

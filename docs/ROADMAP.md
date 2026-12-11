@@ -72,3 +72,5 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [x] Initial Russian alias coverage of all 128 hero modules (127 named-ability sets + original Invoker), 600 non-Invoker spoken aliases. Remaining abilities, vocabulary/real speech and patch review still open.
 
 - [x] Local read-only authenticated GSI receiver, five-second freshness, explicit playing state and known hero selection; candidate grammar diagnostics. Actual Dota payload compatibility and live ASR switching pending.
+
+- [x] V2 per-hero vocabulary audit across all legacy and named aliases; CI reports missing words and phrases without modifying model or claiming acoustic recognition.

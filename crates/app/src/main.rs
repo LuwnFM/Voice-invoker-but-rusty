@@ -23,6 +23,37 @@ fn main() -> io::Result<()> {
                 }
                 return Ok(());
             }
+            Some("--audit-hero-graph") => {
+                let path = args.next().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected graph path"))?;
+                if args.next().is_some() { return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument")); }
+                let words = Vocabulary::read_graph(File::open(path)?)?;
+                let mut total = 0;
+                let mut supported = 0;
+                let mut missing_words = std::collections::BTreeSet::new();
+                println!("HERO\tALIASES\tSUPPORTED");
+                for hero in ada_core::game_catalog::heroes() {
+                    let phrases: Vec<_> = if hero.internal == "npc_dota_hero_invoker" {
+                        ada_core::catalog::SPELLS.iter().flat_map(|spell| spell.phrases(true)).collect()
+                    } else {
+                        ada_core::hero_alias::for_hero(hero.internal).map(|a| a.phrase).collect()
+                    };
+                    let mut count = 0;
+                    for phrase in &phrases {
+                        let missing: Vec<_> = phrase.split_whitespace().filter(|w| !words.contains(w)).collect();
+                        if missing.is_empty() { count += 1; }
+                        else {
+                            missing_words.extend(missing.iter().copied());
+                            println!("OOV\t{}\t{}\t{}", hero.internal, phrase, missing.join(", "));
+                        }
+                    }
+                    total += phrases.len();
+                    supported += count;
+                    println!("HERO\t{}\t{}\t{}", hero.internal, phrases.len(), count);
+                }
+                println!("AUDIT total={total} supported={supported} missing={} unique_oov={}", total-supported, missing_words.len());
+                println!("OOV_WORDS {}", missing_words.into_iter().collect::<Vec<_>>().join(", "));
+                return Ok(());
+            }
             Some("--meaning") => {
                 let term = args.next().and_then(|v| v.into_string().ok())
                     .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected term"))?;

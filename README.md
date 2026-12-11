@@ -55,3 +55,5 @@ cargo run -p ada
 Russian spoken aliases seed expanded to 600 manually curated aliases for 468 ability IDs on all 127 non-Invoker heroes; Invoker retains 143 original phrases. Coverage means at least one named intent per hero, not every ability, patch state, official localization or acoustic support. New aliases are provisional and must be reviewed against V2 and speech samples.
 
 [Локальный прототип GSI](docs/GSI.md): автоматически определяет героя по полученному снимку, показывает число фраз его грамматики; не управляет игрой и пока не переключает активный ASR.
+
+`cargo run -p ada -- --audit-hero-graph model-Gr.fst` — аудит точного словарного покрытия 743 алиасов по каждому герою. Отчёт CI включает отсутствующие слова; не проверяет акустику или целые команды с префиксом.

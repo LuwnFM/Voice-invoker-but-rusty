@@ -34,8 +34,12 @@ jobs:
           echo 'dcba103f27b209415fae50065d420ab59f171bff7da047f60f3801c09de8ba90  v2.tar.gz' | sha256sum --check
           tar -xOf v2.tar.gz vosk-model-small-ru-0.22/graph/Gr.fst > model-Gr.fst
           cargo +stable run -p ada --locked -- --check-graph model-Gr.fst | tee model-vocabulary.txt
+          cargo +stable run -p ada --locked -- --audit-hero-graph model-Gr.fst | tee hero-vocabulary.txt
           cat model-vocabulary.txt >> "$GITHUB_STEP_SUMMARY"
+          grep "^AUDIT " hero-vocabulary.txt >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: v2-vocabulary-report
-          path: model-vocabulary.txt
+          path: |
+            model-vocabulary.txt
+            hero-vocabulary.txt
