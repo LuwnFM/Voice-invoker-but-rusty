@@ -1,0 +1,6 @@
+/target/
+/models/
+*.gguf
+*.wav
+*.flac
+*.log
