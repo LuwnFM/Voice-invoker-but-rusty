@@ -1,0 +1,207 @@
+{"id":"ru-0001","category":"map","term":"мид","definition":"Центральная линия карты.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0002","category":"map","term":"топ","definition":"Верхняя линия.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0003","category":"map","term":"бот","definition":"Нижняя линия; в другом контексте компьютерный игрок.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0004","category":"map","term":"изи лайн","definition":"Лёгкая линия своей команды.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0005","category":"map","term":"харда","definition":"Сложная линия своей команды.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0006","category":"map","term":"лес","definition":"Области с нейтральными крипами между линиями.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0007","category":"map","term":"треугольник","definition":"Область из нескольких близких лагерей леса; конкретная геометрия зависит от карты.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0008","category":"map","term":"хг","definition":"Возвышенность, high ground.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0009","category":"map","term":"лг","definition":"Низина, low ground.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0010","category":"map","term":"фонтан","definition":"Зона восстановления на базе команды.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0011","category":"map","term":"трон","definition":"Древний, основная постройка команды.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0012","category":"map","term":"т1","definition":"Башня первого уровня.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0013","category":"map","term":"т2","definition":"Башня второго уровня.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0014","category":"map","term":"т3","definition":"Башня третьего уровня.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0015","category":"map","term":"бараки","definition":"Постройки, связанные с усилением линейных крипов.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0016","category":"map","term":"рошан","definition":"Нейтральный босс; расположение и награды зависят от патча.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0017","category":"map","term":"аегис","definition":"Предмет с эффектом возрождения, связанный с Рошаном.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0018","category":"map","term":"руна","definition":"Бонус на карте; тип и время появления зависят от патча.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0019","category":"map","term":"вижен","definition":"Доступная игроку информация о видимой области.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0020","category":"map","term":"вард","definition":"Предмет для установки наблюдающего или обнаруживающего варда.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0021","category":"map","term":"девард","definition":"Уничтожение чужого варда.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0022","category":"map","term":"смок","definition":"Smoke of Deceit; средство скрытного перемещения команды.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0023","category":"map","term":"туман","definition":"Область, скрытая туманом войны.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0024","category":"roles","term":"керри","definition":"Герой, которому обычно выделяют значительную долю фарма.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0025","category":"roles","term":"мидер","definition":"Герой центральной линии.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0026","category":"roles","term":"оффлейнер","definition":"Герой сложной линии.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0027","category":"roles","term":"четвёрка","definition":"Саппорт позиции четыре.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0028","category":"roles","term":"пятёрка","definition":"Саппорт позиции пять.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0029","category":"roles","term":"кор","definition":"Герой одной из основных ресурсных позиций.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0030","category":"roles","term":"сап","definition":"Саппорт.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0031","category":"roles","term":"семи сап","definition":"Условное обозначение саппорта с некоторым приоритетом ресурсов.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0032","category":"roles","term":"роум","definition":"Перемещения между линиями.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0033","category":"roles","term":"инициатор","definition":"Герой, начинающий столкновение.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0034","category":"roles","term":"сейвер","definition":"Герой с возможностями спасения союзников.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0035","category":"roles","term":"танк","definition":"Неформальное обозначение героя, выдерживающего много урона.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0036","category":"roles","term":"нюкер","definition":"Герой с заметным уроном от способностей.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0037","category":"play","term":"фарм","definition":"Получение золота и опыта.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0038","category":"play","term":"ластхит","definition":"Добивающая атака по крипу.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0039","category":"play","term":"денай","definition":"Добивание допустимой союзной цели.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0040","category":"play","term":"крипстат","definition":"Статистика добиваний крипов.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0041","category":"play","term":"пул","definition":"Отвод крипов к нейтральному лагерю.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0042","category":"play","term":"стак","definition":"Накопление дополнительных групп нейтральных крипов в лагере.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0043","category":"play","term":"агр","definition":"Привлечение внимания атакующей цели.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0044","category":"play","term":"ганг","definition":"Внезапное нападение на героя.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0045","category":"play","term":"ганк","definition":"Вариант слова ганг.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0046","category":"play","term":"сейв","definition":"Спасение союзника или себя.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0047","category":"play","term":"додж","definition":"Уклонение от атаки, способности или иного воздействия.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0048","category":"play","term":"кайт","definition":"Поддержание дистанции при взаимодействии с противником.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0049","category":"play","term":"пуш","definition":"Продвижение по линии с давлением на строения.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0050","category":"play","term":"сплитпуш","definition":"Одновременное давление на разных участках карты.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0051","category":"play","term":"депуш","definition":"Сдерживание продвижения крипов и давления на линию.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0052","category":"play","term":"деф","definition":"Защита.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0053","category":"play","term":"тимфайт","definition":"Командное сражение.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0054","category":"play","term":"фокус","definition":"Приоритет одной цели в бою.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0055","category":"play","term":"ассист","definition":"Участие в убийстве без нанесения завершающего удара.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0056","category":"play","term":"фид","definition":"Повторяющиеся смерти; намерение нельзя определить только по счёту.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0057","category":"play","term":"фрифарм","definition":"Фарм почти без давления противника.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0058","category":"play","term":"сноуболл","definition":"Нарастание преимущества.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0059","category":"play","term":"камбэк","definition":"Возвращение в игру после отставания.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0060","category":"play","term":"байбек","definition":"Выкуп после смерти героя.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0061","category":"play","term":"кд","definition":"Время перезарядки.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0062","category":"play","term":"кулдаун","definition":"Время до повторной доступности способности или предмета.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0063","category":"play","term":"прокаст","definition":"Последовательность применения нескольких способностей.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0064","category":"play","term":"бёрст","definition":"Большой урон за короткий промежуток.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0065","category":"play","term":"ресурс","definition":"Золото, опыт, здоровье, мана или доступное время в зависимости от контекста.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0066","category":"play","term":"тиммейт","definition":"Союзник по команде.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0067","category":"play","term":"сс","definition":"Сигнал об исчезновении противника с линии; не команда Аде.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0068","category":"play","term":"мис","definition":"Исчезновение противника из видимости или промах, в зависимости от контекста.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0069","category":"play","term":"тп","definition":"Телепортация или предмет для неё.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0070","category":"play","term":"инвиз","definition":"Невидимость; у Инвокера также исторический алиас Ghost Walk.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0071","category":"play","term":"контроль","definition":"Ограничение действий противника.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0072","category":"play","term":"стан","definition":"Оглушение.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0073","category":"play","term":"сайленс","definition":"Безмолвие; ограничивает применение способностей.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0074","category":"play","term":"рут","definition":"Обездвиживание.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0075","category":"play","term":"дизарм","definition":"Обезоруживание; также историческая команда Инвокера.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0076","category":"play","term":"хекс","definition":"Превращение цели в существо с ограниченными действиями.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0077","category":"play","term":"диспел","definition":"Снятие подходящих эффектов.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0078","category":"play","term":"брейк","definition":"Отключение подходящих пассивных эффектов.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0079","category":"play","term":"иммун","definition":"Неформальное обозначение иммунитета или сопротивления определённым эффектам; точные правила зависят от патча.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0080","category":"play","term":"аое","definition":"Область действия.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0081","category":"play","term":"таргет","definition":"Выбранная цель.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0082","category":"play","term":"ноу таргет","definition":"Способность без указания цели.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0083","category":"play","term":"квиккаст","definition":"Режим быстрого применения.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0084","category":"play","term":"сэлфкаст","definition":"Применение на себя.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0085","category":"play","term":"микро","definition":"Управление несколькими юнитами или отдельными действиями.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0086","category":"play","term":"макро","definition":"Управление общим темпом и распределением ресурсов.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0087","category":"play","term":"ластпик","definition":"Последний выбор героя.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0088","category":"play","term":"контрпик","definition":"Выбор героя с преимуществом против определённого состава.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0089","category":"play","term":"бан","definition":"Запрет выбора героя или санкция в другом контексте.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0090","category":"play","term":"пик","definition":"Выбор героя.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0091","category":"play","term":"драфт","definition":"Этап выбора и запрета героев.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0092","category":"items","term":"дагер","definition":"Blink Dagger.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0093","category":"items","term":"блинк","definition":"Перемещение Blink или одноимённый предмет; неоднозначно без героя и инвентаря.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0094","category":"items","term":"бкб","definition":"Black King Bar.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0095","category":"items","term":"аганим","definition":"Aghanim's Scepter.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0096","category":"items","term":"шард","definition":"Aghanim's Shard.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0097","category":"items","term":"рефрешер","definition":"Refresher Orb.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0098","category":"items","term":"форс","definition":"Force Staff; в другом контексте может быть частью фразы Инвокера.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0099","category":"items","term":"еул","definition":"Eul's Scepter of Divinity.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0100","category":"items","term":"глиммер","definition":"Glimmer Cape.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0101","category":"items","term":"лотус","definition":"Lotus Orb.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0102","category":"items","term":"линка","definition":"Linken's Sphere.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0103","category":"items","term":"хекс","definition":"Scythe of Vyse или эффект превращения.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0104","category":"items","term":"мкб","definition":"Monkey King Bar.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0105","category":"items","term":"баттерфляй","definition":"Butterfly.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0106","category":"items","term":"сашаяша","definition":"Sange and Yasha.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0107","category":"items","term":"сашка","definition":"Sange.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0108","category":"items","term":"яша","definition":"Yasha.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0109","category":"items","term":"медаль","definition":"Историческое название предмета или обозначение ранга; проверять патч.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0110","category":"items","term":"урна","definition":"Urn of Shadows.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0111","category":"items","term":"вессел","definition":"Spirit Vessel.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0112","category":"items","term":"манта","definition":"Manta Style.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0113","category":"items","term":"сатаник","definition":"Satanic.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0114","category":"items","term":"армлет","definition":"Armlet of Mordiggian.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0115","category":"items","term":"тревела","definition":"Boots of Travel.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0116","category":"items","term":"фейзы","definition":"Phase Boots.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0117","category":"items","term":"пт","definition":"Power Treads.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0118","category":"items","term":"арканки","definition":"Arcane Boots.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0119","category":"items","term":"стики","definition":"Magic Stick или Magic Wand.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0120","category":"items","term":"ветка","definition":"Iron Branch.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0121","category":"items","term":"танго","definition":"Tango.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0122","category":"items","term":"фласка","definition":"Healing Salve.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0123","category":"items","term":"кларити","definition":"Clarity.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0124","category":"items","term":"даст","definition":"Dust of Appearance.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0125","category":"items","term":"сентри","definition":"Sentry Ward.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0126","category":"items","term":"обс","definition":"Observer Ward, также OBS в контексте стриминга.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0127","category":"items","term":"бладторн","definition":"Bloodthorn.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0128","category":"items","term":"орчид","definition":"Orchid Malevolence.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0129","category":"items","term":"дезоль","definition":"Desolator.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0130","category":"items","term":"кираса","definition":"Assault Cuirass.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0131","category":"items","term":"шива","definition":"Shiva's Guard.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0132","category":"heroes","term":"пудж","definition":"Pudge.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0133","category":"heroes","term":"пуджик","definition":"Разговорное имя Pudge.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0134","category":"heroes","term":"инвок","definition":"Invoker.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0135","category":"heroes","term":"магина","definition":"Anti-Mage.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0136","category":"heroes","term":"антимаг","definition":"Anti-Mage.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0137","category":"heroes","term":"акс","definition":"Axe.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0138","category":"heroes","term":"цм","definition":"Crystal Maiden.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0139","category":"heroes","term":"цмка","definition":"Crystal Maiden.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0140","category":"heroes","term":"тракса","definition":"Drow Ranger.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0141","category":"heroes","term":"дровка","definition":"Drow Ranger.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0142","category":"heroes","term":"барик","definition":"Spirit Breaker.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0143","category":"heroes","term":"бара","definition":"Spirit Breaker.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0144","category":"heroes","term":"сф","definition":"Shadow Fiend.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0145","category":"heroes","term":"нс","definition":"Night Stalker.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0146","category":"heroes","term":"сларк","definition":"Slark.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0147","category":"heroes","term":"потма","definition":"Mirana.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0148","category":"heroes","term":"мирана","definition":"Mirana.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0149","category":"heroes","term":"венга","definition":"Vengeful Spirit.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0150","category":"heroes","term":"вд","definition":"Witch Doctor.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0151","category":"heroes","term":"доктор","definition":"Witch Doctor, если контекст подтверждает.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0152","category":"heroes","term":"фура","definition":"Nature's Prophet.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0153","category":"heroes","term":"фурион","definition":"Nature's Prophet.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0154","category":"heroes","term":"вк","definition":"Wraith King.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0155","category":"heroes","term":"скелетон","definition":"Историческое имя Wraith King.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0156","category":"heroes","term":"клок","definition":"Clockwerk.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0157","category":"heroes","term":"течис","definition":"Techies.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0158","category":"heroes","term":"минёр","definition":"Techies.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0159","category":"heroes","term":"шэйкер","definition":"Earthshaker.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0160","category":"heroes","term":"лион","definition":"Lion.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0161","category":"heroes","term":"войд","definition":"Faceless Void или Void Spirit в зависимости от контекста.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0162","category":"heroes","term":"эмбер","definition":"Ember Spirit.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0163","category":"heroes","term":"шторм","definition":"Storm Spirit.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0164","category":"heroes","term":"земля","definition":"Earth Spirit в контексте названия героя, иначе обычное слово.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0165","category":"heroes","term":"од","definition":"Outworld Destroyer.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0166","category":"heroes","term":"оуд","definition":"Outworld Destroyer.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0167","category":"heroes","term":"брист","definition":"Bristleback.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0168","category":"heroes","term":"тимбер","definition":"Timbersaw.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0169","category":"heroes","term":"лега","definition":"Legion Commander.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0170","category":"heroes","term":"дуза","definition":"Medusa.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0171","category":"heroes","term":"фантомка","definition":"Phantom Assassin.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0172","category":"heroes","term":"фантом лансер","definition":"Phantom Lancer.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0173","category":"heroes","term":"пл","definition":"Phantom Lancer.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0174","category":"heroes","term":"бх","definition":"Bounty Hunter.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0175","category":"heroes","term":"рикки","definition":"Riki.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0176","category":"heroes","term":"сало","definition":"Silencer либо безмолвие.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0177","category":"heroes","term":"тинкер","definition":"Tinker.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0178","category":"heroes","term":"эзалор","definition":"Keeper of the Light.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0179","category":"heroes","term":"котл","definition":"Keeper of the Light.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0180","category":"heroes","term":"дазл","definition":"Dazzle.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0181","category":"heroes","term":"шейд","definition":"Неоднозначный разговорный термин; требует уточнения.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0182","category":"culture","term":"322","definition":"Мем о договорном матче, часто ироничное обозначение подозрительной ошибки. Не доказательство нарушения.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0183","category":"culture","term":"гг","definition":"Good game, сообщение о завершении или оценке игры.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0184","category":"culture","term":"гг изи","definition":"Ироничная или провокационная оценка лёгкой победы.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0185","category":"culture","term":"изи катка","definition":"Разговорная оценка лёгкой игры, часто сарказм.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0186","category":"culture","term":"папич","definition":"Прозвище известного русскоязычного стримера; не игровой приказ.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0187","category":"culture","term":"рампага","definition":"Разговорное обозначение Rampage, серии убийств пяти противников.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0188","category":"culture","term":"ульт в молоко","definition":"Шутка о способности, которая не попала в цель.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0189","category":"culture","term":"пудж пятёрка","definition":"Может описывать необычный выбор героя на позицию пять или служить шуткой.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0190","category":"culture","term":"пудж на миде","definition":"Обсуждение выбора Pudge на центральную линию, не команда.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0191","category":"culture","term":"дефолт дота","definition":"Ироничная оценка знакомой игровой ситуации.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0192","category":"culture","term":"плюс мораль","definition":"Шутка о поднятии настроения команды.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0193","category":"culture","term":"минус мораль","definition":"Шутка о падении настроения команды.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0194","category":"culture","term":"тащить","definition":"Разговорное обозначение решающего вклада в игру.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0195","category":"culture","term":"солянка","definition":"Разговорное название случайного состава или игры в одиночку, зависит от контекста.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0196","category":"culture","term":"паб","definition":"Обычный публичный матч.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0197","category":"culture","term":"потная катка","definition":"Долгий напряжённый матч.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0198","category":"culture","term":"тильт","definition":"Эмоциональная потеря самообладания.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0199","category":"culture","term":"рофл","definition":"Шутка, ирония.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0200","category":"culture","term":"рофлопик","definition":"Выбор героя ради шутки или эксперимента.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0201","category":"culture","term":"тильтанул","definition":"Разговорная форма: расстроился и потерял концентрацию.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0202","category":"culture","term":"не тиммейты а крипы","definition":"Оскорбительное сравнение союзников; не команда и не объективная оценка.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0203","category":"culture","term":"руин","definition":"Обвинение в срыве игры; не устанавливает намерение игрока.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0204","category":"culture","term":"сдавайтесь","definition":"Реплика о прекращении сопротивления; не должно запускать действие без явного подтверждённого запроса.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0205","category":"culture","term":"трон не трогай","definition":"Обсуждение или запрет действия; не положительная команда.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0206","category":"culture","term":"метеор по воробьям","definition":"Авторская шутка о промахе метеором.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0207","category":"culture","term":"купи варды пожалуйста","definition":"Может быть обращением к союзнику; не команда без контекста и режима активации.","source":"original_curated_seed","actionable":false}

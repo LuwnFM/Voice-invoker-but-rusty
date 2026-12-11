@@ -19,3 +19,7 @@
 - https://support.microsoft.com/en-us/accessibility/windows/voice-access/use-the-mouse-with-voice — UX рекурсивной голосовой сетки.
 - https://store.steampowered.com/agreement/ — учитывать ограничения автоматизации. Реальные интеграционные тесты в локальных тренировках, не заявлять разрешённость matchmaking.
 - Eye/head/hand tracking — провайдеры координат позже, без обязательной камеры или GPU; выбор точки замораживается при явном запросе, stale/unavailable targets reject.
+
+## Русский игровой контекст
+
+[Снимок каталога OpenDota](../assets/dota/SOURCES.md), [оригинальный стартовый корпус](../datasets/ru-dota/README.md). Hugging Face Sqls1/dota2-data — кандидат для изучения локализации, права использования данных игры требуют проверки. Не подключать весь датасет к ASR grammar: отдельные контексты знаний, алиасы и команды, обязательные отрицательные примеры. Маленькая локальная retrieval/intent модель предпочтительнее большого дообучения для первого прототипа.
