@@ -1,8 +1,8 @@
 [package]
-name = "cera"
+name = "ada"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-cera-core = { path = "../core" }
+ada-core = { path = "../core" }

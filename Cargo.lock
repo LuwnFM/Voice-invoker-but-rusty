@@ -3,12 +3,12 @@
 version = 4
 
 [[package]]
-name = "cera"
+name = "ada"
 version = "0.1.0"
 dependencies = [
- "cera-core",
+ "ada-core",
 ]
 
 [[package]]
-name = "cera-core"
+name = "ada-core"
 version = "0.1.0"

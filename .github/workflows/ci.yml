@@ -1,4 +1,4 @@
-name: Cera core CI
+name: Ada core CI
 on:
   push:
   pull_request:

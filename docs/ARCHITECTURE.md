@@ -1,4 +1,4 @@
-# Архитектура Церы / Cera
+# Архитектура Ады / Ada
 
 ## Решения
 
@@ -53,4 +53,4 @@ Recognition backend is independent of command parsing. A versioned model manifes
 
 ## Universal input platform
 
-The command interpreter selects a hero catalog independently of universal commands. Grid, gaze, cursor and later head/hand are separate targeting providers. Speech, intent interpretation and target resolution never issue OS input directly. All commands are explicit user intents; real input integration remains a later gated milestone. See [CERA.md](CERA.md) and [RESEARCH.md](RESEARCH.md).
+The command interpreter selects a hero catalog independently of universal commands. Grid, gaze, cursor and later head/hand are separate targeting providers. Speech, intent interpretation and target resolution never issue OS input directly. All commands are explicit user intents; real input integration remains a later gated milestone. See [ADA.md](ADA.md) and [RESEARCH.md](RESEARCH.md).

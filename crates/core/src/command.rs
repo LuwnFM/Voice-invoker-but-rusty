@@ -1,6 +1,8 @@
 //! Final transcript interpreter. Never executes native input.
 use crate::{catalog::{Spell, SPELLS}, grid};
 
+pub const ADDRESS: &str = "ада";
+
 pub const PREPARE_PREFIXES: &[&str] = &[
     "запиши в фолиант",
     "записать в фолиант",
@@ -159,10 +161,10 @@ impl Interpreter {
         if words.contains(&"[unk]") {
             return Err(ParseError::UnrecognizedSpeech);
         }
-        if words == ["отмена"] || words == ["цера", "отмена"] {
+        if words == ["отмена"] || words == [ADDRESS, "отмена"] {
             return Ok(Command::Cancel);
         }
-        if words[0] == "цера" {
+        if words[0] == ADDRESS {
             words.remove(0);
         } else if self.address == AddressMode::Required {
             return Err(ParseError::MissingAddress);
@@ -232,12 +234,16 @@ mod tests {
     fn address_optional_or_required() {
         let parser = Interpreter::default();
         assert_eq!(
-            parser.parse_final("Цера, метеор, шесть два"),
+            parser.parse_final("Ада, метеор, шесть два"),
             parser.parse_final("метеор шесть два")
         );
         let strict = Interpreter { address: AddressMode::Required, ..parser };
         assert_eq!(strict.parse_final("метеор"), Err(ParseError::MissingAddress));
         assert_eq!(strict.parse_final("отмена"), Ok(Command::Cancel));
+        assert_eq!(strict.parse_final("ада стоп"), Ok(Command::Stop));
+        assert!(strict.parse_final("надо стоп").is_err());
+        assert!(strict.parse_final("адаптация стоп").is_err());
+        assert!(strict.parse_final("цера стоп").is_err());
     }
 
     #[test]
@@ -298,9 +304,9 @@ mod tests {
     #[test]
     fn universal_and_gaze_commands_are_typed_intents() {
         let parser = Interpreter::default();
-        assert_eq!(parser.parse_final("цера стоп"), Ok(Command::Stop));
+        assert_eq!(parser.parse_final("ада стоп"), Ok(Command::Stop));
         assert_eq!(
-            parser.parse_final("цера метеор по взгляду"),
+            parser.parse_final("ада метеор по взгляду"),
             Ok(Command::Cast { ability: "invoker_chaos_meteor", target: Target::Gaze })
         );
         assert_eq!(
