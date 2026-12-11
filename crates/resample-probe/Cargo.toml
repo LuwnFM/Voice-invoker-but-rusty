@@ -1,0 +1,12 @@
+[package]
+name = "ada-resample-probe"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[workspace]
+
+[dependencies]
+ada-core = { path = "../core" }
+rubato = "=0.16.2"

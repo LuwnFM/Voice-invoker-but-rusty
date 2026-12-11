@@ -14,3 +14,7 @@ References:
 - https://docs.rs/rubato/
 - https://kaldi-asr.org/doc/structkaldi_1_1FrameExtractionOptions.html
 - https://docs.rs/egui/latest/egui/viewport/struct.ViewportBuilder.html
+
+## External resampling A/B probe
+
+An isolated workspace, `crates/resample-probe`, pins rubato 0.16.2 (initial transitive lock generated in CI; not a release dependency). Use `cargo run --release --manifest-path crates/resample-probe/Cargo.toml -- input.wav new-output.wav`. Output is mono PCM16 16 kHz, with the filter's leading delay removed and tail flushed to the calculated frame count. FFT input/output buffers are reused; synthetic tests check signal passband, anti-aliasing, silence and partial tails. The offline tool writes only an explicitly chosen new file and refuses overwrites. Compare native probe `wav` on original and converted files. No live resampler integration or acoustic quality claim yet. Reference: https://docs.rs/rubato/0.16.2/rubato/struct.FftFixedInOut.html .

@@ -1,0 +1,31 @@
+name: Ada resample probe
+on:
+  push:
+    paths: ['crates/resample-probe/**', 'crates/core/**', '.github/workflows/resample-probe.yml']
+  pull_request:
+    paths: ['crates/resample-probe/**', 'crates/core/**', '.github/workflows/resample-probe.yml']
+permissions:
+  contents: read
+jobs:
+  resample:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: crates/resample-probe
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - name: Generate initial experimental lockfile
+        shell: bash
+        run: |
+          cargo +stable generate-lockfile
+          echo 'LOCKFILE_BEGIN'
+          cat Cargo.lock
+          echo 'LOCKFILE_END'
+      - run: cargo +stable clippy --locked --all-targets -- -D warnings
+      - run: cargo +stable test --locked
+      - run: cargo +stable build --locked --release
