@@ -35,7 +35,7 @@ mod tests {
     #[test]
     fn corpus_lookup_is_read_only_and_preserves_ambiguity() {
         let all: Vec<_> = entries().collect();
-        assert_eq!(all.len(), 207);
+        assert_eq!(all.len(), 343);
         assert_eq!(all.iter().map(|e| e.id).collect::<HashSet<_>>().len(), all.len());
         assert_eq!(lookup("БКБ")[0].explanation, "Black King Bar.");
         assert_eq!(lookup("четверка").len(), 1);

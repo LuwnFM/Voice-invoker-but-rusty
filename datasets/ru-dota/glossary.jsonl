@@ -205,3 +205,139 @@
 {"id":"ru-0205","category":"culture","term":"трон не трогай","definition":"Обсуждение или запрет действия; не положительная команда.","source":"original_curated_seed","actionable":false}
 {"id":"ru-0206","category":"culture","term":"метеор по воробьям","definition":"Авторская шутка о промахе метеором.","source":"original_curated_seed","actionable":false}
 {"id":"ru-0207","category":"culture","term":"купи варды пожалуйста","definition":"Может быть обращением к союзнику; не команда без контекста и режима активации.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0208","category":"heroes","term":"мортра","definition":"Phantom Assassin, историческое имя.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0209","category":"heroes","term":"па","definition":"Сокращение Phantom Assassin.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0210","category":"heroes","term":"леорик","definition":"Историческое имя Wraith King.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0211","category":"heroes","term":"спектра","definition":"Spectre.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0212","category":"heroes","term":"боник","definition":"Clinkz, историческое прозвище.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0213","category":"heroes","term":"гиро","definition":"Gyrocopter.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0214","category":"heroes","term":"нага","definition":"Naga Siren.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0215","category":"heroes","term":"темпларка","definition":"Templar Assassin.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0216","category":"heroes","term":"та","definition":"Templar Assassin в разговоре о героях.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0217","category":"heroes","term":"мипарь","definition":"Meepo.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0218","category":"heroes","term":"друид","definition":"Lone Druid.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0219","category":"heroes","term":"цк","definition":"Chaos Knight.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0220","category":"heroes","term":"бс","definition":"Bloodseeker.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0221","category":"heroes","term":"джага","definition":"Juggernaut.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0222","category":"heroes","term":"юрнеро","definition":"Историческое имя Juggernaut.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0223","category":"heroes","term":"морф","definition":"Morphling.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0224","category":"heroes","term":"жидкий","definition":"Шутливое обозначение Morphling.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0225","category":"heroes","term":"мк","definition":"Monkey King, но может обозначать иной термин.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0226","category":"heroes","term":"рыба","definition":"Может означать Slark; не уникальная цель.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0227","category":"heroes","term":"медведь","definition":"Ursa, Lone Druid или его призванный медведь; требуется контекст.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0228","category":"heroes","term":"снайп","definition":"Sniper.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0229","category":"heroes","term":"жук","definition":"Прозвище Weaver, не уникальное.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0230","category":"heroes","term":"алхим","definition":"Alchemist.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0231","category":"heroes","term":"гуля","definition":"Lifestealer.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0232","category":"heroes","term":"аппарат","definition":"Ancient Apparition.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0233","category":"heroes","term":"бэтик","definition":"Batrider.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0234","category":"heroes","term":"бист","definition":"Beastmaster.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0235","category":"heroes","term":"панда","definition":"Brewmaster в разговоре о героях.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0236","category":"heroes","term":"бруда","definition":"Broodmother.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0237","category":"heroes","term":"кент","definition":"Centaur Warrunner.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0238","category":"heroes","term":"профетка","definition":"Death Prophet.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0239","category":"heroes","term":"земеля","definition":"Earth Spirit.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0240","category":"heroes","term":"бубна","definition":"Разговорное прозвище Earthshaker.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0241","category":"heroes","term":"энча","definition":"Enchantress.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0242","category":"heroes","term":"висп","definition":"Историческое имя Io.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0243","category":"heroes","term":"леший","definition":"Leshrac.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0244","category":"heroes","term":"ликан","definition":"Lycan.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0245","category":"heroes","term":"мага","definition":"Magnus в игровом контексте; также форма слова маг.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0246","category":"heroes","term":"таксист","definition":"Шутка про перемещение противников Magnus; не команда.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0247","category":"heroes","term":"феня","definition":"Phoenix.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0248","category":"heroes","term":"квопа","definition":"Queen of Pain.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0249","category":"heroes","term":"акаша","definition":"Историческое имя Queen of Pain.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0250","category":"heroes","term":"рубен","definition":"Разговорное прозвище Rubick.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0251","category":"heroes","term":"раста","definition":"Историческое имя Shadow Shaman.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0252","category":"heroes","term":"скаймаг","definition":"Skywrath Mage.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0253","category":"heroes","term":"селедка","definition":"Шутливое прозвище Slardar.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0254","category":"heroes","term":"арбуз","definition":"Шутливое прозвище Tidehunter.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0255","category":"heroes","term":"тайд","definition":"Tidehunter.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0256","category":"heroes","term":"дерево","definition":"Treant Protector в контексте героев.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0257","category":"heroes","term":"зомби","definition":"Undying или его призванное существо.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0258","category":"heroes","term":"веник","definition":"Venomancer.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0259","category":"heroes","term":"веном","definition":"Venomancer.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0260","category":"play","term":"билд","definition":"Набор предполагаемых предметов и развития героя.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0261","category":"play","term":"афк","definition":"Отсутствие активного управления.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0262","category":"play","term":"тимвайп","definition":"Гибель всей команды в одном столкновении.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0263","category":"play","term":"ерли гейм","definition":"Начальная стадия матча.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0264","category":"play","term":"мид гейм","definition":"Средняя стадия матча.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0265","category":"play","term":"лейт гейм","definition":"Поздняя стадия матча.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0266","category":"play","term":"шмотки","definition":"Игровые предметы.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0267","category":"play","term":"тайминг","definition":"Время наступления события или получения ресурса.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0268","category":"play","term":"засолить","definition":"Разговорно: добиться победы решающими собственными действиями.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0269","category":"play","term":"фотограф","definition":"Иронично о наблюдателе, не участвовавшем в бою.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0270","category":"play","term":"смурф","definition":"Игрок на аккаунте с несоответствующим его навыку рейтингом; ярлык не доказательство.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0271","category":"play","term":"ммр","definition":"Числовой рейтинг подбора матчей.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0272","category":"play","term":"энши","definition":"Древние нейтральные крипы.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0273","category":"play","term":"торментор","definition":"Терзатель; механика и награды зависят от патча.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0274","category":"play","term":"мета","definition":"Распространённые эффективные стратегии текущего патча.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0275","category":"play","term":"мертвый герой","definition":"Разговорная оценка слабой популярности или эффективности героя.","source":"https://www.sportmaster.ru/media/articles/sokrashcheniya-i-sleng-dota-2/","actionable":false}
+{"id":"ru-0276","category":"items","term":"обратка","definition":"Blade Mail, отражение части получаемого урона в соответствии с текущими правилами.","source":"https://steamcommunity.com/sharedfiles/filedetails/?id=172122376","actionable":false}
+{"id":"ru-0277","category":"items","term":"мом","definition":"Mask of Madness.","source":"https://steamcommunity.com/sharedfiles/filedetails/?id=172122376","actionable":false}
+{"id":"ru-0278","category":"items","term":"доминатор","definition":"Helm of the Dominator.","source":"https://steamcommunity.com/sharedfiles/filedetails/?id=172122376","actionable":false}
+{"id":"ru-0279","category":"items","term":"гем","definition":"Gem of True Sight.","source":"https://steamcommunity.com/sharedfiles/filedetails/?id=172122376","actionable":false}
+{"id":"ru-0280","category":"items","term":"тараска","definition":"Heart of Tarrasque.","source":"https://steamcommunity.com/sharedfiles/filedetails/?id=172122376","actionable":false}
+{"id":"ru-0281","category":"items","term":"пайп","definition":"Pipe of Insight.","source":"https://steamcommunity.com/sharedfiles/filedetails/?id=172122376","actionable":false}
+{"id":"ru-0282","category":"items","term":"владмир","definition":"Vladimir's Offering.","source":"https://steamcommunity.com/sharedfiles/filedetails/?id=172122376","actionable":false}
+{"id":"ru-0283","category":"items","term":"некра","definition":"Исторический Necronomicon; доступность предмета зависит от патча.","source":"https://steamcommunity.com/sharedfiles/filedetails/?id=172122376","actionable":false}
+{"id":"ru-0284","category":"items","term":"этериал","definition":"Ethereal Blade.","source":"https://steamcommunity.com/sharedfiles/filedetails/?id=172122376","actionable":false}
+{"id":"ru-0285","category":"items","term":"драмы","definition":"Drums of Endurance.","source":"https://steamcommunity.com/sharedfiles/filedetails/?id=172122376","actionable":false}
+{"id":"ru-0286","category":"items","term":"шипстик","definition":"Scythe of Vyse.","source":"https://steamcommunity.com/sharedfiles/filedetails/?id=172122376","actionable":false}
+{"id":"ru-0287","category":"items","term":"блейдмейл","definition":"Blade Mail.","source":"https://steamcommunity.com/sharedfiles/filedetails/?id=172122376","actionable":false}
+{"id":"ru-0288","category":"play","term":"бекдор","definition":"Атака строений вне обычного продвижения линейных крипов; правила защиты зависят от версии игры.","source":"https://steamcommunity.com/sharedfiles/filedetails?id=198391896","actionable":false}
+{"id":"ru-0289","category":"play","term":"баф","definition":"Положительный эффект.","source":"https://steamcommunity.com/sharedfiles/filedetails?id=198391896","actionable":false}
+{"id":"ru-0290","category":"play","term":"дебаф","definition":"Отрицательный эффект.","source":"https://steamcommunity.com/sharedfiles/filedetails?id=198391896","actionable":false}
+{"id":"ru-0291","category":"play","term":"миссклик","definition":"Ошибочное нажатие мышью.","source":"https://steamcommunity.com/sharedfiles/filedetails?id=198391896","actionable":false}
+{"id":"ru-0292","category":"play","term":"ом","definition":"В контексте OOM — отсутствие маны; само по себе неоднозначно.","source":"https://steamcommunity.com/sharedfiles/filedetails?id=198391896","actionable":false}
+{"id":"ru-0293","category":"play","term":"ре","definition":"Сообщение о возвращении ранее пропавшего противника.","source":"https://steamcommunity.com/sharedfiles/filedetails?id=198391896","actionable":false}
+{"id":"ru-0294","category":"play","term":"откат","definition":"Период до повторной доступности действия.","source":"https://steamcommunity.com/sharedfiles/filedetails?id=198391896","actionable":false}
+{"id":"ru-0295","category":"play","term":"фб","definition":"First Blood, первое убийство героя в матче.","source":"https://steamcommunity.com/sharedfiles/filedetails?id=198391896","actionable":false}
+{"id":"ru-0296","category":"play","term":"кс","definition":"Обвинение в перехвате завершающего убийства у союзника; не устанавливает намерение.","source":"https://steamcommunity.com/sharedfiles/filedetails?id=198391896","actionable":false}
+{"id":"ru-0297","category":"culture","term":"ммр просто цифра","definition":"Ироничная реплика о значении рейтинга.","source":"https://meme-finder.online/memes/topics/dota/","actionable":false}
+{"id":"ru-0298","category":"culture","term":"купи куру","definition":"Историческая шутка о покупке общего курьера; не современная инструкция.","source":"https://meme-finder.online/memes/topics/dota/","actionable":false}
+{"id":"ru-0299","category":"culture","term":"нужны варды","definition":"Просьба или шутка о недостатке обзора.","source":"https://meme-finder.online/memes/topics/dota/","actionable":false}
+{"id":"ru-0300","category":"culture","term":"плюс шесть трентов","definition":"Мем о необычно сильных талантах или балансных изменениях.","source":"https://meme-finder.online/memes/topics/dota/","actionable":false}
+{"id":"ru-0301","category":"culture","term":"вольво","definition":"Шутливое искажение названия Valve в обсуждениях игры.","source":"https://dota2diff.club/humor","actionable":false}
+{"id":"ru-0302","category":"culture","term":"парни","definition":"Обычное обращение к товарищам; также встречается в мемах о командной связи.","source":"https://dota2diff.club/humor","actionable":false}
+{"id":"ru-0303","category":"culture","term":"свага","definition":"Сленг о стиле или уверенности; не игровое действие.","source":"https://dota2diff.club/humor","actionable":false}
+{"id":"ru-0304","category":"culture","term":"подпивас","definition":"Насмешливый ярлык игрока, который играет расслабленно; не факт о состоянии человека.","source":"https://dota2diff.club/humor","actionable":false}
+{"id":"ru-0305","category":"communication","term":"нет маны","definition":"Сообщение о нехватке маны.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0306","category":"communication","term":"ульт на кд","definition":"Сообщение о недоступности ультимативной способности.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0307","category":"communication","term":"не прыгай","definition":"Отрицательная просьба; не команда прыжка.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0308","category":"communication","term":"не байти","definition":"Просьба не провоцировать рискованное столкновение.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0309","category":"communication","term":"назад","definition":"Призыв к отступлению; отдельно от режима управления.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0310","category":"communication","term":"байт","definition":"Провокация противника на действие.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0311","category":"communication","term":"чек","definition":"Проверка объекта или состояния в разговоре.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0312","category":"communication","term":"чекай карту","definition":"Обращение к союзнику; не выполнять автоматически.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0313","category":"communication","term":"пауза","definition":"Просьба приостановить игру; отдельное подтверждение необходимо.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0314","category":"communication","term":"где тп","definition":"Вопрос о доступности телепортации.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0315","category":"communication","term":"нет ульта","definition":"Сообщение о недоступности ульта.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0316","category":"communication","term":"не жми бкб","definition":"Запрет, не следует трактовать как применение предмета.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0317","category":"communication","term":"выкуп есть","definition":"Сообщение о возможном выкупе; не команда.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0318","category":"communication","term":"ульт готов","definition":"Сообщение о готовности ульта.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0319","category":"communication","term":"сейв тп","definition":"Обсуждение спасения или телепортации; неоднозначно.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0320","category":"communication","term":"первый скилл","definition":"Обозначение первого слота способности.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0321","category":"communication","term":"второй скилл","definition":"Обозначение второго слота способности.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0322","category":"communication","term":"третий скилл","definition":"Обозначение третьего слота способности.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0323","category":"communication","term":"ульт","definition":"Ультимативная способность; конкретный слот зависит от героя.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0324","category":"communication","term":"скилл","definition":"Способность или навык игрока.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0325","category":"communication","term":"абилка","definition":"Разговорное название способности.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0326","category":"communication","term":"айтем","definition":"Игровой предмет.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0327","category":"communication","term":"хп","definition":"Очки здоровья.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0328","category":"communication","term":"мп","definition":"Очки маны.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0329","category":"communication","term":"гпм","definition":"Золото в минуту.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0330","category":"communication","term":"хпм","definition":"В некоторых контекстах здоровье в минуту; нестандартный термин, требующий уточнения.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0331","category":"communication","term":"икспм","definition":"Опыт в минуту.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0332","category":"communication","term":"аутплей","definition":"Переигрывание противника.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0333","category":"communication","term":"переапан","definition":"Иронично о чрезмерной силе героя или предмета.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0334","category":"communication","term":"нерф","definition":"Ослабление в обновлении.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0335","category":"communication","term":"ап","definition":"Усиление или повышение уровня.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0336","category":"communication","term":"имба","definition":"Разговорная оценка чрезмерной силы.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0337","category":"communication","term":"патч","definition":"Версия игрового обновления.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0338","category":"communication","term":"тест лобби","definition":"Тренировочная пользовательская игра.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0339","category":"communication","term":"хук","definition":"Meat Hook Pudge или иное притягивающее действие в контексте.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0340","category":"communication","term":"рейдж","definition":"Rage Lifestealer либо эмоциональная реакция.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0341","category":"communication","term":"крик","definition":"Разговорное обозначение нескольких разных способностей.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0342","category":"communication","term":"ульт по воздуху","definition":"Авторская шутка о промахе.","source":"original_curated_seed","actionable":false}
+{"id":"ru-0343","category":"communication","term":"минус пять","definition":"Сообщение о гибели пяти героев; само по себе не приказ.","source":"original_curated_seed","actionable":false}
