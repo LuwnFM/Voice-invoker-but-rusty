@@ -1,5 +1,6 @@
 [workspace]
 members = ["crates/core", "crates/app"]
+exclude = ["crates/native-probe"]
 resolver = "2"
 
 [workspace.package]

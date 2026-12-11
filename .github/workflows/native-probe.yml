@@ -1,0 +1,66 @@
+name: Ada native speech probe
+on:
+  push:
+    paths: ['crates/native-probe/**', 'crates/core/**', '.github/workflows/native-probe.yml']
+  pull_request:
+    paths: ['crates/native-probe/**', 'crates/core/**', '.github/workflows/native-probe.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
+      - name: Resolve development lockfile and compile
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd crates/native-probe
+          cargo +stable generate-lockfile
+          cargo +stable clippy --locked --all-targets -- -D warnings
+          cargo +stable build --locked
+      - if: runner.os == 'Linux'
+        name: Print generated lockfile for review
+        run: cat crates/native-probe/Cargo.lock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-lock-${{ runner.os }}
+          path: crates/native-probe/Cargo.lock
+      - name: Download original V2 and verify hash
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --max-time 180 -o v2.tar.gz 'https://github.com/LuwnFM/Voice-invoker/releases/download/v1.1.0-rc.6/vosk-model-small-ru-invoker.tar.gz'
+          echo 'dcba103f27b209415fae50065d420ab59f171bff7da047f60f3801c09de8ba90  v2.tar.gz' | sha256sum --check
+          mkdir -p model
+          tar -xf v2.tar.gz -C model
+      - name: Official Vosk Linux development runtime
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --max-time 180 -o native.zip 'https://github.com/alphacep/vosk-api/releases/download/v0.3.45/vosk-linux-x86_64-0.3.45.zip'
+          test "$(wc -c < native.zip)" -eq 7185065
+          unzip -q native.zip -d native
+          lib="$(find native -name libvosk.so -type f -print -quit)"
+          test -n "$lib"
+          crates/native-probe/target/debug/ada-native-probe smoke "$lib" model/vosk-model-small-ru-0.22
+      - name: Official Vosk Windows development runtime
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest 'https://github.com/alphacep/vosk-api/releases/download/v0.3.45/vosk-win64-0.3.45.zip' -OutFile native.zip
+          if ((Get-Item native.zip).Length -ne 14882445) { throw 'Unexpected runtime size' }
+          Expand-Archive native.zip -DestinationPath native
+          $lib = Get-ChildItem native -Filter libvosk.dll -Recurse | Select-Object -First 1
+          if (!$lib) { throw 'libvosk.dll missing' }
+          & crates/native-probe/target/debug/ada-native-probe.exe smoke $lib.FullName model/vosk-model-small-ru-0.22
+          if ($LASTEXITCODE -ne 0) { throw 'native smoke failed' }

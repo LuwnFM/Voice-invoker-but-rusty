@@ -1,0 +1,15 @@
+[package]
+name = "ada-native-probe"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[workspace]
+
+[dependencies]
+ada-core = { path = "../core" }
+cpal = "=0.15.3"
+libloading = "=0.8.9"
+rtrb = "=0.3.2"
+serde_json = "=1.0.145"
