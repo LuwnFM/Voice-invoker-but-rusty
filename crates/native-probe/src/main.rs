@@ -142,14 +142,33 @@ fn microphone(library: &Path, model: &Path, seconds: u64, grammar: bool) -> Resu
     diagnostics.finish(&mut engine)
 }
 
+fn offline(library: &Path, model: &Path, file: &Path, grammar: bool) -> Result<(), Box<dyn Error>> {
+    let wav = ada_core::wav::read(std::fs::File::open(file)?)?;
+    let mut diagnostics = Diagnostics::new();
+    let start = Instant::now();
+    let mut engine = if grammar { NativeVosk::open_mode(library, model, wav.rate, Some(&diagnostics.parser)) } else { NativeVosk::open(library, model, wav.rate) }.map_err(|e| format!("{e:?}"))?;
+    let load = start.elapsed();
+    let duration = wav.samples.len() as f64 / f64::from(wav.rate);
+    let decode = Instant::now();
+    for block in wav.samples.chunks(wav.rate.div_ceil(50) as usize) {
+        diagnostics.feed(&mut engine, block)?;
+    }
+    diagnostics.finish(&mut engine)?;
+    let elapsed = decode.elapsed().as_secs_f64();
+    println!("WAV mode={} rate={} source_channels={} audio_seconds={:.3} load_ms={:.1} decode_wall_ms={:.1} rtf={:.4}",
+        if grammar { "grammar" } else { "full" }, wav.rate, wav.source_channels, duration, load.as_secs_f64() * 1000.0, elapsed * 1000.0, elapsed / duration);
+    Ok(())
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
-    if args.len() < 3 { return Err("usage: ada-native-probe smoke|grammar-smoke|mic|grammar-mic <trusted-libvosk> <model-dir> [seconds]".into()); }
+    if args.len() < 3 { return Err("usage: ada-native-probe smoke|grammar-smoke|mic|grammar-mic|wav|grammar-wav <trusted-libvosk> <model-dir> [seconds|file.wav]".into()); }
     let library = Path::new(&args[1]);
     let model = Path::new(&args[2]);
     match args[0].to_str() {
         Some(mode @ ("smoke" | "grammar-smoke")) if args.len() == 3 => smoke(library, model, mode == "grammar-smoke"),
         Some(mode @ ("mic" | "grammar-mic")) if args.len() == 4 => microphone(library, model, args[3].to_str().ok_or("invalid duration")?.parse()?, mode == "grammar-mic"),
+        Some(mode @ ("wav" | "grammar-wav")) if args.len() == 4 => offline(library, model, Path::new(&args[3]), mode == "grammar-wav"),
         _ => Err("invalid mode or arguments".into()),
     }
 }

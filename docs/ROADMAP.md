@@ -62,3 +62,5 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [x] Native probe пропускает частичные и финальные транскрипты через FinalGate с обязательным обращением; печатает только диагностическое решение, не выполняет действие. Физический микрофон и акустика остаются непроверенными.
 
 - [x] Experimental native command grammar: generated from parser configuration, full-phrase OOV rejection, [unk], separate explicit mode and CI smoke. Live switching and acoustic comparison pending.
+
+- [x] Offline native WAV evaluation for full/grammar modes, strict bounded PCM16 decoding, load/throughput metrics. Paired recordings and WASM comparison remain to be collected.
