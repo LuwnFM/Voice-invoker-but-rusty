@@ -40,10 +40,8 @@ pub fn read(reader: impl Read) -> io::Result<MonoWav> {
             b"data" => Some(&mut pcm),
             _ => None,
         };
-        if let Some(slot) = slot {
-            if slot.replace(payload).is_some() {
-                return Err(invalid("duplicate fmt or data"));
-            }
+        if slot.and_then(|slot| slot.replace(payload)).is_some() {
+            return Err(invalid("duplicate fmt or data"));
         }
         chunks = rest;
     }

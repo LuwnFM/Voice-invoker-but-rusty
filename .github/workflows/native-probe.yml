@@ -50,6 +50,7 @@ jobs:
           test -n "$lib"
           crates/native-probe/target/debug/ada-native-probe smoke "$lib" model/vosk-model-small-ru-0.22
           crates/native-probe/target/debug/ada-native-probe grammar-smoke "$lib" model/vosk-model-small-ru-0.22
+          crates/native-probe/target/debug/ada-native-probe grammar-smoke "$lib" model/vosk-model-small-ru-0.22 --hero pudge
       - name: Official Vosk Windows development runtime
         if: runner.os == 'Windows'
         shell: pwsh
@@ -64,3 +65,5 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'native smoke failed' }
           & crates/native-probe/target/debug/ada-native-probe.exe grammar-smoke $lib.FullName model/vosk-model-small-ru-0.22
           if ($LASTEXITCODE -ne 0) { throw 'grammar smoke failed' }
+          & crates/native-probe/target/debug/ada-native-probe.exe grammar-smoke $lib.FullName model/vosk-model-small-ru-0.22 --hero pudge
+          if ($LASTEXITCODE -ne 0) { throw 'hero grammar smoke failed' }

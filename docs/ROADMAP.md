@@ -66,3 +66,5 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [x] Offline native WAV evaluation for full/grammar modes, strict bounded PCM16 decoding, load/throughput metrics. Paired recordings and WASM comparison remain to be collected.
 
 - [x] Hero-scoped named-ability intent and grammar candidates, 215 curated spoken aliases, 39 heroes; all 128 IDs selectable, others use universal slots only until curated. No ability binding inference or GSI yet.
+
+- [x] Native probe device enumeration and explicit unique name selection; fail if missing/ambiguous rather than switching. Persistent endpoint IDs, reconnect and real devices pending.

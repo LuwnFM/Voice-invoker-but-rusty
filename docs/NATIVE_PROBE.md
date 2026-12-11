@@ -18,3 +18,7 @@ CI downloads V2 with verified SHA256 and official pinned-version Vosk runtime. U
 ## Offline comparison
 
 Use `wav <trusted-libvosk> <model-dir> <file.wav>` and `grammar-wav` with the same local PCM16 mono/stereo RIFF WAV (8–192 kHz, <=120 seconds, <=128 MiB). Only user-selected audio, no recordings or game input. Outputs typed decisions, model load time, decode wall time (includes diagnostic printing) and real-time factor. This is offline throughput, not microphone-to-command latency or an accuracy metric. No implicit resampling; the engine receives source rate and mono PCM. WAVE_FORMAT_EXTENSIBLE, float, compressed formats and multiple data chunks are deliberately unsupported.
+
+## Input device selection
+
+`ada-native-probe devices` lists available inputs and native formats without starting capture. `mic ... 20 --device "exact name" --hero pudge` or `grammar-mic` selects an explicit unique endpoint name; missing/duplicate names fail without silently switching. Omitting --device keeps the OS default. Endpoint IDs, reconnect and real hardware tests remain open. CI adds a Pudge grammar initialization smoke using original V2.

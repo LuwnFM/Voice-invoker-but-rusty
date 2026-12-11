@@ -105,5 +105,11 @@ mod tests {
         assert!(all.contains("метеор шесть"));
         assert!(all.contains("ада подготовь метеор"));
         assert!(all.len() < 5000);
+        let mut pudge = Interpreter { address: AddressMode::Required, ..Interpreter::default() };
+        assert!(pudge.select_hero("pudge"));
+        let all = candidates(&pudge);
+        assert!(all.contains("ада примени хук шесть"));
+        assert!(!all.contains("ада метеор"));
+        assert!(!all.contains("ада примени хекс"));
     }
 }

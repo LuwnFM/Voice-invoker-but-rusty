@@ -87,10 +87,36 @@ fn capture<T: cpal::SizedSample + Copy>(
     }
 }
 
-fn microphone(library: &Path, model: &Path, seconds: u64, grammar: bool, hero: Option<&str>) -> Result<(), Box<dyn Error>> {
+fn list_devices() -> Result<(), Box<dyn Error>> {
+    let host = cpal::default_host();
+    let default = host.default_input_device().and_then(|d| d.name().ok());
+    println!("Default input: {:?}", default);
+    for device in host.input_devices()? {
+        let name = match device.name() {
+            Ok(name) => name,
+            Err(error) => { eprintln!("Unreadable device name: {error}"); continue; }
+        };
+        match device.default_input_config() {
+            Ok(cfg) => println!("{name:?}: {} Hz, {} channels, {:?}", cfg.sample_rate().0, cfg.channels(), cfg.sample_format()),
+            Err(error) => println!("{name:?}: unavailable: {error}"),
+        }
+    }
+    Ok(())
+}
+
+fn choose_device(host: &cpal::Host, requested: Option<&str>) -> Result<cpal::Device, Box<dyn Error>> {
+    let Some(name) = requested else { return host.default_input_device().ok_or_else(|| "no default microphone".into()); };
+    let mut matching = host.input_devices()?.filter(|device| device.name().is_ok_and(|n| n == name));
+    let device = matching.next().ok_or("requested microphone not found")?;
+    if matching.next().is_some() { return Err("ambiguous microphone name; use OS default instead".into()); }
+    Ok(device)
+}
+
+fn microphone(library: &Path, model: &Path, seconds: u64, grammar: bool, hero: Option<&str>, requested: Option<&str>) -> Result<(), Box<dyn Error>> {
     if !(1..=120).contains(&seconds) { return Err("duration must be 1..120 seconds".into()); }
     let host = cpal::default_host();
-    let device = host.default_input_device().ok_or("no default microphone")?;
+    let device = choose_device(&host, requested)?;
+    println!("Device: {:?}", device.name()?);
     let config = device.default_input_config()?;
     let format = AudioFormat::new(config.sample_rate().0, config.channels() as usize).map_err(|e| format!("{e:?}"))?;
     let channels = format.channels();
@@ -164,17 +190,28 @@ fn offline(library: &Path, model: &Path, file: &Path, grammar: bool, hero: Optio
 
 fn main() -> Result<(), Box<dyn Error>> {
     let mut args: Vec<_> = std::env::args_os().skip(1).collect();
-    let hero = if args.len() >= 2 && args[args.len()-2] == "--hero" {
-        let value = args.pop().unwrap().into_string().map_err(|_| "invalid hero ID")?;
+    if args.len() == 1 && args[0] == "devices" { return list_devices(); }
+    let mut hero = None;
+    let mut requested = None;
+    while args.len() >= 2 {
+        let target = match args[args.len()-2].to_str() {
+            Some("--hero") => &mut hero,
+            Some("--device") => &mut requested,
+            _ => break,
+        };
+        if target.is_some() { return Err("duplicate option".into()); }
+        *target = Some(args.pop().unwrap().into_string().map_err(|_| "invalid option value")?);
         args.pop();
-        Some(value)
-    } else { None };
-    if args.len() < 3 { return Err("usage: ada-native-probe smoke|grammar-smoke|mic|grammar-mic|wav|grammar-wav <trusted-libvosk> <model-dir> [seconds|file.wav] [--hero ID]".into()); }
+    }
+    if requested.is_some() && !matches!(args.first().and_then(|s| s.to_str()), Some("mic" | "grammar-mic")) {
+        return Err("--device only applies to microphone modes".into());
+    }
+    if args.len() < 3 { return Err("usage: ada-native-probe smoke|grammar-smoke|mic|grammar-mic|wav|grammar-wav <trusted-libvosk> <model-dir> [seconds|file.wav] [--hero ID] [--device NAME]; or devices".into()); }
     let library = Path::new(&args[1]);
     let model = Path::new(&args[2]);
     match args[0].to_str() {
         Some(mode @ ("smoke" | "grammar-smoke")) if args.len() == 3 => smoke(library, model, mode == "grammar-smoke", hero.as_deref()),
-        Some(mode @ ("mic" | "grammar-mic")) if args.len() == 4 => microphone(library, model, args[3].to_str().ok_or("invalid duration")?.parse()?, mode == "grammar-mic", hero.as_deref()),
+        Some(mode @ ("mic" | "grammar-mic")) if args.len() == 4 => microphone(library, model, args[3].to_str().ok_or("invalid duration")?.parse()?, mode == "grammar-mic", hero.as_deref(), requested.as_deref()),
         Some(mode @ ("wav" | "grammar-wav")) if args.len() == 4 => offline(library, model, Path::new(&args[3]), mode == "grammar-wav", hero.as_deref()),
         _ => Err("invalid mode or arguments".into()),
     }
