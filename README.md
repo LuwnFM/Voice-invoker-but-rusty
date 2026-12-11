@@ -65,3 +65,5 @@ Windows diagnostic: `ada-native-probe window-probe 30 mouse4` (or `f8`, `mouse5`
 Опциональный офлайн-эксперимент [rubato](docs/NATIVE_DESKTOP.md): `cargo run --release --manifest-path crates/resample-probe/Cargo.toml -- input.wav new-output.wav`. Сравнение с внутренним преобразованием Vosk, без изменения рабочего аудиопотока.
 
 [Адаптация V3](model-tools/README.md) и [лёгкие альтернативы ASR](docs/ASR_CANDIDATES.md): корпус и список отсутствующих слов генерируются CI; модель ещё не пересобрана. V2 сохранена без изменений.
+
+Экспериментальный сравнительный стенд V2/Zipformer CPU: [описание](docs/ASR_CANDIDATES.md), [workflow](.github/workflows/asr-comparison.yml). Python только для разработки.

@@ -1,0 +1,55 @@
+name: Ada CPU ASR comparison
+on:
+  workflow_dispatch:
+  push:
+    paths: ['model-tools/compare_asr.py', 'model-tools/requirements-eval.txt', '.github/workflows/asr-comparison.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r model-tools/requirements-eval.txt
+      - name: Fetch pinned public speech test and model snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p zipformer/test_wavs model
+          base=https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ru-vosk-int8-2025-08-16/resolve/31fa603e4f31279c6e1f7600fed13dc4312663ab
+          for file in encoder.int8.onnx decoder.onnx joiner.int8.onnx tokens.txt test_wavs/0.wav test_wavs/1.wav; do
+            curl --fail --location --retry 2 --max-time 120 "$base/$file" -o "zipformer/$file"
+          done
+          echo '89b3088a9e20e1ef7f2e85ce1a3478afe6a9c4ac57369cabcc4beb8e95328ea0  zipformer/decoder.onnx' | sha256sum --check
+          sha256sum zipformer/*.onnx zipformer/tokens.txt zipformer/test_wavs/*.wav > zipformer-sha256.txt
+          curl --fail --location --retry 2 --max-time 180 -o v2.tar.gz 'https://github.com/LuwnFM/Voice-invoker/releases/download/v1.1.0-rc.6/vosk-model-small-ru-invoker.tar.gz'
+          echo 'dcba103f27b209415fae50065d420ab59f171bff7da047f60f3801c09de8ba90  v2.tar.gz' | sha256sum --check
+          tar -xf v2.tar.gz -C model
+      - name: Compare CPU offline throughput on identical PCM
+        shell: bash
+        run: |
+          set -euo pipefail
+          python model-tools/compare_asr.py vosk model/vosk-model-small-ru-0.22 zipformer/test_wavs/*.wav --smoke | tee vosk.jsonl
+          python model-tools/compare_asr.py zipformer zipformer zipformer/test_wavs/*.wav --smoke | tee zipformer.jsonl
+          python - <<'PY'
+          import json
+          def records(name):
+              return [json.loads(x) for x in open(name) if x.strip().startswith("{")]
+          a,b = records("vosk.jsonl"),records("zipformer.jsonl")
+          assert [x["pcm_sha256"] for x in a if x["type"]=="sample"] == [x["pcm_sha256"] for x in b if x["type"]=="sample"]
+          for x in a+b:
+              if x["type"]=="sample":
+                  print(f'ASR_BENCH {x["engine"]} {x["file"]} RTF={x["rtf"]:.4f} decode_ms={x["decode_ms"]:.1f}')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: asr-comparison
+          path: |
+            vosk.jsonl
+            zipformer.jsonl
+            zipformer-sha256.txt
