@@ -49,6 +49,7 @@ jobs:
           lib="$(find native -name libvosk.so -type f -print -quit)"
           test -n "$lib"
           crates/native-probe/target/debug/ada-native-probe smoke "$lib" model/vosk-model-small-ru-0.22
+          crates/native-probe/target/debug/ada-native-probe grammar-smoke "$lib" model/vosk-model-small-ru-0.22
       - name: Official Vosk Windows development runtime
         if: runner.os == 'Windows'
         shell: pwsh
@@ -61,3 +62,5 @@ jobs:
           if (!$lib) { throw 'libvosk.dll missing' }
           & crates/native-probe/target/debug/ada-native-probe.exe smoke $lib.FullName model/vosk-model-small-ru-0.22
           if ($LASTEXITCODE -ne 0) { throw 'native smoke failed' }
+          & crates/native-probe/target/debug/ada-native-probe.exe grammar-smoke $lib.FullName model/vosk-model-small-ru-0.22
+          if ($LASTEXITCODE -ne 0) { throw 'grammar smoke failed' }

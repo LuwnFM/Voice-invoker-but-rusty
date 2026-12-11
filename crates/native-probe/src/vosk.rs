@@ -1,12 +1,14 @@
 //! Audited development-only adapter to the official Vosk C ABI.
 //! The binary library must come from a trusted, explicitly selected vendor directory.
-use ada_core::speech::{Capabilities, Recognizer, SpeechError, Transcript, TranscriptKind};
+use ada_core::{command::Interpreter, grammar, speech::{Capabilities, Recognizer, SpeechError, Transcript, TranscriptKind}};
 use libloading::Library;
 use std::{ffi::{CStr, CString, c_char, c_int, c_void}, path::Path, ptr::NonNull};
 
 type NewModel = unsafe extern "C" fn(*const c_char) -> *mut c_void;
 type Free = unsafe extern "C" fn(*mut c_void);
 type NewRecognizer = unsafe extern "C" fn(*mut c_void, f32) -> *mut c_void;
+type NewGrammar = unsafe extern "C" fn(*mut c_void, f32, *const c_char) -> *mut c_void;
+type FindWord = unsafe extern "C" fn(*mut c_void, *const c_char) -> c_int;
 type Accept = unsafe extern "C" fn(*mut c_void, *const i16, c_int) -> c_int;
 type ResultFn = unsafe extern "C" fn(*mut c_void) -> *const c_char;
 
@@ -14,6 +16,8 @@ struct Api {
     model_new: NewModel,
     model_free: Free,
     recognizer_new: NewRecognizer,
+    recognizer_new_grm: Option<NewGrammar>,
+    find_word: Option<FindWord>,
     recognizer_free: Free,
     accept: Accept,
     result: ResultFn,
@@ -50,6 +54,8 @@ impl Api {
                 model_new: *lib.get::<NewModel>(b"vosk_model_new\0").map_err(backend)?,
                 model_free: *lib.get::<Free>(b"vosk_model_free\0").map_err(backend)?,
                 recognizer_new: *lib.get::<NewRecognizer>(b"vosk_recognizer_new\0").map_err(backend)?,
+                recognizer_new_grm: lib.get::<NewGrammar>(b"vosk_recognizer_new_grm\0").ok().map(|f| *f),
+                find_word: lib.get::<FindWord>(b"vosk_model_find_word\0").ok().map(|f| *f),
                 recognizer_free: *lib.get::<Free>(b"vosk_recognizer_free\0").map_err(backend)?,
                 accept: *lib.get::<Accept>(b"vosk_recognizer_accept_waveform_s\0").map_err(backend)?,
                 result: *lib.get::<ResultFn>(b"vosk_recognizer_result\0").map_err(backend)?,
@@ -69,10 +75,15 @@ pub struct NativeVosk {
     rate: u32,
     utterance: u64,
     finished: bool,
+    grammar_capable: bool,
 }
 
 impl NativeVosk {
     pub fn open(library: &Path, directory: &Path, rate: u32) -> Result<Self, SpeechError> {
+        Self::open_mode(library, directory, rate, None)
+    }
+
+    pub fn open_mode(library: &Path, directory: &Path, rate: u32, parser: Option<&Interpreter>) -> Result<Self, SpeechError> {
         if !(8_000..=192_000).contains(&rate) {
             return Err(SpeechError::UnsupportedFormat);
         }
@@ -81,19 +92,43 @@ impl NativeVosk {
         if !directory.is_dir() {
             return Err(SpeechError::ModelUnavailable);
         }
+        let dynamic_graph = directory.join("graph/HCLr.fst").is_file() && directory.join("graph/Gr.fst").is_file() && !directory.join("graph/HCLG.fst").exists();
         let path = CString::new(path).map_err(backend)?;
         let api = Api::open(library)?;
+        let grammar_capable = dynamic_graph && api.recognizer_new_grm.is_some() && api.find_word.is_some();
+        if parser.is_some() && !grammar_capable { return Err(backend("dynamic graph or grammar ABI unavailable; use full graph")); }
         // SAFETY: valid NUL-terminated path, owned model and recognizer handles.
         let model = NonNull::new(unsafe { (api.model_new)(path.as_ptr()) })
             .ok_or(SpeechError::ModelUnavailable)?;
-        let recognizer = match NonNull::new(unsafe { (api.recognizer_new)(model.as_ptr(), rate as f32) }) {
-            Some(handle) => handle,
-            None => {
+        // Build and validate the grammar before entering the native constructor.
+        let result = (|| -> Result<*mut c_void, SpeechError> {
+            if let Some(parser) = parser {
+                let find = api.find_word.ok_or_else(|| backend("word lookup unavailable"))?;
+                let known = |word: &str| CString::new(word).is_ok_and(|word| unsafe { find(model.as_ptr(), word.as_ptr()) >= 0 });
+                if !known("[unk]") { return Err(backend("missing [unk]; use full graph")); }
+                let mut plan = grammar::plan(parser, known);
+                if !plan.phrases.iter().any(|p| p == "ада стоп") {
+                    return Err(backend("required wake/stop tokens missing; use full graph"));
+                }
+                println!("GRAMMAR supported={} omitted={}", plan.phrases.len(), plan.omitted.len());
+                let missing: std::collections::BTreeSet<_> = plan.omitted.values().flatten().collect();
+                println!("GRAMMAR missing words: {missing:?}");
+                plan.phrases.push("[unk]".into());
+                let json = CString::new(serde_json::to_string(&plan.phrases).map_err(backend)?).map_err(backend)?;
+                let create = api.recognizer_new_grm.ok_or_else(|| backend("grammar unavailable"))?;
+                Ok(unsafe { create(model.as_ptr(), rate as f32, json.as_ptr()) })
+            } else {
+                Ok(unsafe { (api.recognizer_new)(model.as_ptr(), rate as f32) })
+            }
+        })();
+        let recognizer = match result.and_then(|ptr| NonNull::new(ptr).ok_or_else(|| backend("recognizer creation failed"))) {
+            Ok(handle) => handle,
+            Err(error) => {
                 unsafe { (api.model_free)(model.as_ptr()) };
-                return Err(backend("recognizer creation failed"));
+                return Err(error);
             }
         };
-        Ok(Self { api, model, recognizer, rate, utterance: 1, finished: false })
+        Ok(Self { api, model, recognizer, rate, utterance: 1, finished: false, grammar_capable })
     }
 
     fn emit(&mut self, kind: TranscriptKind, function: ResultFn) -> Result<Vec<Transcript>, SpeechError> {
@@ -116,8 +151,8 @@ impl NativeVosk {
 
 impl Recognizer for NativeVosk {
     fn capabilities(&self) -> Capabilities {
-        // Full graph mode only in this probe; grammar support is not exposed yet.
-        Capabilities { streaming: true, dynamic_grammar: false, vocabulary_lookup: false }
+        // A new recognizer is required to switch modes; no mid-utterance mutation.
+        Capabilities { streaming: true, dynamic_grammar: self.grammar_capable, vocabulary_lookup: self.api.find_word.is_some() }
     }
     fn sample_rate(&self) -> u32 { self.rate }
     fn accept_pcm(&mut self, mono: &[i16]) -> Result<Vec<Transcript>, SpeechError> {

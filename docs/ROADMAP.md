@@ -60,3 +60,5 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 
 - [x] RU корпус v0.3: 358 терминов и 1100 отрицательных примеров; разговорные формы «кура» и отдельные явные команды выбора курьера.
 - [x] Native probe пропускает частичные и финальные транскрипты через FinalGate с обязательным обращением; печатает только диагностическое решение, не выполняет действие. Физический микрофон и акустика остаются непроверенными.
+
+- [x] Experimental native command grammar: generated from parser configuration, full-phrase OOV rejection, [unk], separate explicit mode and CI smoke. Live switching and acoustic comparison pending.
