@@ -1,6 +1,6 @@
-# Russian Dota language corpus (seed v0.2)
+# Russian Dota language corpus (seed v0.3)
 
-343 curated entries, 343 synthetic QA examples, 1070 synthetic negative text samples. Definitions and example utterances are original summaries, not copied articles or scraped chat. Not a complete real-world dataset, not acoustic training data; no claim of corpus coverage or trained model. Intent = knowledge/discussion, never a game action. No chat identifiers or recordings.
+358 curated entries, 358 synthetic QA examples, 1100 synthetic negative text samples. Definitions and example utterances are original summaries, not copied articles or scraped chat. Not a complete real-world dataset, not acoustic training data; no claim of corpus coverage or trained model. Intent = knowledge/discussion, never a game action. No chat identifiers or recordings.
 
 The knowledge QA set is generated directly from the glossary and is NOT an independent test set. Negative samples are regression fixtures, not a held-out evaluation of ASR or LLM. Split future real recordings by speaker/session, deduplicate before training, keep patch provenance. Corpus terms can collide with legacy commands (инвиз, дизарм); context matters. Do not feed jokes, general text, quotes or teammate conversation into executable grammar. Unknown terms do not become commands. Keep voice activation, final transcript gate and explicit user intent separate.
 
@@ -22,3 +22,7 @@ Consulted public dictionaries and meme references; added original short definiti
 - slang: https://steamcommunity.com/sharedfiles/filedetails?id=198391896
 - memes: https://meme-finder.online/memes/topics/dota/
 - diff: https://dota2diff.club/humor
+
+## v0.3: courier and spoken aliases
+
+User-confirmed meaning «кура» = courier; public vocabulary references: https://escorenews.com/ru/dota-2/article/44886-studentka-iz-krasnoyarska-napisala-diplom-po-yazyku-doterov-ey-postavili-otlichno, https://steamcommunity.com/sharedfiles/filedetails/?id=2053788514, https://makefrag.ru/terminy-i-slengovye-oboznacheniya-v-dota-2. Original definitions and synthetic adversarial examples only. Bare aliases remain noncommands; explicit selection is handled separately by the universal interpreter.

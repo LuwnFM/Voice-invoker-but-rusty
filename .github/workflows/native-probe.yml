@@ -24,6 +24,7 @@ jobs:
           set -euo pipefail
           cd crates/native-probe
           cargo +stable clippy --locked --all-targets -- -D warnings
+          cargo +stable test --locked
           cargo +stable build --locked
       - uses: actions/upload-artifact@v4
         with:

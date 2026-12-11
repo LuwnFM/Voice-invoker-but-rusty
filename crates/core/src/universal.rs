@@ -15,6 +15,9 @@ pub const FIXED: &[(&str, Command)] = &[
     ("камера на меня", Command::CenterCamera),
     ("сетка", Command::ShowGrid),
     ("выбери курьера", Command::SelectCourier),
+    ("выбери куру", Command::SelectCourier),
+    ("выбери курьерчика", Command::SelectCourier),
+    ("выбери курицу", Command::SelectCourier),
     ("доставь предметы", Command::DeliverItems),
     ("открой магазин", Command::OpenShop),
     ("закрой магазин", Command::CloseShop),
@@ -79,5 +82,8 @@ mod tests {
         assert!(p.parse_final("ада камера вправо потом влево").is_err());
         assert!(p.parse_final("надо атакуй").is_err());
         assert!(p.parse_final("ада атакуй шесть два").is_ok());
+        for phrase in ["ада кура", "ада курьер", "ада курьерчик", "ада купи куру", "ада не выбирай куру", "ада выбери куру потом", "выбери куру"] {
+            assert!(p.parse_final(phrase).is_err(), "{phrase}");
+        }
     }
 }

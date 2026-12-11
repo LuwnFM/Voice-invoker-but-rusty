@@ -1,33 +1,57 @@
 //! Local recognition probe. No game input, no automatic downloads or recordings.
 mod vosk;
-use ada_core::{audio::AudioFormat, speech::{Recognizer, TranscriptKind}};
+use ada_core::{audio::AudioFormat, command::{AddressMode, Interpreter}, speech::{Decision, FinalGate, Recognizer, Transcript, TranscriptKind}};
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use rtrb::{Producer, RingBuffer};
 use std::{error::Error, path::Path, sync::{Arc, atomic::{AtomicBool, Ordering}}, time::{Duration, Instant}};
 use vosk::NativeVosk;
 
-fn report(engine: &mut NativeVosk, samples: &[i16]) -> Result<(), Box<dyn Error>> {
-    for event in engine.accept_pcm(samples).map_err(|e| format!("{e:?}"))? {
-        if event.kind == TranscriptKind::Final && !event.text.is_empty() {
-            println!("FINAL {}: {}", event.utterance, event.text);
+struct Diagnostics {
+    parser: Interpreter,
+    gate: FinalGate,
+}
+
+impl Diagnostics {
+    fn new() -> Self {
+        Self {
+            parser: Interpreter { address: AddressMode::Required, ..Interpreter::default() },
+            gate: FinalGate::default(),
         }
     }
-    Ok(())
-}
-fn finish(engine: &mut NativeVosk) -> Result<(), Box<dyn Error>> {
-    for event in engine.finish().map_err(|e| format!("{e:?}"))? {
-        println!("END {}: {}", event.utterance, event.text);
+
+    fn observe(&mut self, event: &Transcript) -> Decision {
+        self.gate.read(&self.parser, event)
     }
-    Ok(())
+
+    fn report(&mut self, events: Vec<Transcript>) {
+        for event in events {
+            let decision = self.observe(&event);
+            if event.kind == TranscriptKind::Final && !event.text.is_empty() {
+                println!("FINAL {}: {} => {:?}", event.utterance, event.text, decision);
+            }
+        }
+    }
+
+    fn feed(&mut self, engine: &mut NativeVosk, samples: &[i16]) -> Result<(), Box<dyn Error>> {
+        self.report(engine.accept_pcm(samples).map_err(|e| format!("{e:?}"))?);
+        Ok(())
+    }
+
+    fn finish(&mut self, engine: &mut NativeVosk) -> Result<(), Box<dyn Error>> {
+        self.report(engine.finish().map_err(|e| format!("{e:?}"))?);
+        Ok(())
+    }
 }
+
 fn smoke(library: &Path, model: &Path) -> Result<(), Box<dyn Error>> {
     let mut engine = NativeVosk::open(library, model, 48_000).map_err(|e| format!("{e:?}"))?;
+    let mut diagnostics = Diagnostics::new();
     let block = [0_i16; 960];
-    for _ in 0..50 { report(&mut engine, &block)?; }
-    finish(&mut engine)?;
+    for _ in 0..50 { diagnostics.feed(&mut engine, &block)?; }
+    diagnostics.finish(&mut engine)?;
     engine.reset().map_err(|e| format!("{e:?}"))?;
-    report(&mut engine, &block)?;
-    finish(&mut engine)?;
+    diagnostics.feed(&mut engine, &block)?;
+    diagnostics.finish(&mut engine)?;
     println!("NATIVE_VOSK_SMOKE_OK");
     Ok(())
 }
@@ -71,6 +95,7 @@ fn microphone(library: &Path, model: &Path, seconds: u64) -> Result<(), Box<dyn 
     let rate = format.sample_rate();
     println!("Input: {} Hz, {} channels, {:?}", rate, channels, config.sample_format());
     let mut engine = NativeVosk::open(library, model, rate).map_err(|e| format!("{e:?}"))?;
+    let mut diagnostics = Diagnostics::new();
     let (mut producer, mut consumer) = RingBuffer::new(rate as usize * 2);
     let failed = Arc::new(AtomicBool::new(false));
     let failure = failed.clone();
@@ -95,12 +120,12 @@ fn microphone(library: &Path, model: &Path, seconds: u64) -> Result<(), Box<dyn 
         while let Ok(sample) = consumer.pop() {
             block.push(sample);
             if block.len() == block_len {
-                report(&mut engine, &block)?;
+                diagnostics.feed(&mut engine, &block)?;
                 block.clear();
                 break;
             }
         }
-        if block.len() < block_len && consumer.is_empty() {
+        if consumer.is_empty() {
             std::thread::sleep(Duration::from_millis(2));
         }
     }
@@ -109,12 +134,12 @@ fn microphone(library: &Path, model: &Path, seconds: u64) -> Result<(), Box<dyn 
     while let Ok(sample) = consumer.pop() {
         block.push(sample);
         if block.len() == block_len {
-            report(&mut engine, &block)?;
+            diagnostics.feed(&mut engine, &block)?;
             block.clear();
         }
     }
-    report(&mut engine, &block)?;
-    finish(&mut engine)
+    diagnostics.feed(&mut engine, &block)?;
+    diagnostics.finish(&mut engine)
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
@@ -126,5 +151,35 @@ fn main() -> Result<(), Box<dyn Error>> {
         Some("smoke") if args.len() == 3 => smoke(library, model),
         Some("mic") if args.len() == 4 => microphone(library, model, args[3].to_str().ok_or("invalid duration")?.parse()?),
         _ => Err("invalid mode or arguments".into()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ada_core::command::Command;
+
+    #[test]
+    fn native_diagnostics_gates_transcripts_without_dispatch() {
+        let mut d = Diagnostics::new();
+        let event = |utterance, kind, text: &str| Transcript { utterance, kind, text: text.into() };
+        assert_eq!(d.observe(&event(1, TranscriptKind::Partial, "ада выбери куру")), Decision::Preview);
+        assert_eq!(d.observe(&event(1, TranscriptKind::Final, "ада выбери куру")), Decision::Accepted(Command::SelectCourier));
+        assert_eq!(d.observe(&event(1, TranscriptKind::Final, "ада выбери куру")), Decision::Stale);
+        assert!(matches!(d.observe(&event(2, TranscriptKind::Final, "ада кура умерла")), Decision::Rejected(_)));
+        assert!(matches!(d.observe(&event(3, TranscriptKind::Final, "выбери куру")), Decision::Rejected(_)));
+        assert_eq!(d.observe(&event(4, TranscriptKind::Partial, "ада подготовь")), Decision::Preview);
+        assert_eq!(d.observe(&event(4, TranscriptKind::Final, "ада метеор")), Decision::PreparationCueLost);
+    }
+
+    #[test]
+    fn callback_downmix_and_overflow_are_bounded() {
+        let (mut tx, mut rx) = RingBuffer::new(2);
+        let failed = AtomicBool::new(false);
+        capture(&[100_i16, 300, -100, -300], 2, &mut tx, &failed, f64::from);
+        assert_eq!(rx.pop().unwrap(), 200);
+        assert_eq!(rx.pop().unwrap(), -200);
+        capture(&[1_i16, 2, 3], 1, &mut tx, &failed, f64::from);
+        assert!(failed.load(Ordering::Acquire));
     }
 }
