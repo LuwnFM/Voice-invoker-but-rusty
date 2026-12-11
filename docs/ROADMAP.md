@@ -68,3 +68,5 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [x] Hero-scoped named-ability intent and grammar candidates, 215 curated spoken aliases, 39 heroes; all 128 IDs selectable, others use universal slots only until curated. No ability binding inference or GSI yet.
 
 - [x] Native probe device enumeration and explicit unique name selection; fail if missing/ambiguous rather than switching. Persistent endpoint IDs, reconnect and real devices pending.
+
+- [x] Initial Russian alias coverage of all 128 hero modules (127 named-ability sets + original Invoker), 600 non-Invoker spoken aliases. Remaining abilities, vocabulary/real speech and patch review still open.

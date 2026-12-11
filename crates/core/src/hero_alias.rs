@@ -34,7 +34,8 @@ mod tests {
             assert!(seen.insert((a.hero, a.phrase)), "duplicate {a:?}");
             assert!(game_catalog::hero_abilities(a.hero).any(|(id, _)| id == a.ability), "{a:?}");
         }
-        assert_eq!(seen.len(), 215);
+        assert_eq!(seen.len(), 600);
+        assert!(game_catalog::heroes().all(|hero| hero.internal == "npc_dota_hero_invoker" || for_hero(hero.internal).next().is_some()));
         assert_eq!(hero_id("pudge"), Some("npc_dota_hero_pudge"));
         assert!(hero_id("invalid").is_none());
     }

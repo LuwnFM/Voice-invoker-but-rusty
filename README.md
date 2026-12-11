@@ -51,3 +51,5 @@ cargo run -p ada
 ### Герои
 
 `cargo run -p ada -- --hero pudge --required-address` — «Ада примени хук шесть». `--hero lion` — «Ада примени хекс». Native probe accepts trailing `--hero pudge` in mic, wav and smoke modes. 215 original manually curated spoken aliases for 39 heroes, tied to pinned IDs; not official localization or acoustic validation. Named abilities are intents, not a guarantee of cast availability, target mode or slot. Other heroes retain universal numbered slots. Legacy Invoker phrases remain unchanged. No automatic hero detection yet.
+
+Russian spoken aliases seed expanded to 600 manually curated aliases for 468 ability IDs on all 127 non-Invoker heroes; Invoker retains 143 original phrases. Coverage means at least one named intent per hero, not every ability, patch state, official localization or acoustic support. New aliases are provisional and must be reviewed against V2 and speech samples.
