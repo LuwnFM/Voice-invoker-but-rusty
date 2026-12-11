@@ -70,3 +70,5 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [x] Native probe device enumeration and explicit unique name selection; fail if missing/ambiguous rather than switching. Persistent endpoint IDs, reconnect and real devices pending.
 
 - [x] Initial Russian alias coverage of all 128 hero modules (127 named-ability sets + original Invoker), 600 non-Invoker spoken aliases. Remaining abilities, vocabulary/real speech and patch review still open.
+
+- [x] Local read-only authenticated GSI receiver, five-second freshness, explicit playing state and known hero selection; candidate grammar diagnostics. Actual Dota payload compatibility and live ASR switching pending.

@@ -1,5 +1,6 @@
 //! Local recognition probe. No game input, no automatic downloads or recordings.
 mod vosk;
+mod gsi;
 use ada_core::{audio::AudioFormat, command::{AddressMode, Interpreter}, speech::{Decision, FinalGate, Recognizer, Transcript, TranscriptKind}};
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use rtrb::{Producer, RingBuffer};
@@ -191,6 +192,10 @@ fn offline(library: &Path, model: &Path, file: &Path, grammar: bool, hero: Optio
 fn main() -> Result<(), Box<dyn Error>> {
     let mut args: Vec<_> = std::env::args_os().skip(1).collect();
     if args.len() == 1 && args[0] == "devices" { return list_devices(); }
+    if args.len() == 3 && args[0] == "gsi" {
+        let token = std::env::var("ADA_GSI_TOKEN")?;
+        return gsi::listen(args[1].to_str().ok_or("invalid port")?.parse()?, args[2].to_str().ok_or("invalid duration")?.parse()?, &token);
+    }
     let mut hero = None;
     let mut requested = None;
     while args.len() >= 2 {
