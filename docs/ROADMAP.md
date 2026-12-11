@@ -1,0 +1,34 @@
+# План разработки
+
+## P0 — эталон и технические прототипы
+- [ ] Зафиксировать исходный коммит 1.1.2a: 311d71e1a72848c1476744a9a077dc83db0b3247 (старый репозиторий не изменять).
+- [ ] Инвентаризировать 143 фразы, 11 способностей, 6 префиксов, предметы, касты, очередь, хоткеи, настройки и диагностические сценарии; переносить данные без изменения значений, проверить права распространения.
+- [ ] Проверить native Vosk x64 с Invoker V2: 46 102 389 bytes, SHA256 dcba103f27b209415fae50065d420ab59f171bff7da047f60f3801c09de8ba90. Сравнить native decoder с WASM на одинаковых WAV; проверить зависимые DLL, лицензии и воспроизводимость.
+- [ ] WASAPI capture + resampler + тест речи без игровых нажатий.
+- [ ] Native GUI/GDI overlay prototype on Windows 10/11, no GPU requirement.
+- [ ] Cargo workspace, CI and mock integrations.
+
+## P1 — ядро и совместимость
+- [ ] Typed configuration with migration, safe defaults, bounded queues and errors.
+- [ ] Exact command/phrase parity, custom phrases, dictionary validation, preparation, item slots/named items, deduplication.
+- [ ] Preserve normal 35/90/60/30/40, fast 20/90/30/20/20, turbo 10/90/10/10/10 ms (key/cast/click/alt/chain) and slot wait 1500 ms before benchmarking; optional held input 0/40 ms as legacy.
+- [ ] GSI parser, mock fixtures, stale/no-hero/chat/focus cases, read-only binding import, manual modes and actual cast mode diagnostics.
+- [ ] Standard Windows permissions detection, explicit UAC relaunch or normal game restart; verify with local test application, never bypass integrity restrictions.
+- [ ] Training-only game validation, stop/cancel and cleanup, no input on unknown target or unsafe state.
+
+## P2 — GUI, support and packaging
+- [ ] Compact RU UI, existing visual identity, tray, onboarding, device picker, mic level, speech test, overlay, six configurable hotkeys, diagnostic page.
+- [ ] Three rolling logs, privacy-safe report, opt-in detailed diagnostic mode, export ZIP, recovery and restart, no automatic log uploads.
+- [ ] One offline installer with model and native dependencies, clean-machine tests (no Node/Python/SDK), update/repair/rollback, keep existing data, shortcuts, optional startup. No privileged persistent process.
+- [ ] OBS compatibility optional; GSI remains local HTTP, GUI does not use a web server.
+
+## P3 — validation and first alpha
+- [ ] Compare old/new recognition accuracy and p50/p95/p99 latency, CPU, process-tree RAM, GPU, disk, install size, startup; report measured results, not estimates.
+- [ ] Windows 10/11: ordinary/elevated Dota (consent/refusal), clean install, USB/Bluetooth/default mic, 44.1/48 kHz, multi-monitor/DPI, borderless, GPU-disabled scenario, disconnect/reconnect, long sessions.
+- [ ] CI green including native integration tests and offline install, manual real game training validation with user and affected Win11 tester.
+- [ ] Publish separate alpha only after gates, SHA256 and release notes; stable 1.1.2a remains independent.
+
+## Non-goals
+No kernel driver, injection, VAC bypass, silent privilege escalation, automatic rewriting of Quickcast/hero bindings, or claim of universal compatibility. Do not change the original repository. Pure Rust ASR is a separate feasibility experiment; model compatibility and accuracy take priority.
+
+Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning-only commits.
