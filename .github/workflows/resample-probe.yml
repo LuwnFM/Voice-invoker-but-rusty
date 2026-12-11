@@ -19,13 +19,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup toolchain install stable --profile minimal --component clippy
-      - name: Generate initial experimental lockfile
-        shell: bash
-        run: |
-          cargo +stable generate-lockfile
-          echo 'LOCKFILE_BEGIN'
-          cat Cargo.lock
-          echo 'LOCKFILE_END'
       - run: cargo +stable clippy --locked --all-targets -- -D warnings
       - run: cargo +stable test --locked
       - run: cargo +stable build --locked --release

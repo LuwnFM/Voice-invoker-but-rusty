@@ -80,3 +80,6 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [x] Read-only Win32 foreground/process/client-pixel/DPI probe and explicit F8/Mouse4/Mouse5 PTT transition diagnostics. No native dispatch, focus/chat/permissions real-world validation pending.
 
 - [x] Isolated offline rubato A/B probe for PCM16 44.1/48 to 16 kHz; preallocated FFT buffers, filter-delay trimming, tail flush and synthetic signal tests. CI and transitive lock verification pending; live capture unchanged.
+
+- [x] Pin rubato transitive Cargo.lock from successful CI and keep locked builds.
+- [x] Recover exact V2 adaptation inputs; deterministic V3 text/OOV seed exported by CI, lightweight ASR candidate review. V3 graph build and Zipformer benchmark remain open.

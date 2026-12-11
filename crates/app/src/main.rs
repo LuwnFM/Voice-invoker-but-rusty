@@ -54,6 +54,24 @@ fn main() -> io::Result<()> {
                 println!("OOV_WORDS {}", missing_words.into_iter().collect::<Vec<_>>().join(", "));
                 return Ok(());
             }
+            Some("--prepare-v3") => {
+                let graph = args.next().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected graph path"))?;
+                let output = PathBuf::from(args.next().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected new directory"))?);
+                if args.next().is_some() { return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument")); }
+                let words = Vocabulary::read_graph(File::open(graph)?)?;
+                let seed = ada_core::adaptation::build(&words);
+                // Never overwrite an existing compilation or model directory.
+                std::fs::create_dir(&output)?;
+                let text = seed.text.iter().cloned().collect::<Vec<_>>().join("\n");
+                let missing = seed.missing.keys().cloned().collect::<Vec<_>>().join("\n");
+                let report = seed.missing.iter().map(|(word, count)| format!("{word}\t{count}\n")).collect::<String>();
+                std::fs::write(output.join("extra.txt"), format!("{text}\n"))?;
+                std::fs::write(output.join("oov.txt"), format!("{missing}\n"))?;
+                std::fs::write(output.join("oov-frequency.tsv"), format!("word\tseed_lines\n{report}"))?;
+                std::fs::write(output.join("legacy-reviewed.dic"), ada_core::adaptation::V2_PRONUNCIATIONS)?;
+                println!("V3_SEED lines={} missing_words={}", seed.text.len(), seed.missing.len());
+                return Ok(());
+            }
             Some("--meaning") => {
                 let term = args.next().and_then(|v| v.into_string().ok())
                     .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected term"))?;

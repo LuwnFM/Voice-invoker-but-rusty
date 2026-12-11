@@ -13,3 +13,4 @@ pub mod grammar;
 pub mod wav;
 pub mod hero_alias;
 pub mod desktop;
+pub mod adaptation;
