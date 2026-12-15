@@ -34,9 +34,15 @@ jobs:
           python3 model-tools/v3_prepare_graph.py --kit vosk-model-small-ru-0.22-compile --seed v3-seed/extra-ru.txt --reviewed model-tools/legacy-v2/reviewed-stress-additions.dic --output v3-work
           ls -l vosk-model-small-ru-0.22-compile/db
           cat v3-work/coverage.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniconda-version: latest
+          activate-environment: base
+          auto-activate-base: false
       - name: Install pinned open source graph toolchain
         run: |
           set -euo pipefail
+          source "$CONDA/etc/profile.d/conda.sh"
           conda create -y -p "$RUNNER_TEMP/kaldi-v3" --override-channels -c conda-forge 'kaldi=5.5.1172=cpu_*' 'openfst=1.8.4' 'ngram=1.3.17' python=3.10
           echo "$RUNNER_TEMP/kaldi-v3/bin" >> "$GITHUB_PATH"
           conda list -p "$RUNNER_TEMP/kaldi-v3" --explicit > v3-work/toolchain-lock.txt
