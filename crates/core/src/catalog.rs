@@ -270,6 +270,12 @@ impl Spell {
         )
     }
 
+    /// Runtime extensions are separate from the immutable 143-phrase audit corpus.
+    pub fn intent_phrases(&self, expanded: bool) -> impl Iterator<Item = &'static str> + '_ {
+        let extra: &[&str] = if expanded && self.id == "invoker_ice_wall" { &["айс волл"] } else { &[] };
+        self.phrases(expanded).chain(extra.iter().copied())
+    }
+
     pub fn prepared_id(&self) -> &'static str {
         if self.id == "invoker_cataclysm" {
             "invoker_sun_strike"

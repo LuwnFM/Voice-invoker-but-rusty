@@ -226,10 +226,6 @@ impl Interpreter {
             let (ability, used) = matched.ok_or(ParseError::UnknownCommand)?;
             return Ok(Command::NamedAbility { hero, ability, target: self.target(&rest[used..])? });
         }
-        // Explicit audited variant; historical 743-row corpus stays immutable.
-        if words == ["айс", "волл"] && self.selected_hero == Some("npc_dota_hero_invoker") {
-            return Ok(Command::Cast { ability: "invoker_ice_wall", target: Target::CurrentCursor });
-        }
         let mut prepare = false;
         for prefix in PREPARE_PREFIXES {
             let tokens: Vec<_> = prefix.split_whitespace().collect();
@@ -247,7 +243,7 @@ impl Interpreter {
         // Longest exact phrase wins; the remaining words must be a valid target.
         let mut matched = None;
         for spell in self.invoker_spells() {
-            for phrase in spell.phrases(self.expanded_model) {
+            for phrase in spell.intent_phrases(self.expanded_model) {
                 let tokens: Vec<_> = phrase.split_whitespace().collect();
                 if words.starts_with(&tokens)
                     && matched.as_ref().is_none_or(|(_, len)| tokens.len() > *len)
@@ -334,6 +330,17 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn audited_ice_wall_variant_respects_preparation_and_context() {
+        let p = invoker();
+        assert_eq!(p.parse_final("айс волл"), Ok(Command::Cast { ability: "invoker_ice_wall", target: Target::CurrentCursor }));
+        assert_eq!(p.parse_final("подготовь айс волл"), Ok(Command::Prepare { ability: "invoker_ice_wall" }));
+        assert!(p.parse_final("айс волл шесть").is_err());
+        assert!(Interpreter::default().parse_final("айс волл").is_err());
+        let p = Interpreter { expanded_model: false, ..p };
+        assert!(p.parse_final("айс волл").is_err());
     }
 
     #[test]

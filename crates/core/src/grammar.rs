@@ -20,7 +20,7 @@ pub fn candidates(parser: &Interpreter) -> BTreeSet<String> {
     bodies.insert("отмена".to_owned());
     bodies.extend(FIXED.iter().map(|(phrase, _)| (*phrase).to_owned()));
     for spell in parser.invoker_spells() {
-        for phrase in spell.phrases(parser.expanded_model) {
+        for phrase in spell.intent_phrases(parser.expanded_model) {
             bodies.insert(phrase.to_owned());
             for prefix in PREPARE_PREFIXES {
                 bodies.insert(format!("{prefix} {phrase}"));
@@ -80,7 +80,7 @@ pub fn hotwords(parser: &Interpreter) -> BTreeSet<String> {
     for (phrase, _) in FIXED { add(phrase); }
     add("отмена");
     for spell in parser.invoker_spells() {
-        for phrase in spell.phrases(parser.expanded_model) { add(phrase); }
+        for phrase in spell.intent_phrases(parser.expanded_model) { add(phrase); }
     }
     if let Some(hero) = parser.selected_hero {
         for alias in crate::hero_alias::for_hero(hero) {

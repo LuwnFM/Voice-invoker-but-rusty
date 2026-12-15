@@ -1,0 +1,799 @@
+hero	ability	catalog_name	alias_coverage	behavior_class	upstream_behavior	upstream_owner_match
+npc_dota_hero_antimage	antimage_mana_break	Mana Break	no_alias	passive	Passive	yes
+npc_dota_hero_antimage	antimage_blink	Blink	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_antimage	antimage_counterspell	Counterspell	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_antimage	antimage_persectur	Persecutor	no_alias	passive	Passive	yes
+npc_dota_hero_antimage	antimage_mana_void	Mana Void	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_axe	axe_berserkers_call	Berserker's Call	has_alias	active_candidate	No Target	yes
+npc_dota_hero_axe	axe_battle_hunger	Battle Hunger	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_axe	axe_counter_helix	Counter Helix	no_alias	passive	Passive	yes
+npc_dota_hero_axe	axe_culling_blade	Culling Blade	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_axe	axe_one_man_army	One Man Army	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_bane	bane_enfeeble	Enfeeble	no_alias	active_candidate	Unit Target	yes
+npc_dota_hero_bane	bane_brain_sap	Brain Sap	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_bane	bane_nightmare	Nightmare	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_bane	bane_fiends_grip	Fiend's Grip	has_alias	active_candidate	Unit Target|Channeled	yes
+npc_dota_hero_bane	bane_nightmare_end	Nightmare End	no_alias	hidden_contextual	Hidden|No Target	yes
+npc_dota_hero_bane	bane_ichor_of_nyctasha	Ichor of Nyctasha	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_bloodseeker	bloodseeker_bloodrage	Bloodrage	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_bloodseeker	bloodseeker_blood_bath	Blood Rite	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_bloodseeker	bloodseeker_thirst	Thirst	no_alias	passive	Passive	yes
+npc_dota_hero_bloodseeker	bloodseeker_sanguivore	Sanguivore	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_bloodseeker	bloodseeker_rupture	Rupture	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_crystal_maiden	crystal_maiden_crystal_nova	Crystal Nova	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_crystal_maiden	crystal_maiden_frostbite	Frostbite	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_crystal_maiden	crystal_maiden_brilliance_aura	Arcane Aura	no_alias	passive	Passive	yes
+npc_dota_hero_crystal_maiden	crystal_maiden_crystal_clone	Crystal Clone	no_alias	hidden_contextual	Point Target|Hidden|Instant Cast	yes
+npc_dota_hero_crystal_maiden	crystal_maiden_glacial_guard	Glacial Guard	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_crystal_maiden	crystal_maiden_freezing_field	Freezing Field	has_alias	active_candidate	No Target|Channeled	yes
+npc_dota_hero_crystal_maiden	crystal_maiden_freezing_field_stop	Stop Freezing Field	no_alias	hidden_contextual	No Target|Hidden|Instant Cast	yes
+npc_dota_hero_drow_ranger	drow_ranger_frost_arrows	Frost Arrows	has_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_drow_ranger	drow_ranger_wave_of_silence	Gust	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_drow_ranger	drow_ranger_multishot	Multishot	has_alias	active_candidate	Point Target|Channeled	yes
+npc_dota_hero_drow_ranger	drow_ranger_glacier	Glacier	no_alias	active_candidate	No Target	yes
+npc_dota_hero_drow_ranger	drow_ranger_trueshot	Precision Aura	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_drow_ranger	drow_ranger_marksmanship	Marksmanship	no_alias	passive	Passive	yes
+npc_dota_hero_earthshaker	earthshaker_fissure	Fissure	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_earthshaker	earthshaker_enchant_totem	Enchant Totem	has_alias	active_candidate	No Target	yes
+npc_dota_hero_earthshaker	earthshaker_aftershock	Aftershock	no_alias	passive	Passive	yes
+npc_dota_hero_earthshaker	earthshaker_echo_slam	Echo Slam	has_alias	active_candidate	No Target	yes
+npc_dota_hero_earthshaker	earthshaker_slugger	Slugger	no_alias	passive	Passive	yes
+npc_dota_hero_juggernaut	juggernaut_blade_fury	Blade Fury	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_juggernaut	juggernaut_healing_ward	Healing Ward	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_juggernaut	juggernaut_blade_dance	Blade Dance	no_alias	passive	Passive	yes
+npc_dota_hero_juggernaut	juggernaut_bladeform	Bladeform	no_alias	passive	Passive	yes
+npc_dota_hero_juggernaut	juggernaut_omni_slash	Omnislash	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_mirana	mirana_starfall	Starstorm	has_alias	active_candidate	No Target	yes
+npc_dota_hero_mirana	mirana_arrow	Sacred Arrow	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_mirana	mirana_leap	Leap	has_alias	active_candidate	No Target	yes
+npc_dota_hero_mirana	mirana_celestial_quiver	Celestial Quiver	no_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_mirana	mirana_invis	Moonlight Shadow	has_alias	active_candidate	No Target	yes
+npc_dota_hero_morphling	morphling_waveform	Waveform	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_morphling	morphling_adaptive_strike_agi	Adaptive Strike	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_morphling	morphling_morph_agi	Attribute Shift (Agility Gain)	has_alias	active_candidate	No Target	yes
+npc_dota_hero_morphling	morphling_morph_str	Attribute Shift (Strength Gain)	has_alias	active_candidate	No Target	yes
+npc_dota_hero_morphling	morphling_replicate	Morph	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_morphling	morphling_morph_replicate	Morph Replicate	no_alias	hidden_contextual	No Target|Hidden|Instant Cast	yes
+npc_dota_hero_morphling	morphling_ebb_and_flow	Ebb and Flow	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_nevermore	nevermore_shadowraze1	Shadowraze	has_alias	active_candidate	No Target	yes
+npc_dota_hero_nevermore	nevermore_shadowraze2	Shadowraze	has_alias	active_candidate	No Target	yes
+npc_dota_hero_nevermore	nevermore_shadowraze3	Shadowraze	has_alias	active_candidate	No Target	yes
+npc_dota_hero_nevermore	nevermore_frenzy	Feast of Souls	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_nevermore	nevermore_dark_lord	Presence of the Dark Lord	no_alias	passive	Passive	yes
+npc_dota_hero_nevermore	nevermore_requiem	Requiem of Souls	has_alias	active_candidate	No Target	yes
+npc_dota_hero_nevermore	nevermore_necromastery	Necromastery	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_phantom_lancer	phantom_lancer_spirit_lance	Spirit Lance	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_phantom_lancer	phantom_lancer_doppelwalk	Doppelganger	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_phantom_lancer	phantom_lancer_phantom_edge	Phantom Rush	no_alias	active_candidate	Instant Cast|No Target	yes
+npc_dota_hero_phantom_lancer	phantom_lancer_illusory_armaments	Illusory Armaments	no_alias	passive	Hidden|Passive	yes
+npc_dota_hero_phantom_lancer	phantom_lancer_juxtapose	Juxtapose	no_alias	passive	Passive	yes
+npc_dota_hero_puck	puck_illusory_orb	Illusory Orb	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_puck	puck_waning_rift	Waning Rift	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_puck	puck_phase_shift	Phase Shift	has_alias	active_candidate	No Target|Channeled	yes
+npc_dota_hero_puck	puck_ethereal_jaunt	Ethereal Jaunt	has_alias	active_candidate	No Target	yes
+npc_dota_hero_puck	puck_puckish	Puckish	no_alias	passive	Passive	yes
+npc_dota_hero_puck	puck_dream_coil	Dream Coil	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_pudge	pudge_meat_hook	Meat Hook	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_pudge	pudge_rot	Rot	has_alias	active_candidate	No Target	yes
+npc_dota_hero_pudge	pudge_flesh_heap	Meat Shield	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_pudge	pudge_innate_graft_flesh	Flesh Heap	no_alias	passive	Hidden|Passive	yes
+npc_dota_hero_pudge	pudge_dismember	Dismember	has_alias	active_candidate	Unit Target|Channeled	yes
+npc_dota_hero_razor	razor_plasma_field	Plasma Field	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_razor	razor_static_link	Static Link	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_razor	razor_storm_surge	Storm Surge	no_alias	passive	Passive	yes
+npc_dota_hero_razor	razor_unstable_current	Unstable Current	no_alias	passive	Passive	yes
+npc_dota_hero_razor	razor_eye_of_the_storm	Eye of the Storm	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_sand_king	sandking_burrowstrike	Burrowstrike	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_sand_king	sandking_sand_storm	Sand Storm	has_alias	active_candidate	No Target	yes
+npc_dota_hero_sand_king	sandking_scorpion_strike	Stinger	no_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_sand_king	sandking_caustic_finale	Caustic Finale	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_sand_king	sandking_epicenter	Epicenter	has_alias	active_candidate	No Target	yes
+npc_dota_hero_storm_spirit	storm_spirit_static_remnant	Static Remnant	has_alias	active_candidate	No Target	yes
+npc_dota_hero_storm_spirit	storm_spirit_electric_vortex	Electric Vortex	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_storm_spirit	storm_spirit_overload	Overload	no_alias	passive	Passive	yes
+npc_dota_hero_storm_spirit	storm_spirit_ball_lightning	Ball Lightning	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_storm_spirit	storm_spirit_galvanized	Galvanized	no_alias	passive	Passive	yes
+npc_dota_hero_sven	sven_storm_bolt	Storm Hammer	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_sven	sven_great_cleave	Great Cleave	no_alias	passive	Passive	yes
+npc_dota_hero_sven	sven_warcry	Warcry	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_sven	sven_gods_strength	God's Strength	has_alias	active_candidate	No Target	yes
+npc_dota_hero_sven	sven_wrath_of_god	Wrath of God	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_tiny	tiny_avalanche	Avalanche	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_tiny	tiny_toss	Toss	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_tiny	tiny_tree_grab	Tree Grab	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_tiny	tiny_tree_channel	Tree Volley	no_alias	hidden_contextual	Channeled|Point Target|AOE|Hidden	yes
+npc_dota_hero_tiny	tiny_insurmountable	Insurmountable	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_tiny	tiny_grow	Grow	no_alias	passive	Passive	yes
+npc_dota_hero_tiny	tiny_toss_tree	Tree Throw	has_alias	hidden_contextual	Unit Target|Point Target|Hidden	yes
+npc_dota_hero_vengefulspirit	vengefulspirit_magic_missile	Magic Missile	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_vengefulspirit	vengefulspirit_wave_of_terror	Wave of Terror	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_vengefulspirit	vengefulspirit_command_aura	Vengeance Aura	no_alias	passive	Passive	yes
+npc_dota_hero_vengefulspirit	vengefulspirit_retribution	Retribution	no_alias	passive	Passive	yes
+npc_dota_hero_vengefulspirit	vengefulspirit_nether_swap	Nether Swap	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_windrunner	windrunner_shackleshot	Shackleshot	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_windrunner	windrunner_powershot	Powershot	has_alias	active_candidate	Point Target|Channeled	yes
+npc_dota_hero_windrunner	windrunner_windrun	Windrun	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_windrunner	windrunner_gale_force	Gale Force	no_alias	hidden_contextual	Point Target|Hidden	yes
+npc_dota_hero_windrunner	windrunner_focusfire_cancel	Focus Fire Cancel	no_alias	hidden_contextual	Hidden|No Target	yes
+npc_dota_hero_windrunner	windrunner_focusfire	Focus Fire	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_windrunner	windrunner_tailwind	Tailwind	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_zuus	zuus_arc_lightning	Arc Lightning	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_zuus	zuus_lightning_bolt	Lightning Bolt	has_alias	active_candidate	Unit Target|Point Target	yes
+npc_dota_hero_zuus	zuus_heavenly_jump	Heavenly Jump	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_zuus	zuus_cloud	Nimbus	has_alias	hidden_contextual	Point Target|AOE|Hidden	yes
+npc_dota_hero_zuus	zuus_lightning_hands	Lightning Hands	no_alias	unknown_behavior	Attack Modifier	yes
+npc_dota_hero_zuus	zuus_thundergods_wrath	Thundergod's Wrath	has_alias	active_candidate	No Target	yes
+npc_dota_hero_zuus	zuus_static_field	Static Field	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_kunkka	kunkka_torrent	Torrent	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_kunkka	kunkka_tidebringer	Tidebringer	no_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_kunkka	kunkka_x_marks_the_spot	X Marks the Spot	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_kunkka	kunkka_admirals_rum	Admiral's Rum	no_alias	passive	Passive	yes
+npc_dota_hero_kunkka	kunkka_tidal_wave	Tidal Wave	no_alias	hidden_contextual	Point Target|Hidden	yes
+npc_dota_hero_kunkka	kunkka_ghostship	Ghostship	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_kunkka	kunkka_return	Return	has_alias	hidden_contextual	Hidden|No Target	yes
+npc_dota_hero_lina	lina_dragon_slave	Dragon Slave	has_alias	active_candidate	Unit Target|Point Target	yes
+npc_dota_hero_lina	lina_light_strike_array	Light Strike Array	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_lina	lina_fiery_soul	Fiery Soul	no_alias	passive	Passive	yes
+npc_dota_hero_lina	lina_flame_cloak	Flame Cloak	no_alias	active_candidate	Instant Cast|No Target	yes
+npc_dota_hero_lina	lina_slow_burn	Slow Burn	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_lina	lina_laguna_blade	Laguna Blade	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_lion	lion_impale	Earth Spike	has_alias	active_candidate	Point Target|Unit Target	yes
+npc_dota_hero_lion	lion_voodoo	Hex	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_lion	lion_mana_drain	Mana Drain	has_alias	active_candidate	Unit Target|Channeled	yes
+npc_dota_hero_lion	lion_to_hell_and_back	To Hell and Back	no_alias	passive	Passive	yes
+npc_dota_hero_lion	lion_finger_of_death	Finger of Death	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_shadow_shaman	shadow_shaman_ether_shock	Ether Shock	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_shadow_shaman	shadow_shaman_voodoo	Hex	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_shadow_shaman	shadow_shaman_shackles	Shackles	has_alias	active_candidate	Unit Target|Channeled	yes
+npc_dota_hero_shadow_shaman	shadow_shaman_fowl_play	Fowl Play	no_alias	passive	Passive	yes
+npc_dota_hero_shadow_shaman	shadow_shaman_urnaconda	Urnaconda	no_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_shadow_shaman	shadow_shaman_mass_serpent_ward	Mass Serpent Ward	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_slardar	slardar_sprint	Guardian Sprint	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_slardar	slardar_slithereen_crush	Slithereen Crush	has_alias	active_candidate	No Target	yes
+npc_dota_hero_slardar	slardar_bash	Bash of the Deep	no_alias	passive	Passive	yes
+npc_dota_hero_slardar	slardar_seaborn_sentinel	Seaborn Sentinel	no_alias	passive	Passive	yes
+npc_dota_hero_slardar	slardar_amplify_damage	Corrosive Haze	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_tidehunter	tidehunter_gush	Gush	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_tidehunter	tidehunter_kraken_shell	Kraken Shell	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_tidehunter	tidehunter_anchor_smash	Anchor Smash	has_alias	active_candidate	No Target	yes
+npc_dota_hero_tidehunter	tidehunter_dead_in_the_water	Dead in the Water	no_alias	active_candidate	Unit Target	yes
+npc_dota_hero_tidehunter	tidehunter_ravage	Ravage	has_alias	active_candidate	No Target	yes
+npc_dota_hero_tidehunter	tidehunter_leviathans_catch	Leviathan's Catch	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_witch_doctor	witch_doctor_paralyzing_cask	Paralyzing Cask	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_witch_doctor	witch_doctor_voodoo_restoration	Voodoo Restoration	has_alias	active_candidate	No Target	yes
+npc_dota_hero_witch_doctor	witch_doctor_maledict	Maledict	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_witch_doctor	witch_doctor_voodoo_switcheroo	Voodoo Switcheroo	no_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_witch_doctor	witch_doctor_gris_gris	Gris-Gris	no_alias	passive	Passive	yes
+npc_dota_hero_witch_doctor	witch_doctor_death_ward	Death Ward	has_alias	active_candidate	Point Target|Channeled	yes
+npc_dota_hero_lich	lich_frost_nova	Frost Blast	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_lich	lich_frost_shield	Frost Shield	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_lich	lich_sinister_gaze	Sinister Gaze	has_alias	active_candidate	Unit Target|Channeled	yes
+npc_dota_hero_lich	lich_ice_spire	Ice Spire	no_alias	hidden_contextual	Point Target|AOE|Hidden	yes
+npc_dota_hero_lich	lich_death_charge	Sacrifice	no_alias	active_candidate	Unit Target	yes
+npc_dota_hero_lich	lich_chain_frost	Chain Frost	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_riki	riki_smoke_screen	Smoke Screen	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_riki	riki_blink_strike	Blink Strike	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_riki	riki_tricks_of_the_trade	Tricks of the Trade	has_alias	active_candidate	Point Target|AOE|Channeled	yes
+npc_dota_hero_riki	riki_innate_backstab	Backstab	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_riki	riki_backstab	Cloak and Dagger	no_alias	passive	Passive	yes
+npc_dota_hero_enigma	enigma_malefice	Malefice	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_enigma	enigma_demonic_conversion	Demonic Summoning	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_enigma	enigma_midnight_pulse	Midnight Pulse	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_enigma	enigma_event_horizon	Event Horizon	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_enigma	enigma_black_hole	Black Hole	has_alias	active_candidate	AOE|Point Target|Channeled	yes
+npc_dota_hero_tinker	tinker_laser	Laser	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_tinker	tinker_march_of_the_machines	March of the Machines	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_tinker	tinker_deploy_turrets	Deploy Turrets	no_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_tinker	tinker_warp_grenade	Warp Flare	no_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_tinker	tinker_keen_teleport	Keen Conveyance	has_alias	active_candidate	Point Target|Channeled	yes
+npc_dota_hero_tinker	tinker_rearm	Rearm	has_alias	active_candidate	No Target|Channeled	yes
+npc_dota_hero_tinker	tinker_eureka	Eureka!	no_alias	passive	Passive	yes
+npc_dota_hero_sniper	sniper_shrapnel	Shrapnel	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_sniper	sniper_headshot	Headshot	no_alias	passive	Passive	yes
+npc_dota_hero_sniper	sniper_take_aim	Take Aim	has_alias	active_candidate	No Target	yes
+npc_dota_hero_sniper	sniper_concussive_grenade	Concussive Grenade	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_sniper	sniper_keen_scope	Keen Scope	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_sniper	sniper_assassinate	Assassinate	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_necrolyte	necrolyte_death_pulse	Death Pulse	has_alias	active_candidate	No Target	yes
+npc_dota_hero_necrolyte	necrolyte_ghost_shroud	Ghost Shroud	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_necrolyte	necrolyte_heartstopper_aura	Heartstopper Aura	no_alias	passive	Passive	yes
+npc_dota_hero_necrolyte	necrolyte_death_seeker	Death Seeker	no_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_necrolyte	necrolyte_sadist	Sadist	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_necrolyte	necrolyte_reapers_scythe	Reaper's Scythe	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_warlock	warlock_fatal_bonds	Fatal Bonds	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_warlock	warlock_shadow_word	Shadow Word	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_warlock	warlock_upheaval	Upheaval	has_alias	active_candidate	Point Target|Channeled|AOE	yes
+npc_dota_hero_warlock	warlock_eldritch_summoning	Eldritch Summoning	no_alias	passive	Passive	yes
+npc_dota_hero_warlock	warlock_rain_of_chaos	Chaotic Offering	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_beastmaster	beastmaster_wild_axes	Wild Axes	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_beastmaster	beastmaster_summon_razorback	Summon Razorback	no_alias	active_candidate	No Target	yes
+npc_dota_hero_beastmaster	beastmaster_summon_raptor	Summon Raptors	no_alias	active_candidate	No Target	yes
+npc_dota_hero_beastmaster	beastmaster_inner_beast	Inner Beast	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_beastmaster	beastmaster_summon_thunderhide	Summon Ancient Thunderhide	no_alias	active_candidate	No Target	yes
+npc_dota_hero_beastmaster	beastmaster_primal_roar	Primal Roar	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_queenofpain	queenofpain_shadow_strike	Shadow Strike	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_queenofpain	queenofpain_blink	Blink	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_queenofpain	queenofpain_scream_of_pain	Scream Of Pain	has_alias	active_candidate	No Target	yes
+npc_dota_hero_queenofpain	queenofpain_succubus	Succubus	no_alias	passive	Passive	yes
+npc_dota_hero_queenofpain	queenofpain_sonic_wave	Sonic Wave	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_venomancer	venomancer_venomous_gale	Venomous Gale	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_venomancer	venomancer_snakebite	Snakebite	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_venomancer	venomancer_plague_ward	Plague Ward	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_venomancer	venomancer_poison_sting	Poison Sting	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_venomancer	venomancer_noxious_plague	Noxious Plague	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_faceless_void	faceless_void_time_walk	Time Walk	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_faceless_void	faceless_void_time_dilation	Time Dilation	has_alias	active_candidate	No Target	yes
+npc_dota_hero_faceless_void	faceless_void_time_lock	Time Lock	no_alias	passive	Passive	yes
+npc_dota_hero_faceless_void	faceless_void_time_walk_reverse	Reverse Time Walk	no_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_faceless_void	faceless_void_distortion_field	Distortion Field	no_alias	passive	Passive	yes
+npc_dota_hero_faceless_void	faceless_void_chronosphere	Chronosphere	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_skeleton_king	skeleton_king_hellfire_blast	Wraithfire Blast	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_skeleton_king	skeleton_king_bone_guard	Bone Guard	has_alias	active_candidate	No Target	yes
+npc_dota_hero_skeleton_king	skeleton_king_mortal_strike	Mortal Strike	no_alias	passive	Passive	yes
+npc_dota_hero_skeleton_king	skeleton_king_vampiric_spirit	Vampiric Spirit	no_alias	passive	Passive	yes
+npc_dota_hero_skeleton_king	skeleton_king_reincarnation	Reincarnation	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_death_prophet	death_prophet_carrion_swarm	Crypt Swarm	has_alias	active_candidate	Unit Target|Point Target	yes
+npc_dota_hero_death_prophet	death_prophet_silence	Silence	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_death_prophet	death_prophet_spirit_siphon	Spirit Siphon	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_death_prophet	death_prophet_witchcraft	Witchcraft	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_death_prophet	death_prophet_exorcism	Exorcism	has_alias	active_candidate	No Target	yes
+npc_dota_hero_phantom_assassin	phantom_assassin_stifling_dagger	Stifling Dagger	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_phantom_assassin	phantom_assassin_phantom_strike	Phantom Strike	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_phantom_assassin	phantom_assassin_blur	Blur	has_alias	active_candidate	No Target	yes
+npc_dota_hero_phantom_assassin	phantom_assassin_fan_of_knives	Fan of Knives	has_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_phantom_assassin	phantom_assassin_immaterial	Immaterial	no_alias	passive	Passive	yes
+npc_dota_hero_phantom_assassin	phantom_assassin_coup_de_grace	Coup de Grace	no_alias	passive	Passive	yes
+npc_dota_hero_pugna	pugna_nether_blast	Nether Blast	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_pugna	pugna_decrepify	Decrepify	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_pugna	pugna_nether_ward	Nether Ward	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_pugna	pugna_oblivion_savant	Oblivion Savant	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_pugna	pugna_life_drain	Life Drain	has_alias	active_candidate	Unit Target|Channeled	yes
+npc_dota_hero_templar_assassin	templar_assassin_refraction	Refraction	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_templar_assassin	templar_assassin_meld	Meld	has_alias	active_candidate	No Target	yes
+npc_dota_hero_templar_assassin	templar_assassin_psi_blades	Psi Blades	no_alias	passive	Passive	yes
+npc_dota_hero_templar_assassin	templar_assassin_trap	Trap	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_templar_assassin	templar_assassin_trap_teleport	Psionic Projection	no_alias	hidden_contextual	Point Target|Hidden|Channeled	yes
+npc_dota_hero_templar_assassin	templar_assassin_psionic_trap	Psionic Trap	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_templar_assassin	templar_assassin_inner_peace	Inner Peace	no_alias	passive	Passive	yes
+npc_dota_hero_viper	viper_poison_attack	Poison Attack	has_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_viper	viper_nethertoxin	Nethertoxin	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_viper	viper_corrosive_skin	Corrosive Skin	no_alias	passive	Passive	yes
+npc_dota_hero_viper	viper_nose_dive	Nosedive	no_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_viper	viper_predator	Predator	no_alias	passive	Passive	yes
+npc_dota_hero_viper	viper_viper_strike	Viper Strike	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_luna	luna_lucent_beam	Lucent Beam	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_luna	luna_lunar_orbit	Lunar Orbit	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_luna	luna_moon_glaive	Moon Glaives	no_alias	passive	Passive	yes
+npc_dota_hero_luna	luna_lunar_blessing	Lunar Blessing	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_luna	luna_eclipse	Eclipse	has_alias	active_candidate	No Target	yes
+npc_dota_hero_dragon_knight	dragon_knight_breathe_fire	Breathe Fire	has_alias	active_candidate	Point Target|Unit Target	yes
+npc_dota_hero_dragon_knight	dragon_knight_dragon_tail	Dragon Tail	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_dragon_knight	dragon_knight_wyrms_wrath	Wyrm's Wrath	no_alias	passive	Passive	yes
+npc_dota_hero_dragon_knight	dragon_knight_fireball	Fireball	has_alias	hidden_contextual	Point Target|AOE|Hidden	yes
+npc_dota_hero_dragon_knight	dragon_knight_dragon_blood	Dragon Blood	no_alias	passive	Passive	yes
+npc_dota_hero_dragon_knight	dragon_knight_elder_dragon_form	Elder Dragon Form	has_alias	active_candidate	No Target	yes
+npc_dota_hero_dazzle	dazzle_poison_touch	Poison Touch	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_dazzle	dazzle_shallow_grave	Shallow Grave	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_dazzle	dazzle_shadow_wave	Shadow Wave	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_dazzle	dazzle_through_the_realm	Through the Realm	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_dazzle	dazzle_innate_weave	Weave	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_dazzle	dazzle_nothl_projection	Nothl Projection	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_dazzle	dazzle_nothl_projection_end	End Projection	no_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_rattletrap	rattletrap_battery_assault	Battery Assault	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_rattletrap	rattletrap_power_cogs	Power Cogs	has_alias	active_candidate	No Target	yes
+npc_dota_hero_rattletrap	rattletrap_rocket_flare	Rocket Flare	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_rattletrap	rattletrap_overclocking	Overclocking	no_alias	hidden_contextual	No Target|Instant Cast|Hidden	yes
+npc_dota_hero_rattletrap	rattletrap_jetpack	Jetpack	no_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_rattletrap	rattletrap_hookshot	Hookshot	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_rattletrap	rattletrap_armor_power	Armor Power	no_alias	passive	Passive	yes
+npc_dota_hero_rattletrap	rattletrap_jetpack_toggle	Jetpack Toggle	no_alias	unknown_behavior		yes
+npc_dota_hero_leshrac	leshrac_split_earth	Split Earth	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_leshrac	leshrac_diabolic_edict	Diabolic Edict	has_alias	active_candidate	No Target	yes
+npc_dota_hero_leshrac	leshrac_lightning_storm	Lightning Storm	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_leshrac	leshrac_greater_lightning_storm	Nihilism	no_alias	active_candidate	No Target	yes
+npc_dota_hero_leshrac	leshrac_defilement	Defilement	no_alias	passive	Passive	yes
+npc_dota_hero_leshrac	leshrac_pulse_nova	Pulse Nova	has_alias	active_candidate	No Target	yes
+npc_dota_hero_furion	furion_sprout	Sprout	has_alias	active_candidate	Unit Target|Point Target	yes
+npc_dota_hero_furion	furion_teleportation	Teleportation	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_furion	furion_force_of_nature	Nature's Call	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_furion	furion_curse_of_the_forest	Curse of the Oldgrowth	no_alias	passive	Passive	yes
+npc_dota_hero_furion	furion_spirit_of_the_forest	Spirit of the Forest	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_furion	furion_wrath_of_nature	Wrath of Nature	has_alias	active_candidate	Unit Target|Point Target	yes
+npc_dota_hero_life_stealer	life_stealer_rage	Rage	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_life_stealer	life_stealer_open_wounds	Open Wounds	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_life_stealer	life_stealer_feast	Feast	no_alias	passive	Passive	yes
+npc_dota_hero_life_stealer	life_stealer_ghoul_frenzy	Ghoul Frenzy	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_life_stealer	life_stealer_infest	Infest	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_life_stealer	life_stealer_consume	Consume	has_alias	hidden_contextual	Hidden|No Target|Instant Cast	yes
+npc_dota_hero_dark_seer	dark_seer_vacuum	Vacuum	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_dark_seer	dark_seer_ion_shell	Ion Shell	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_dark_seer	dark_seer_surge	Surge	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_dark_seer	dark_seer_normal_punch	Normal Punch	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_dark_seer	dark_seer_aggrandize	Quick Wit	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_dark_seer	dark_seer_wall_of_replica	Wall of Replica	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_clinkz	clinkz_strafe	Strafe	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_clinkz	clinkz_searing_arrows	Searing Arrows	no_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_clinkz	clinkz_death_pact	Death Pact	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_clinkz	clinkz_burning_barrage	Burning Barrage	has_alias	active_candidate	Point Target|Channeled	yes
+npc_dota_hero_clinkz	clinkz_burning_army	Burning Army	no_alias	active_candidate	Point Target	yes
+npc_dota_hero_clinkz	clinkz_wind_walk	Skeleton Walk	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_clinkz	clinkz_infernal_shred	Infernal Shred	no_alias	passive	Passive	yes
+npc_dota_hero_omniknight	omniknight_purification	Purification	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_omniknight	omniknight_martyr	Repel	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_omniknight	omniknight_hammer_of_purity	Hammer of Purity	has_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_omniknight	omniknight_degen_aura	Degen Aura	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_omniknight	omniknight_guardian_angel	Guardian Angel	has_alias	active_candidate	No Target	yes
+npc_dota_hero_enchantress	enchantress_impetus	Impetus	has_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_enchantress	enchantress_enchant	Enchant	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_enchantress	enchantress_natures_attendants	Nature's Attendants	has_alias	active_candidate	No Target	yes
+npc_dota_hero_enchantress	enchantress_bunny_hop	Sproink	no_alias	hidden_contextual	No Target|Instant Cast|Hidden	yes
+npc_dota_hero_enchantress	enchantress_little_friends	Little Friends	no_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_enchantress	enchantress_untouchable	Untouchable	no_alias	passive	Passive	yes
+npc_dota_hero_enchantress	enchantress_rabblerouser	Rabble-Rouser	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_huskar	huskar_inner_fire	Inner Fire	has_alias	active_candidate	No Target	yes
+npc_dota_hero_huskar	huskar_burning_spear	Burning Spear	has_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_huskar	huskar_berserkers_blood	Berserker's Blood	no_alias	passive	Passive	yes
+npc_dota_hero_huskar	huskar_blood_magic	Blood Magic	no_alias	passive	Passive	yes
+npc_dota_hero_huskar	huskar_life_break	Life Break	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_night_stalker	night_stalker_void	Void	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_night_stalker	night_stalker_crippling_fear	Crippling Fear	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_night_stalker	night_stalker_midnight_feast	Midnight Feast	no_alias	passive	Passive	yes
+npc_dota_hero_night_stalker	night_stalker_hunter_in_the_night	Hunter in the Night	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_night_stalker	night_stalker_darkness	Dark Ascension	has_alias	active_candidate	No Target	yes
+npc_dota_hero_broodmother	broodmother_insatiable_hunger	Insatiable Hunger	has_alias	active_candidate	No Target	yes
+npc_dota_hero_broodmother	broodmother_spin_web	Spin Web	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_broodmother	broodmother_incapacitating_bite	Incapacitating Bite	no_alias	passive	Passive	yes
+npc_dota_hero_broodmother	broodmother_sticky_snare	Spinner's Snare	no_alias	hidden_contextual	Point Target|Hidden|Channeled	yes
+npc_dota_hero_broodmother	broodmother_spiders_milk	Spider's Milk	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_broodmother	broodmother_spawn_spiderlings	Spawn Spiderlings	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_bounty_hunter	bounty_hunter_shuriken_toss	Shuriken Toss	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_bounty_hunter	bounty_hunter_jinada	Jinada	no_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_bounty_hunter	bounty_hunter_wind_walk	Shadow Walk	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_bounty_hunter	bounty_hunter_wind_walk_ally	Friendly Shadow	no_alias	active_candidate	Unit Target|Instant Cast	yes
+npc_dota_hero_bounty_hunter	bounty_hunter_big_game_hunter	Big Game Hunter	no_alias	passive	Passive	yes
+npc_dota_hero_bounty_hunter	bounty_hunter_track	Track	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_weaver	weaver_the_swarm	The Swarm	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_weaver	weaver_shukuchi	Shukuchi	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_weaver	weaver_geminate_attack	Geminate Attack	no_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_weaver	weaver_time_lapse_ally	Time Lapse (Ally)	no_alias	active_candidate	Unit Target	yes
+npc_dota_hero_weaver	weaver_time_lapse	Time Lapse	has_alias	active_candidate	No Target	yes
+npc_dota_hero_weaver	weaver_threads_of_fate	Threads of Fate	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_jakiro	jakiro_dual_breath	Dual Breath	has_alias	active_candidate	Point Target|Unit Target	yes
+npc_dota_hero_jakiro	jakiro_ice_path	Ice Path	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_jakiro	jakiro_liquid_fire	Liquid Fire	has_alias	active_candidate	Unit Target|Autocast|Attack Modifier|AOE	yes
+npc_dota_hero_jakiro	jakiro_liquid_ice	Liquid Frost	no_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_jakiro	jakiro_double_trouble	Double Trouble	no_alias	passive	Passive	yes
+npc_dota_hero_jakiro	jakiro_macropyre	Macropyre	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_batrider	batrider_sticky_napalm	Sticky Napalm	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_batrider	batrider_flamebreak	Flamebreak	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_batrider	batrider_firefly	Firefly	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_batrider	batrider_sticky_napalm_application_damage	APPLICATION DAMAGE:	no_alias	hidden_contextual	Hidden	yes
+npc_dota_hero_batrider	batrider_smoldering_resin	Smoldering Resin	no_alias	passive	Passive	yes
+npc_dota_hero_batrider	batrider_flaming_lasso	Flaming Lasso	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_chen	chen_penitence	Penitence	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_chen	chen_holy_persuasion	Holy Persuasion	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_chen	chen_divine_favor	Divine Favor	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_chen	chen_zealot	Zealot	no_alias	active_candidate	No Target	yes
+npc_dota_hero_chen	chen_hand_of_god	Hand of God	has_alias	active_candidate	No Target	yes
+npc_dota_hero_spectre	spectre_spectral_dagger	Spectral Dagger	has_alias	active_candidate	Point Target|Unit Target	yes
+npc_dota_hero_spectre	spectre_shadow_step	Shadow Step	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_spectre	spectre_dispersion	Dispersion	no_alias	passive	Passive	yes
+npc_dota_hero_spectre	spectre_reality	Reality	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_spectre	spectre_desolate	Desolate	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_spectre	spectre_haunt	Haunt	has_alias	active_candidate	No Target	yes
+npc_dota_hero_ancient_apparition	ancient_apparition_cold_feet	Cold Feet	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_ancient_apparition	ancient_apparition_ice_vortex	Ice Vortex	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_ancient_apparition	ancient_apparition_chilling_touch	Chilling Touch	has_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_ancient_apparition	ancient_apparition_bone_chill	Bone Chill	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_ancient_apparition	ancient_apparition_ice_blast	Ice Blast	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_ancient_apparition	ancient_apparition_ice_blast_release	Release	no_alias	hidden_contextual	Hidden|No Target|Instant Cast	yes
+npc_dota_hero_doom_bringer	doom_bringer_devour	Devour	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_doom_bringer	doom_bringer_scorched_earth	Scorched Earth	has_alias	active_candidate	No Target	yes
+npc_dota_hero_doom_bringer	doom_bringer_infernal_blade	Infernal Blade	has_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_doom_bringer	doom_bringer_empty1	Devoured Ability	no_alias	passive	Passive	yes
+npc_dota_hero_doom_bringer	doom_bringer_empty2	Devoured Ability	no_alias	passive	Passive	yes
+npc_dota_hero_doom_bringer	doom_bringer_doom	Doom	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_doom_bringer	doom_bringer_lvl_pain	Lvl ? Pain	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_ursa	ursa_earthshock	Earthshock	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_ursa	ursa_overpower	Overpower	has_alias	active_candidate	No Target	yes
+npc_dota_hero_ursa	ursa_fury_swipes	Fury Swipes	no_alias	passive	Passive	yes
+npc_dota_hero_ursa	ursa_maul	Maul	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_ursa	ursa_enrage	Enrage	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_spirit_breaker	spirit_breaker_charge_of_darkness	Charge of Darkness	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_spirit_breaker	spirit_breaker_bulldoze	Bulldoze	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_spirit_breaker	spirit_breaker_greater_bash	Greater Bash	no_alias	passive	Passive	yes
+npc_dota_hero_spirit_breaker	spirit_breaker_planar_pocket	Planar Pocket	no_alias	active_candidate	Unit Target|Instant Cast	yes
+npc_dota_hero_spirit_breaker	spirit_breaker_bull_rush	Empowering Haste	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_spirit_breaker	spirit_breaker_nether_strike	Nether Strike	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_gyrocopter	gyrocopter_rocket_barrage	Rocket Barrage	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_gyrocopter	gyrocopter_homing_missile	Homing Missile	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_gyrocopter	gyrocopter_flak_cannon	Flak Cannon	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_gyrocopter	gyrocopter_afterburner	Afterburner	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_gyrocopter	gyrocopter_side_gunner_spawn_ability	Side Gunner	no_alias	passive	Passive	yes
+npc_dota_hero_gyrocopter	gyrocopter_call_down	Call Down	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_alchemist	alchemist_acid_spray	Acid Spray	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_alchemist	alchemist_unstable_concoction	Unstable Concoction	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_alchemist	alchemist_corrosive_weaponry	Corrosive Weaponry	no_alias	passive	Passive	yes
+npc_dota_hero_alchemist	alchemist_berserk_potion	Berserk Potion	no_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_alchemist	alchemist_goblins_greed	Greevil's Greed	no_alias	passive	Hidden|Passive	yes
+npc_dota_hero_alchemist	alchemist_chemical_rage	Chemical Rage	has_alias	active_candidate	No Target	yes
+npc_dota_hero_alchemist	alchemist_unstable_concoction_throw	Unstable Concoction Throw	has_alias	hidden_contextual	Unit Target|AOE|Hidden	yes
+npc_dota_hero_invoker	invoker_quas	Quas	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_invoker	invoker_wex	Wex	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_invoker	invoker_exort	Exort	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_invoker	invoker_empty1	Invoked Spell	no_alias	passive	Passive	yes
+npc_dota_hero_invoker	invoker_empty2	Invoked Spell	no_alias	passive	Passive	yes
+npc_dota_hero_invoker	invoker_invoke	Invoke	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_invoker	invoker_cold_snap	Cold Snap	has_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_invoker	invoker_ghost_walk	Ghost Walk	has_alias	hidden_contextual	No Target|Instant Cast|Hidden	yes
+npc_dota_hero_invoker	invoker_tornado	Tornado	has_alias	hidden_contextual	Point Target|Hidden	yes
+npc_dota_hero_invoker	invoker_emp	E.M.P.	has_alias	hidden_contextual	Point Target|Hidden|AOE	yes
+npc_dota_hero_invoker	invoker_alacrity	Alacrity	has_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_invoker	invoker_chaos_meteor	Chaos Meteor	has_alias	hidden_contextual	Point Target|Hidden	yes
+npc_dota_hero_invoker	invoker_sun_strike	Sun Strike	has_alias	hidden_contextual	Point Target|Hidden|AOE	yes
+npc_dota_hero_invoker	invoker_forge_spirit	Forge Spirit	has_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_invoker	invoker_ice_wall	Ice Wall	has_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_invoker	invoker_deafening_blast	Deafening Blast	has_alias	hidden_contextual	Point Target|Hidden	yes
+npc_dota_hero_silencer	silencer_curse_of_the_silent	Arcane Curse	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_silencer	silencer_glaives_of_wisdom	Glaives of Wisdom	no_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_silencer	silencer_last_word	Last Word	no_alias	active_candidate	Unit Target	yes
+npc_dota_hero_silencer	silencer_brain_drain	Suffer In Silence	no_alias	passive	Passive	yes
+npc_dota_hero_silencer	silencer_global_silence	Global Silence	has_alias	active_candidate	No Target	yes
+npc_dota_hero_obsidian_destroyer	obsidian_destroyer_arcane_orb	Arcane Orb	has_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_obsidian_destroyer	obsidian_destroyer_astral_imprisonment	Astral Imprisonment	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_obsidian_destroyer	obsidian_destroyer_objurgation	Objurgation	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_obsidian_destroyer	obsidian_destroyer_equilibrium	Essence Flux	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_obsidian_destroyer	obsidian_destroyer_sanity_eclipse	Sanity's Eclipse	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_lycan	lycan_summon_wolves	Summon Wolves	has_alias	active_candidate	No Target	yes
+npc_dota_hero_lycan	lycan_howl	Howl	has_alias	active_candidate	No Target	yes
+npc_dota_hero_lycan	lycan_feral_impulse	Feral Impulse	no_alias	passive	Passive	yes
+npc_dota_hero_lycan	lycan_wolf_bite	Wolf Bite	no_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_lycan	lycan_pack_hunter	Pack Hunter	no_alias	passive	Passive	yes
+npc_dota_hero_lycan	lycan_shapeshift	Shapeshift	has_alias	active_candidate	No Target	yes
+npc_dota_hero_brewmaster	brewmaster_thunder_clap	Thunder Clap	has_alias	active_candidate	No Target	yes
+npc_dota_hero_brewmaster	brewmaster_cinder_brew	Cinder Brew	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_brewmaster	brewmaster_drunken_brawler	Drunken Brawler	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_brewmaster	brewmaster_liquid_courage	Liquid Courage	no_alias	passive	Passive	yes
+npc_dota_hero_brewmaster	brewmaster_primal_split	Primal Split	has_alias	active_candidate	No Target	yes
+npc_dota_hero_shadow_demon	shadow_demon_disruption	Disruption	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_shadow_demon	shadow_demon_disseminate	Disseminate	no_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_shadow_demon	shadow_demon_shadow_poison	Shadow Poison	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_shadow_demon	shadow_demon_shadow_poison_release	Shadow Poison Release	has_alias	active_candidate	No Target	yes
+npc_dota_hero_shadow_demon	shadow_demon_demonic_cleanse	Demonic Cleanse	no_alias	active_candidate	Unit Target	yes
+npc_dota_hero_shadow_demon	shadow_demon_demonic_purge	Demonic Purge	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_shadow_demon	shadow_demon_menace	Menace	no_alias	passive	Hidden|Passive	yes
+npc_dota_hero_lone_druid	lone_druid_entangle	Entangle	no_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_lone_druid	lone_druid_spirit_link	Spirit Link	no_alias	passive	Passive	yes
+npc_dota_hero_lone_druid	lone_druid_savage_roar	Savage Roar	has_alias	active_candidate	No Target	yes
+npc_dota_hero_lone_druid	lone_druid_spirit_bear	Summon Spirit Bear	has_alias	active_candidate	No Target	yes
+npc_dota_hero_lone_druid	lone_druid_true_form	True Form	has_alias	active_candidate	No Target	yes
+npc_dota_hero_chaos_knight	chaos_knight_chaos_bolt	Chaos Bolt	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_chaos_knight	chaos_knight_reality_rift	Reality Rift	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_chaos_knight	chaos_knight_chaos_strike	Chaos Strike	no_alias	passive	Passive	yes
+npc_dota_hero_chaos_knight	chaos_knight_armageddon	Ahead, Armageddon	no_alias	active_candidate	Point Target	yes
+npc_dota_hero_chaos_knight	chaos_knight_phantasm	Phantasm	has_alias	active_candidate	No Target	yes
+npc_dota_hero_chaos_knight	chaos_knight_armageddons_flank_end	Heel, Armageddon	no_alias	hidden_contextual	Instant Cast|No Target|Hidden	yes
+npc_dota_hero_meepo	meepo_earthbind	Earthbind	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_meepo	meepo_poof	Poof	has_alias	active_candidate	Point Target|Unit Target	yes
+npc_dota_hero_meepo	meepo_ransack	Ransack	no_alias	passive	Passive	yes
+npc_dota_hero_meepo	meepo_petrify	Dig	has_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_meepo	meepo_geomancy	Geomancy	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_meepo	meepo_divided_we_stand	Divided We Stand	no_alias	passive	Passive	yes
+npc_dota_hero_meepo	meepo_fling_release	Fling	no_alias	hidden_contextual	Point Target|Unit Target|AOE|Hidden	yes
+npc_dota_hero_treant	treant_natures_grasp	Nature's Grasp	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_treant	treant_leech_seed	Leech Seed	has_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_treant	treant_living_armor	Living Armor	has_alias	active_candidate	Unit Target|Point Target	yes
+npc_dota_hero_treant	treant_eyes_in_the_forest	Eyes In The Forest	no_alias	hidden_contextual	Unit Target|Hidden|AOE	yes
+npc_dota_hero_treant	treant_natures_guise	Nature's Guise	no_alias	passive	Passive	yes
+npc_dota_hero_treant	treant_overgrowth	Overgrowth	has_alias	active_candidate	No Target	yes
+npc_dota_hero_ogre_magi	ogre_magi_fireblast	Fireblast	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_ogre_magi	ogre_magi_ignite	Ignite	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_ogre_magi	ogre_magi_bloodlust	Bloodlust	has_alias	active_candidate	Unit Target|Autocast	yes
+npc_dota_hero_ogre_magi	ogre_magi_unrefined_fireblast	Unrefined Fireblast	no_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_ogre_magi	ogre_magi_smash	Fire Shield	no_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_ogre_magi	ogre_magi_dumb_luck	Dumb Luck	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_ogre_magi	ogre_magi_multicast	Multicast	no_alias	passive	Passive	yes
+npc_dota_hero_undying	undying_decay	Decay	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_undying	undying_soul_rip	Soul Rip	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_undying	undying_tombstone	Tombstone	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_undying	undying_bite	Zombie Bite	no_alias	active_candidate	Unit Target|Attack Modifier	yes
+npc_dota_hero_undying	undying_ceaseless_dirge	Ceaseless Dirge	no_alias	passive	Passive	yes
+npc_dota_hero_undying	undying_flesh_golem	Flesh Golem	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_rubick	rubick_telekinesis	Telekinesis	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_rubick	rubick_fade_bolt	Fade Bolt	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_rubick	rubick_arcane_supremacy	Arcane Supremacy	no_alias	passive	Passive	yes
+npc_dota_hero_rubick	rubick_empty1	Stolen Spell	no_alias	passive	Passive	yes
+npc_dota_hero_rubick	rubick_empty2	Stolen Spell	no_alias	passive	Passive	yes
+npc_dota_hero_rubick	rubick_spell_steal	Spell Steal	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_rubick	rubick_telekinesis_land	Telekinesis Land	no_alias	hidden_contextual	Point Target|Hidden|Instant Cast|AOE	yes
+npc_dota_hero_rubick	rubick_hidden1		no_alias	hidden_contextual	Hidden	yes
+npc_dota_hero_rubick	rubick_hidden2		no_alias	hidden_contextual	Hidden	yes
+npc_dota_hero_rubick	rubick_curiosity	Curiosity	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_rubick	rubick_telekinesis_land_self	Telekinesis Land	no_alias	hidden_contextual	Point Target|Hidden|AOE|Instant Cast	yes
+npc_dota_hero_disruptor	disruptor_thunder_strike	Thunder Strike	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_disruptor	disruptor_glimpse	Glimpse	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_disruptor	disruptor_kinetic_field	Kinetic Field	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_disruptor	disruptor_kinetic_fence	Kinetic Fence	has_alias	hidden_contextual	Point Target|Hidden	yes
+npc_dota_hero_disruptor	disruptor_electromagnetic_repulsion	Electromagnetic Repulsion	no_alias	passive	Passive	yes
+npc_dota_hero_disruptor	disruptor_static_storm	Static Storm	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_nyx_assassin	nyx_assassin_impale	Impale	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_nyx_assassin	nyx_assassin_jolt	Mind Flare	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_nyx_assassin	nyx_assassin_spiked_carapace	Spiked Carapace	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_nyx_assassin	nyx_assassin_burrow	Burrow	no_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_nyx_assassin	nyx_assassin_scarab_metabolism	Scarab Metabolism	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_nyx_assassin	nyx_assassin_vendetta	Vendetta	has_alias	active_candidate	Instant Cast|No Target	yes
+npc_dota_hero_nyx_assassin	nyx_assassin_unburrow	Unburrow	no_alias	hidden_contextual	Hidden|No Target	yes
+npc_dota_hero_naga_siren	naga_siren_mirror_image	Mirror Image	has_alias	active_candidate	No Target	yes
+npc_dota_hero_naga_siren	naga_siren_ensnare	Ensnare	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_naga_siren	naga_siren_rip_tide	Rip Tide	no_alias	passive	Passive	yes
+npc_dota_hero_naga_siren	naga_siren_reel_in	Reel In	no_alias	active_candidate	No Target|Channeled	yes
+npc_dota_hero_naga_siren	naga_siren_eelskin	Eelskin	no_alias	passive	Passive	yes
+npc_dota_hero_naga_siren	naga_siren_song_of_the_siren	Song of the Siren	has_alias	active_candidate	No Target	yes
+npc_dota_hero_naga_siren	naga_siren_song_of_the_siren_cancel	Song of the Siren End	has_alias	hidden_contextual	Hidden|No Target	yes
+npc_dota_hero_keeper_of_the_light	keeper_of_the_light_illuminate	Illuminate	has_alias	active_candidate	Point Target|Channeled	yes
+npc_dota_hero_keeper_of_the_light	keeper_of_the_light_blinding_light	Blinding Light	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_keeper_of_the_light	keeper_of_the_light_chakra_magic	Chakra Magic	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_keeper_of_the_light	keeper_of_the_light_radiant_bind	Solar Bind	no_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_keeper_of_the_light	keeper_of_the_light_will_o_wisp	Will-O-Wisp	no_alias	hidden_contextual	Point Target|AOE|Hidden	yes
+npc_dota_hero_keeper_of_the_light	keeper_of_the_light_spirit_form	Spirit Form	has_alias	active_candidate	No Target	yes
+npc_dota_hero_keeper_of_the_light	keeper_of_the_light_illuminate_end	Release Illuminate	no_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_keeper_of_the_light	keeper_of_the_light_bright_speed	Bright Speed	no_alias	passive	Passive	yes
+npc_dota_hero_wisp	wisp_tether	Tether	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_wisp	wisp_spirits	Spirits	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_wisp	wisp_overcharge	Overcharge	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_wisp	wisp_spirits_in	Spirits In	no_alias	hidden_contextual	Instant Cast|Hidden	yes
+npc_dota_hero_wisp	wisp_spirits_out	Spirits Out	no_alias	hidden_contextual	Instant Cast|Hidden	yes
+npc_dota_hero_wisp	wisp_relocate	Relocate	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_wisp	wisp_tether_break	Break Tether	no_alias	hidden_contextual	Hidden|No Target	yes
+npc_dota_hero_wisp	wisp_equilibrium	Equilibrium	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_visage	visage_grave_chill	Grave Chill	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_visage	visage_soul_assumption	Soul Assumption	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_visage	visage_gravekeepers_cloak	Gravekeeper's Cloak	no_alias	passive	Passive	yes
+npc_dota_hero_visage	visage_stone_form_self_cast	Stone Form	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_visage	visage_silent_as_the_grave	Silent as the Grave	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_visage	visage_summon_familiars	Summon Familiars	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_visage	visage_summon_familiars_stone_form	Stone Form	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_slark	slark_dark_pact	Dark Pact	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_slark	slark_pounce	Pounce	has_alias	active_candidate	No Target	yes
+npc_dota_hero_slark	slark_saltwater_shiv	Saltwater Shiv	no_alias	active_candidate	Unit Target|Attack Modifier|Autocast	yes
+npc_dota_hero_slark	slark_depth_shroud	Depth Shroud	has_alias	hidden_contextual	Point Target|AOE|Hidden	yes
+npc_dota_hero_slark	slark_essence_shift	Essence Shift	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_slark	slark_shadow_dance	Shadow Dance	has_alias	active_candidate	Instant Cast|No Target	yes
+npc_dota_hero_medusa	medusa_split_shot	Split Shot	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_medusa	medusa_mystic_snake	Mystic Snake	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_medusa	medusa_gorgon_grasp	Gorgon's Grasp	has_alias	active_candidate	AOE|Point Target	yes
+npc_dota_hero_medusa	medusa_cold_blooded	Cold Blooded	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_medusa	medusa_mana_shield	Mana Shield	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_medusa	medusa_stone_gaze	Stone Gaze	has_alias	active_candidate	No Target	yes
+npc_dota_hero_troll_warlord	troll_warlord_switch_stance	Battle Stance	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_troll_warlord	troll_warlord_whirling_axes_ranged	Whirling Axes (Ranged)	has_alias	active_candidate	Unit Target|Point Target	yes
+npc_dota_hero_troll_warlord	troll_warlord_whirling_axes_melee	Whirling Axes (Melee)	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_troll_warlord	troll_warlord_fervor	Fervor	no_alias	passive	Passive	yes
+npc_dota_hero_troll_warlord	troll_warlord_berserkers_rage	Berserker's Rage	no_alias	passive	Passive	yes
+npc_dota_hero_troll_warlord	troll_warlord_battle_trance	Battle Trance	has_alias	unknown_behavior		yes
+npc_dota_hero_centaur	centaur_hoof_stomp	Hoof Stomp	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_centaur	centaur_double_edge	Double Edge	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_centaur	centaur_return	Retaliate	no_alias	passive	Passive	yes
+npc_dota_hero_centaur	centaur_work_horse	Work Horse	no_alias	active_candidate	No Target	yes
+npc_dota_hero_centaur	centaur_mount	Hitch A Ride	no_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_centaur	centaur_stampede	Stampede	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_centaur	centaur_horsepower	Horsepower	no_alias	passive	Passive	yes
+npc_dota_hero_magnataur	magnataur_shockwave	Shockwave	has_alias	active_candidate	Unit Target|Point Target	yes
+npc_dota_hero_magnataur	magnataur_empower	Empower	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_magnataur	magnataur_skewer	Skewer	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_magnataur	magnataur_horn_toss	Horn Toss	no_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_magnataur	magnataur_solid_core	Solid Core	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_magnataur	magnataur_reverse_polarity	Reverse Polarity	has_alias	active_candidate	No Target	yes
+npc_dota_hero_shredder	shredder_whirling_death	Whirling Death	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_shredder	shredder_timber_chain	Timber Chain	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_shredder	shredder_reactive_armor	Reactive Armor	no_alias	passive	Passive	yes
+npc_dota_hero_shredder	shredder_flamethrower	Flamethrower	no_alias	hidden_contextual	No Target|Instant Cast|Hidden	yes
+npc_dota_hero_shredder	shredder_chakram	Chakram	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_shredder	shredder_return_chakram	Return Chakram	has_alias	hidden_contextual	No Target|Instant Cast|Hidden	yes
+npc_dota_hero_shredder	shredder_exposure_therapy	Exposure Therapy	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_bristleback	bristleback_viscous_nasal_goo	Viscous Nasal Goo	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_bristleback	bristleback_quill_spray	Quill Spray	has_alias	active_candidate	No Target|Instant Cast|Autocast	yes
+npc_dota_hero_bristleback	bristleback_bristleback	Bristleback	no_alias	passive	Passive	yes
+npc_dota_hero_bristleback	bristleback_hairball	Hairball	has_alias	hidden_contextual	Point Target|AOE|Hidden	yes
+npc_dota_hero_bristleback	bristleback_warpath	Warpath	no_alias	passive	Passive	yes
+npc_dota_hero_bristleback	bristleback_prickly	Prickly	no_alias	passive	Passive	yes
+npc_dota_hero_tusk	tusk_ice_shards	Ice Shards	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_tusk	tusk_snowball	Snowball	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_tusk	tusk_tag_team	Tag Team	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_tusk	tusk_drinking_buddies	Drinking Buddies	no_alias	active_candidate	Unit Target	yes
+npc_dota_hero_tusk	tusk_walrus_kick	Walrus Kick	has_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_tusk	tusk_walrus_punch	Walrus PUNCH!	has_alias	active_candidate	Unit Target|Autocast|Attack Modifier	yes
+npc_dota_hero_tusk	tusk_launch_snowball	Launch Snowball	no_alias	hidden_contextual	Hidden|No Target|Instant Cast	yes
+npc_dota_hero_tusk	tusk_bitter_chill	Bitter Chill	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_skywrath_mage	skywrath_mage_arcane_bolt	Arcane Bolt	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_skywrath_mage	skywrath_mage_concussive_shot	Concussive Shot	has_alias	active_candidate	No Target	yes
+npc_dota_hero_skywrath_mage	skywrath_mage_ancient_seal	Ancient Seal	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_skywrath_mage	skywrath_mage_shield_of_the_scion	Shield of the Scion	no_alias	passive	Hidden|Passive	yes
+npc_dota_hero_skywrath_mage	skywrath_mage_mystic_flare	Mystic Flare	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_abaddon	abaddon_death_coil	Mist Coil	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_abaddon	abaddon_aphotic_shield	Aphotic Shield	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_abaddon	abaddon_frostmourne	Curse of Avernus	no_alias	passive	Passive	yes
+npc_dota_hero_abaddon	abaddon_withering_mist	Withering Mist	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_abaddon	abaddon_borrowed_time	Borrowed Time	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_elder_titan	elder_titan_echo_stomp	Echo Stomp	has_alias	active_candidate	No Target|Channeled	yes
+npc_dota_hero_elder_titan	elder_titan_ancestral_spirit	Astral Spirit	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_elder_titan	elder_titan_natural_order	Natural Order	no_alias	passive	Passive	yes
+npc_dota_hero_elder_titan	elder_titan_move_spirit	Move Astral Spirit	no_alias	hidden_contextual	Instant Cast|Point Target|Hidden	yes
+npc_dota_hero_elder_titan	elder_titan_momentum	Momentum	no_alias	passive	Passive	yes
+npc_dota_hero_elder_titan	elder_titan_earth_splitter	Earth Splitter	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_elder_titan	elder_titan_return_spirit	Return Astral Spirit	no_alias	hidden_contextual	Instant Cast|No Target|Hidden	yes
+npc_dota_hero_legion_commander	legion_commander_overwhelming_odds	Overwhelming Odds	has_alias	active_candidate	AOE|No Target	yes
+npc_dota_hero_legion_commander	legion_commander_press_the_attack	Press The Attack	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_legion_commander	legion_commander_moment_of_courage	Moment of Courage	no_alias	passive	Passive	yes
+npc_dota_hero_legion_commander	legion_commander_outfight_them	Outfight Them!	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_legion_commander	legion_commander_duel	Duel	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_techies	techies_sticky_bomb	Sticky Bomb	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_techies	techies_reactive_tazer	Reactive Tazer	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_techies	techies_suicide	Blast Off!	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_techies	techies_mutually_assured_destruction	M.A.D.	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_techies	techies_minefield_sign	Minefield Sign	no_alias	hidden_contextual	Point Target|AOE|Hidden	yes
+npc_dota_hero_techies	techies_land_mines	Proximity Mines	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_techies	techies_reactive_tazer_stop	Detonate Tazer	no_alias	hidden_contextual	No Target|Hidden|Instant Cast	yes
+npc_dota_hero_techies	techies_focused_detonate	Detonate M.A.D.	no_alias	hidden_contextual	No Target|AOE|Instant Cast|Hidden	yes
+npc_dota_hero_ember_spirit	ember_spirit_searing_chains	Searing Chains	has_alias	active_candidate	No Target	yes
+npc_dota_hero_ember_spirit	ember_spirit_sleight_of_fist	Sleight of Fist	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_ember_spirit	ember_spirit_flame_guard	Flame Guard	has_alias	active_candidate	No Target	yes
+npc_dota_hero_ember_spirit	ember_spirit_activate_fire_remnant	Activate Fire Remnant	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_ember_spirit	ember_spirit_immolation	Immolation	no_alias	passive	Passive	yes
+npc_dota_hero_ember_spirit	ember_spirit_fire_remnant	Fire Remnant	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_earth_spirit	earth_spirit_boulder_smash	Boulder Smash	has_alias	active_candidate	Point Target|Unit Target	yes
+npc_dota_hero_earth_spirit	earth_spirit_rolling_boulder	Rolling Boulder	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_earth_spirit	earth_spirit_geomagnetic_grip	Geomagnetic Grip	has_alias	active_candidate	Point Target|Unit Target	yes
+npc_dota_hero_earth_spirit	earth_spirit_stone_caller	Stone Remnant	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_earth_spirit	earth_spirit_petrify	Enchant Remnant	no_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_earth_spirit	earth_spirit_magnetize	Magnetize	has_alias	active_candidate	No Target	yes
+npc_dota_hero_abyssal_underlord	abyssal_underlord_firestorm	Firestorm	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_abyssal_underlord	abyssal_underlord_pit_of_malice	Pit of Malice	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_abyssal_underlord	abyssal_underlord_atrophy_aura	Atrophy Aura	no_alias	passive	Passive	yes
+npc_dota_hero_abyssal_underlord	abyssal_underlord_raid_boss	Invading Force	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_abyssal_underlord	abyssal_underlord_dark_portal	Fiend's Gate	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_terrorblade	terrorblade_reflection	Reflection	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_terrorblade	terrorblade_conjure_image	Conjure Image	has_alias	active_candidate	No Target	yes
+npc_dota_hero_terrorblade	terrorblade_metamorphosis	Metamorphosis	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_terrorblade	terrorblade_demon_zeal	Demon Zeal	no_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_terrorblade	terrorblade_terror_wave	Terror Wave	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_terrorblade	terrorblade_sunder	Sunder	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_terrorblade	terrorblade_dark_unity	Dark Unity	no_alias	passive	Passive	yes
+npc_dota_hero_phoenix	phoenix_icarus_dive	Icarus Dive	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_phoenix	phoenix_fire_spirits	Fire Spirits	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_phoenix	phoenix_sun_ray	Sun Ray	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_phoenix	phoenix_sun_ray_toggle_move	Toggle Movement	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_phoenix	phoenix_dying_light	Dying Light	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_phoenix	phoenix_supernova	Supernova	has_alias	active_candidate	No Target	yes
+npc_dota_hero_phoenix	phoenix_launch_fire_spirit	Launch Fire Spirit	no_alias	hidden_contextual	Point Target|AOE|Hidden	yes
+npc_dota_hero_phoenix	phoenix_icarus_dive_stop	Stop Icarus Dive	no_alias	hidden_contextual	Instant Cast|No Target|Hidden	yes
+npc_dota_hero_phoenix	phoenix_sun_ray_stop	Stop Sun Ray	no_alias	hidden_contextual	No Target|Hidden|Instant Cast	yes
+npc_dota_hero_oracle	oracle_fortunes_end	Fortune's End	has_alias	active_candidate	Unit Target|AOE|Channeled	yes
+npc_dota_hero_oracle	oracle_fates_edict	Fate's Edict	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_oracle	oracle_purifying_flames	Purifying Flames	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_oracle	oracle_rain_of_destiny	Rain of Destiny	no_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_oracle	oracle_diviners_deck	Diviner's Deck	no_alias	passive	Passive	yes
+npc_dota_hero_oracle	oracle_false_promise	False Promise	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_oracle	oracle_prognosticate	Prognosticate	no_alias	passive	Passive	yes
+npc_dota_hero_winter_wyvern	winter_wyvern_arctic_burn	Arctic Burn	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_winter_wyvern	winter_wyvern_splinter_blast	Splinter Blast	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_winter_wyvern	winter_wyvern_cold_embrace	Cold Embrace	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_winter_wyvern	winter_wyvern_eldwurms_edda	Eldwurm's Edda	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_winter_wyvern	winter_wyvern_winters_curse	Winter's Curse	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_arc_warden	arc_warden_flux	Flux	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_arc_warden	arc_warden_magnetic_field	Magnetic Field	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_arc_warden	arc_warden_spark_wraith	Spark Wraith	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_arc_warden	arc_warden_runic_infusion	Runic Infusion	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_arc_warden	arc_warden_tempest_double	Tempest Double	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_monkey_king	monkey_king_boundless_strike	Boundless Strike	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_monkey_king	monkey_king_tree_dance	Tree Dance	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_monkey_king	monkey_king_primal_spring	Primal Spring	has_alias	active_candidate	Point Target|AOE|Channeled	yes
+npc_dota_hero_monkey_king	monkey_king_jingu_mastery	Jingu Mastery	no_alias	passive	Passive	yes
+npc_dota_hero_monkey_king	monkey_king_mischief	Mischief	has_alias	active_candidate	No Target	yes
+npc_dota_hero_monkey_king	monkey_king_wukongs_command	Wukong's Command	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_monkey_king	monkey_king_primal_spring_early	Spring Early	no_alias	hidden_contextual	Hidden|No Target|Instant Cast	yes
+npc_dota_hero_monkey_king	monkey_king_untransform	Revert Form	no_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_monkey_king	monkey_king_transfiguration	Changing of the Guard	no_alias	hidden_contextual	Hidden|Point Target	yes
+npc_dota_hero_dark_willow	dark_willow_bramble_maze	Bramble Maze	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_dark_willow	dark_willow_shadow_realm	Shadow Realm	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_dark_willow	dark_willow_cursed_crown	Cursed Crown	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_dark_willow	dark_willow_bedlam	Bedlam	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_dark_willow	dark_willow_pixie_dust	Pixie Dust	no_alias	passive	Passive	yes
+npc_dota_hero_dark_willow	dark_willow_terrorize	Terrorize	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_pangolier	pangolier_swashbuckle	Swashbuckle	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_pangolier	pangolier_shield_crash	Shield Crash	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_pangolier	pangolier_lucky_shot	Lucky Shot	no_alias	passive	Passive	yes
+npc_dota_hero_pangolier	pangolier_rollup	Roll Up	has_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_pangolier	pangolier_gyroshell	Rolling Thunder	has_alias	active_candidate	No Target	yes
+npc_dota_hero_pangolier	pangolier_gyroshell_stop	Stop Rolling	no_alias	hidden_contextual	No Target|Hidden|Instant Cast	yes
+npc_dota_hero_pangolier	pangolier_rollup_stop	End Roll Up	no_alias	hidden_contextual	No Target|Hidden|Instant Cast	yes
+npc_dota_hero_pangolier	pangolier_fortune_favors_the_bold	Fortune Favors the Bold	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_grimstroke	grimstroke_dark_artistry	Stroke of Fate	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_grimstroke	grimstroke_ink_creature	Phantom's Embrace	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_grimstroke	grimstroke_spirit_walk	Ink Swell	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_grimstroke	grimstroke_dark_portrait	Dark Portrait	no_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_grimstroke	grimstroke_soul_chain	Soulbind	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_grimstroke	grimstroke_ink_trail	Ink Trail	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_hoodwink	hoodwink_acorn_shot	Acorn Shot	has_alias	active_candidate	Unit Target|Point Target	yes
+npc_dota_hero_hoodwink	hoodwink_bushwhack	Bushwhack	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_hoodwink	hoodwink_scurry	Scurry	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_hoodwink	hoodwink_decoy	Decoy	no_alias	hidden_contextual	No Target|Instant Cast|Hidden	yes
+npc_dota_hero_hoodwink	hoodwink_hunters_boomerang	Hunter's Boomerang	no_alias	hidden_contextual	Point Target|Unit Target|Hidden	yes
+npc_dota_hero_hoodwink	hoodwink_sharpshooter	Sharpshooter	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_hoodwink	hoodwink_sharpshooter_release	End Sharpshooter	no_alias	hidden_contextual	Instant Cast|No Target|Hidden	yes
+npc_dota_hero_hoodwink	hoodwink_mistwoods_wayfarer	Mistwoods Wayfarer	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_void_spirit	void_spirit_aether_remnant	Aether Remnant	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_void_spirit	void_spirit_dissimilate	Dissimilate	has_alias	active_candidate	No Target	yes
+npc_dota_hero_void_spirit	void_spirit_resonant_pulse	Resonant Pulse	has_alias	active_candidate	No Target	yes
+npc_dota_hero_void_spirit	void_spirit_intrinsic_edge	Intrinsic Edge	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_void_spirit	void_spirit_astral_step	Astral Step	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_snapfire	snapfire_scatterblast	Scatterblast	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_snapfire	snapfire_firesnap_cookie	Firesnap Cookie	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_snapfire	snapfire_lil_shredder	Lil' Shredder	has_alias	active_candidate	No Target	yes
+npc_dota_hero_snapfire	snapfire_gobble_up	Gobble Up	no_alias	hidden_contextual	Unit Target|Hidden	yes
+npc_dota_hero_snapfire	snapfire_spit_creep	Spit Out	no_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_snapfire	snapfire_mortimer_kisses	Mortimer Kisses	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_snapfire	snapfire_boomstick	Boomstick	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_mars	mars_spear	Spear of Mars	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_mars	mars_gods_rebuke	God's Rebuke	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_mars	mars_bulwark	Bulwark	no_alias	active_candidate	Point Target|Instant Cast	yes
+npc_dota_hero_mars	mars_dauntless	Dauntless	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_mars	mars_arena_of_blood	Arena Of Blood	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_ringmaster	ringmaster_tame_the_beasts	Tame the Beasts	has_alias	active_candidate	Point Target|AOE|Channeled	yes
+npc_dota_hero_ringmaster	ringmaster_the_box	Escape Act	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_ringmaster	ringmaster_impalement	Impalement Arts	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_ringmaster	ringmaster_empty_souvenir	Souvenir Slot	no_alias	passive	Passive	yes
+npc_dota_hero_ringmaster	ringmaster_spotlight	Spotlight	no_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_ringmaster	ringmaster_wheel	Wheel of Wonder	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_ringmaster	ringmaster_tame_the_beasts_crack	Crack	no_alias	hidden_contextual	No Target|Instant Cast|Hidden	yes
+npc_dota_hero_dawnbreaker	dawnbreaker_fire_wreath	Starbreaker	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_dawnbreaker	dawnbreaker_celestial_hammer	Celestial Hammer	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_dawnbreaker	dawnbreaker_luminosity	Luminosity	no_alias	passive	Passive	yes
+npc_dota_hero_dawnbreaker	dawnbreaker_converge	Converge	has_alias	hidden_contextual	No Target|Hidden|Instant Cast	yes
+npc_dota_hero_dawnbreaker	dawnbreaker_break_of_dawn	Break of Dawn	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_dawnbreaker	dawnbreaker_solar_guardian	Solar Guardian	has_alias	active_candidate	Point Target|Channeled	yes
+npc_dota_hero_dawnbreaker	dawnbreaker_land		no_alias	hidden_contextual	No Target|Hidden|Instant Cast	yes
+npc_dota_hero_marci	marci_grapple	Dispose	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_marci	marci_companion_run	Rebound	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_marci	marci_bodyguard	Bodyguard	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_marci	marci_special_delivery	Special Delivery	no_alias	active_candidate	No Target	yes
+npc_dota_hero_marci	marci_unleash	Unleash	has_alias	active_candidate	No Target	yes
+npc_dota_hero_primal_beast	primal_beast_onslaught	Onslaught	has_alias	active_candidate	Point Target	yes
+npc_dota_hero_primal_beast	primal_beast_trample	Trample	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_primal_beast	primal_beast_uproar	Uproar	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_primal_beast	primal_beast_rock_throw	Rock Throw	no_alias	hidden_contextual	Point Target|AOE|Hidden	yes
+npc_dota_hero_primal_beast	primal_beast_onslaught_release	Begin Onslaught	no_alias	hidden_contextual	Instant Cast|No Target|Hidden	yes
+npc_dota_hero_primal_beast	primal_beast_pulverize	Pulverize	has_alias	active_candidate	Channeled|Unit Target|AOE	yes
+npc_dota_hero_primal_beast	primal_beast_colossal	Colossal	no_alias	passive	Passive	yes
+npc_dota_hero_muerta	muerta_dead_shot	Dead Shot	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_muerta	muerta_the_calling	The Calling	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_muerta	muerta_gunslinger	Gunslinger	no_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_muerta	muerta_spectral_slug	Spectral Slug	no_alias	active_candidate	Unit Target	yes
+npc_dota_hero_muerta	muerta_pierce_the_veil	Pierce the Veil	has_alias	active_candidate	No Target	yes
+npc_dota_hero_muerta	muerta_supernatural	Supernatural	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_kez	kez_echo_slash	Echo Slash	has_alias	active_candidate	No Target	yes
+npc_dota_hero_kez	kez_grappling_claw	Grappling Claw	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_kez	kez_kazurai_katana	Kazurai Katana	no_alias	active_candidate	Attack Modifier|Unit Target	yes
+npc_dota_hero_kez	kez_switch_weapons	Switch Discipline	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_kez	kez_raptor_dance	Raptor Dance	has_alias	active_candidate	No Target|AOE	yes
+npc_dota_hero_kez	kez_falcon_rush	Falcon Rush	has_alias	hidden_contextual	Hidden|No Target|Instant Cast	yes
+npc_dota_hero_kez	kez_talon_toss	Talon Toss	has_alias	hidden_contextual	Hidden|Unit Target|AOE	yes
+npc_dota_hero_kez	kez_shodo_sai	Shodo Sai	no_alias	hidden_contextual	Hidden|Point Target|Instant Cast	yes
+npc_dota_hero_kez	kez_ravens_veil	Raven's Veil	has_alias	hidden_contextual	Hidden|No Target	yes
+npc_dota_hero_kez	kez_shodo_sai_parry_cancel	Cancel	no_alias	hidden_contextual	No Target|Instant Cast|Hidden	yes
+npc_dota_hero_bex	bex_cosmic_horrors	Cosmic Horrors	no_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_bex	bex_eldritch_grasp	Eldritch Grasp	has_alias	active_candidate	Unit Target|AOE	yes
+npc_dota_hero_bex	bex_shriek	Shriek of Shuggoth	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_bex	bex_tendril	Tendril from Beyond	has_alias	hidden_contextual	Point Target|AOE|Hidden	yes
+npc_dota_hero_bex	bex_shriek_stop	Stop Shriek	no_alias	hidden_contextual	No Target|Hidden|Instant Cast	yes
+npc_dota_hero_bex	bex_howling_mass	The Howling Mass	has_alias	active_candidate	No Target	yes
+npc_dota_hero_bex	bex_engorge	Engorge	no_alias	hidden_contextual	No Target|Hidden	yes
+npc_dota_hero_bex	bex_madness	Mouth of Madness	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_largo	largo_catchy_lick	Catchy Lick	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_largo	largo_frogstomp	Frogstomp	has_alias	active_candidate	Point Target|AOE	yes
+npc_dota_hero_largo	largo_croak_of_genius	Croak of Genius	has_alias	active_candidate	Unit Target	yes
+npc_dota_hero_largo	largo_encore	Encore	no_alias	passive	Passive|Hidden	yes
+npc_dota_hero_largo	largo_amphibian_rhapsody	Amphibian Rhapsody	has_alias	active_candidate	No Target|Instant Cast	yes
+npc_dota_hero_largo	largo_song_fight_song	Bullbelly Blitz	no_alias	hidden_contextual	No Target|Instant Cast|Hidden	yes
+npc_dota_hero_largo	largo_song_double_time	Hotfeet Hustle	no_alias	hidden_contextual	No Target|Instant Cast|Hidden	yes
+npc_dota_hero_largo	largo_song_good_vibrations	Island Elixir	no_alias	hidden_contextual	No Target|Instant Cast|Hidden	yes

@@ -38,3 +38,5 @@ PTT: V2 full reference (11/12 на новом реальном наборе, 7/7
 
 ## Intent preview and alias expansion (new development)
 New exact hero/item aliases, explicit draft preview phase and typed purchase/use/query intents; bounded sequence preview is opt-in and not connected to FinalGate or native input. New offline seed only, historical 743 unchanged. See [ALIAS_AUDIT.md](ALIAS_AUDIT.md). CI pending; no claim of acoustic or game execution validation.
+
+Online OpenDota pinned comparison verifies all 600 non-Invoker alias associations. Behavior classification of 798 entries in [ability-coverage-online.tsv](../assets/dota/ability-coverage-online.tsv), 320 no-alias rows include non-castables. Initial core CI [49581502711](https://github.com/LuwnFM/Voice-invoker-but-rusty/actions/runs/49581502711) success. Supplemental Ice Wall phrase now goes through common cast/prepare parser, not a special early return. Historical 743 rows unchanged.

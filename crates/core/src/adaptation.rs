@@ -12,7 +12,7 @@ pub struct Seed {
 }
 pub fn build(vocab: &Vocabulary) -> Seed {
     let mut text: BTreeSet<String> = V2_EXTRA.lines().map(str::trim).filter(|s| !s.is_empty()).map(str::to_owned).collect();
-    text.extend(SPELLS.iter().flat_map(|s| s.phrases(true)).map(str::to_owned));
+    text.extend(SPELLS.iter().flat_map(|s| s.intent_phrases(true)).map(str::to_owned));
     text.extend(hero_alias::entries().map(|a| a.phrase.to_owned()));
     for hero in game_catalog::heroes() {
         let mut parser = Interpreter { address: AddressMode::Required, ..Interpreter::default() };
