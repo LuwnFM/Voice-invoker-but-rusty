@@ -13,7 +13,9 @@ pub struct Seed {
 pub fn build(vocab: &Vocabulary) -> Seed {
     let mut text: BTreeSet<String> = V2_EXTRA.lines().map(str::trim).filter(|s| !s.is_empty()).map(str::to_owned).collect();
     text.extend(SPELLS.iter().flat_map(|s| s.intent_phrases(true)).map(str::to_owned));
-    text.extend(hero_alias::entries().map(|a| a.phrase.to_owned()));
+    text.extend(hero_alias::runtime_entries().map(|a| a.phrase.to_owned()));
+    // Include non-executable terms as ordinary vocabulary, never command templates.
+    text.extend(hero_alias::language_only().map(|a| a.phrase.to_owned()));
     for hero in game_catalog::heroes() {
         let mut parser = Interpreter { address: AddressMode::Required, ..Interpreter::default() };
         if parser.select_hero(hero.internal) {
@@ -51,6 +53,11 @@ mod tests {
         assert!(seed.text.contains("ада примени хук"));
         assert!(seed.text.contains("ада примени хекс"));
         assert!(seed.text.contains("метеор"));
+        assert!(seed.text.contains("ада примени глейшер"));
+        assert!(seed.text.contains("ада примени glacier"));
+        assert!(seed.text.contains("reverse time walk"));
+        assert!(!seed.text.contains("ада примени reverse time walk"));
+        assert!(seed.missing.contains_key("glacier"));
         assert!(seed.text.contains("ада подготовь метеор"));
         assert!(!seed.missing.contains_key("ада"));
         assert!(seed.missing.contains_key("хук"));

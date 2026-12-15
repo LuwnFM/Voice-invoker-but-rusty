@@ -36,7 +36,7 @@ fn main() -> io::Result<()> {
                     let phrases: Vec<_> = if hero.internal == "npc_dota_hero_invoker" {
                         ada_core::catalog::SPELLS.iter().flat_map(|spell| spell.phrases(true)).collect()
                     } else {
-                        ada_core::hero_alias::for_hero(hero.internal).map(|a| a.phrase).collect()
+                        ada_core::hero_alias::entries().filter(|a| a.hero == hero.internal).map(|a| a.phrase).collect()
                     };
                     let mut count = 0;
                     for phrase in &phrases {
@@ -87,12 +87,17 @@ fn main() -> io::Result<()> {
                 for line in ada_core::grammar::hotwords(&parser) { println!("{line}"); }
                 return Ok(());
             }
-            Some("--export-aliases") => {
+            Some("--export-aliases" | "--export-expanded-aliases") => {
                 if args.next().is_some() { return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument")); }
                 for spell in ada_core::catalog::SPELLS {
                     for phrase in spell.phrases(true) { println!("invoker\t{}\t{phrase}", spell.id); }
                 }
-                for alias in ada_core::hero_alias::entries() {
+                let aliases: Box<dyn Iterator<Item = ada_core::hero_alias::Alias>> = if arg == "--export-expanded-aliases" {
+                    Box::new(ada_core::hero_alias::runtime_entries())
+                } else {
+                    Box::new(ada_core::hero_alias::entries())
+                };
+                for alias in aliases {
                     println!("{}\t{}\t{}", alias.hero, alias.ability, alias.phrase);
                 }
                 return Ok(());

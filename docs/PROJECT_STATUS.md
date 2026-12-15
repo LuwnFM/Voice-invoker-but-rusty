@@ -40,3 +40,9 @@ PTT: V2 full reference (11/12 на новом реальном наборе, 7/7
 New exact hero/item aliases, explicit draft preview phase and typed purchase/use/query intents; bounded sequence preview is opt-in and not connected to FinalGate or native input. New offline seed only, historical 743 unchanged. See [ALIAS_AUDIT.md](ALIAS_AUDIT.md). CI pending; no claim of acoustic or game execution validation.
 
 Online OpenDota pinned comparison verifies all 600 non-Invoker alias associations. Behavior classification of 798 entries in [ability-coverage-online.tsv](../assets/dota/ability-coverage-online.tsv), 320 no-alias rows include non-castables. Initial core CI [49581502711](https://github.com/LuwnFM/Voice-invoker-but-rusty/actions/runs/49581502711) success. Supplemental Ice Wall phrase now goes through common cast/prepare parser, not a special early return. Historical 743 rows unchanged.
+
+## Expanded vocabulary (16.12.2026)
+
+Previous commit aad79bd: [core](https://github.com/LuwnFM/Voice-invoker-but-rusty/actions/runs/49582023259), [native](https://github.com/LuwnFM/Voice-invoker-but-rusty/actions/runs/49582023095), [resample](https://github.com/LuwnFM/Voice-invoker-but-rusty/actions/runs/49582023088), [vocabulary](https://github.com/LuwnFM/Voice-invoker-but-rusty/actions/runs/49582023052) succeeded; [ASR comparison](https://github.com/LuwnFM/Voice-invoker-but-rusty/actions/runs/49582023347) cancelled, no new accuracy result.
+
+Expanded named preview coverage 506/506 active candidates in pinned metadata, +614 alias rows (113 RU, 501 EN); 393 separate language-only rows, 71/75 previously uncovered contextual records have proposed Russian forms; items 474 phrases/179 IDs. Historical corpus remains 743. New CLI export and text seed; no executable bindings or V3 graph built; CI for expansion pending. Next: context/capability validation, user alias configuration, background-aware graph and pronunciation review. See [ALIAS_AUDIT.md](ALIAS_AUDIT.md).

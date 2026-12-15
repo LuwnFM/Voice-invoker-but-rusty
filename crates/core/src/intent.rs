@@ -88,7 +88,15 @@ mod tests {
         for (id, alias) in hero_names() { assert!(heroes.contains(id)); assert!(seen.insert(alias)); }
         assert_eq!(hero_names().map(|(id, _)| id).collect::<BTreeSet<_>>(), heroes);
         seen.clear();
-        for (id, alias) in item_names() { assert!(items.contains(id)); assert!(seen.insert(alias)); }
+        for (id, alias) in item_names() {
+            assert!(items.contains(id));
+            assert!(seen.insert(alias));
+            let p = Interpreter::default();
+            assert_eq!(p.parse_final(&format!("купи {alias}")), Ok(Command::BuyItem { item: id }));
+            assert_eq!(p.parse_final(&format!("прожми {alias}")), Ok(Command::NamedItem { item: id, target: crate::command::Target::CurrentCursor }));
+        }
+        assert_eq!(seen.len(), 474);
+        assert_eq!(item_names().map(|(id, _)| id).collect::<BTreeSet<_>>().len(), 179);
     }
     #[test]
     fn context_and_negation() {

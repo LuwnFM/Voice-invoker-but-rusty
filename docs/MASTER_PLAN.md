@@ -57,3 +57,5 @@ Fast path: exact typed parser/grammar, semantic aliases, table/templates/finite-
 
 ### Implementation progress
 Initial exact named item/draft/query intents and sequence preview implemented; full context validation, live activation, tests and all-ability capability review remain. See [ALIAS_AUDIT.md](ALIAS_AUDIT.md). Preserve explicit phase, no game input yet.
+
+- 16.12.2026: 506/506 pinned active candidates now have exact preview aliases; 71/75 previously uncovered contextual records have language-only Russian candidates; remaining hidden/unnamed entries need capability review, not automatic casts. Items 179/522 catalog IDs have curated phrases; remaining records include recipes, neutrals, legacy or metadata and need classification. Separate English aliases and OOV review; do not change frozen historical corpus. V3 graph still pending. Prioritize user alias validation/persistence and neutral capabilities before native execution.
