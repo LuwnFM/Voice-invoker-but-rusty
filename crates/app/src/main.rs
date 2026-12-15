@@ -7,8 +7,32 @@ fn main() -> io::Result<()> {
     let mut args = std::env::args_os().skip(1);
     let mut parser = Interpreter::default();
     let mut sequences = false;
+    let mut profile = ada_core::user_alias::Profile::default();
     while let Some(arg) = args.next() {
         match arg.to_str() {
+            Some("--aliases") => {
+                let path = args.next().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected alias TSV path"))?;
+                profile = ada_core::user_alias::Profile::read(File::open(path)?)?;
+            }
+            Some("--check-pronunciation-phones") => {
+                let path = args.next().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected base phone symbol table path"))?;
+                if args.next().is_some() { return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument")); }
+                let inventory = std::fs::read_to_string(path)?;
+                let unknown = ada_core::adaptation::unknown_candidate_phones(&inventory);
+                println!("Unknown candidate phone symbols: {}", unknown.len());
+                for phone in &unknown { println!("{phone}"); }
+                if !unknown.is_empty() { return Err(io::Error::new(io::ErrorKind::InvalidData, "phonetic candidates need review")); }
+                return Ok(());
+            }
+            Some("--check-user-aliases") => {
+                let graph = args.next().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected graph path"))?;
+                if args.next().is_some() { return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument")); }
+                let vocab = Vocabulary::read_graph(File::open(graph)?)?;
+                let missing = profile.missing_words(&vocab);
+                println!("USER_ALIASES rows={} missing_words={}", profile.len(), missing.len());
+                for word in missing { println!("OOV {word}"); }
+                return Ok(());
+            }
             Some("--check-words" | "--check-graph") => {
                 let path = PathBuf::from(args.next().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected word table or graph path"))?);
                 if args.next().is_some() {
@@ -60,7 +84,7 @@ fn main() -> io::Result<()> {
                 let output = PathBuf::from(args.next().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected new directory"))?);
                 if args.next().is_some() { return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument")); }
                 let words = Vocabulary::read_graph(File::open(graph)?)?;
-                let seed = ada_core::adaptation::build(&words);
+                let seed = ada_core::adaptation::build_with_profile(&words, &profile);
                 // Never overwrite an existing compilation or model directory.
                 std::fs::create_dir(&output)?;
                 let text = seed.text.iter().cloned().collect::<Vec<_>>().join("\n");
@@ -77,6 +101,7 @@ fn main() -> io::Result<()> {
                 std::fs::write(output.join("extra-ru.txt"), format!("{ru_text}\n"))?;
                 std::fs::write(output.join("oov-ru.txt"), format!("{ru_missing}\n"))?;
                 std::fs::write(output.join("oov-ru-frequency.tsv"), format!("word\tseed_lines\n{ru_report}"))?;
+                std::fs::write(output.join("pronunciation-candidates-ru.dic"), ada_core::adaptation::RU_PHONE_CANDIDATES)?;
                 println!("V3_SEED lines={} missing_words={}", seed.text.len(), seed.missing.len());
                 println!("V3_SEED_RU lines={} missing_words={}", ru.text.len(), ru.missing.len());
                 return Ok(());
@@ -157,11 +182,12 @@ fn main() -> io::Result<()> {
             _ => return Err(io::Error::new(io::ErrorKind::InvalidInput, "unknown argument")),
         }
     }
+    if sequences && !profile.is_empty() { return Err(io::Error::new(io::ErrorKind::InvalidInput, "custom aliases do not support sequence preview yet")); }
     println!("Ada — text preview only. No microphone or game input.");
     for line in io::stdin().lock().lines() {
         let line = line?;
         if sequences { println!("{:?}", ada_core::sequence::preview(&parser, &line)); }
-        else { println!("{:?}", parser.parse_final(&line)); }
+        else { println!("{:?}", profile.parse(&parser, &line)); }
     }
     Ok(())
 }

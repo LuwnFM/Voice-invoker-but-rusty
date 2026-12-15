@@ -16,3 +16,5 @@ pub mod desktop;
 pub mod adaptation;
 pub mod intent;
 pub mod sequence;
+
+pub mod user_alias;

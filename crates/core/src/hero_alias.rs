@@ -3,6 +3,7 @@
 use crate::game_catalog;
 const ALIASES: &str = include_str!("../../../assets/dota/ability-aliases-ru.tsv");
 const EXPANDED: &str = include_str!("../../../assets/dota/ability-aliases-expanded.tsv");
+const SPOKEN: &str = include_str!("../../../assets/dota/ability-aliases-spoken-ru.tsv");
 const LANGUAGE_ONLY: &str = include_str!("../../../assets/dota/ability-language-only.tsv");
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -20,7 +21,7 @@ fn read_rows(source: &'static str) -> impl Iterator<Item = Alias> {
 }
 /// Frozen 600-row benchmark; do not extend this iterator.
 pub fn entries() -> impl Iterator<Item = Alias> { read_rows(ALIASES) }
-pub fn runtime_entries() -> impl Iterator<Item = Alias> { entries().chain(read_rows(EXPANDED)) }
+pub fn runtime_entries() -> impl Iterator<Item = Alias> { entries().chain(read_rows(EXPANDED)).chain(read_rows(SPOKEN)) }
 /// Lexical adaptation only: passive/contextual names are not new cast aliases.
 pub fn language_only() -> impl Iterator<Item = Alias> { read_rows(LANGUAGE_ONLY) }
 pub fn for_hero(hero: &str) -> impl Iterator<Item = Alias> + '_ {
@@ -58,7 +59,7 @@ mod tests {
             }
         }
         assert_eq!(active, 506);
-        assert_eq!(seen.len(), 1214);
+        assert_eq!(seen.len(), 1285);
         for a in language_only() {
             assert!(game_catalog::hero_abilities(a.hero).any(|(id, _)| id == a.ability), "{a:?}");
         }

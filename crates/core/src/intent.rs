@@ -2,6 +2,7 @@
 use crate::{command::{Command, Interpreter, ParseError}, game_catalog};
 const HEROES: &str = include_str!("../../../assets/dota/hero-names-ru.tsv");
 const ITEMS: &str = include_str!("../../../assets/dota/item-names-ru.tsv");
+const SPOKEN_ITEMS: &str = include_str!("../../../assets/dota/item-aliases-spoken-ru.tsv");
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub enum Phase { #[default] Unknown, Draft, Playing }
@@ -12,7 +13,7 @@ pub fn hero_names() -> impl Iterator<Item = (&'static str, &'static str)> {
     HEROES.lines().filter_map(|line| line.split_once('\t'))
 }
 pub fn item_names() -> impl Iterator<Item = (&'static str, &'static str)> {
-    ITEMS.lines().filter_map(|line| line.split_once('\t'))
+    ITEMS.lines().chain(SPOKEN_ITEMS.lines()).filter_map(|line| line.split_once('\t'))
 }
 fn exact(names: impl Iterator<Item = (&'static str, &'static str)>, words: &[&str]) -> Option<&'static str> {
     let mut found = None;
@@ -95,7 +96,7 @@ mod tests {
             assert_eq!(p.parse_final(&format!("купи {alias}")), Ok(Command::BuyItem { item: id }));
             assert_eq!(p.parse_final(&format!("прожми {alias}")), Ok(Command::NamedItem { item: id, target: crate::command::Target::CurrentCursor }));
         }
-        assert_eq!(seen.len(), 474);
+        assert_eq!(seen.len(), 533);
         assert_eq!(item_names().map(|(id, _)| id).collect::<BTreeSet<_>>().len(), 179);
     }
     #[test]

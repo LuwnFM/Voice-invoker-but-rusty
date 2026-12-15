@@ -11,3 +11,13 @@ Outputs extra.txt (deduplicated original and newly generated command lines), oov
 External Linux/WSL graph build: acquire the matching small Russian 0.22 compilation package (official Russian compile package linked at https://alphacephei.com/vosk/lm : https://alphacephei.com/vosk/models/vosk-model-ru-0.22-compile.zip ; confirm checksum and exact compatibility before use), install trusted Kaldi 5.5.1172 / OpenFst 1.8.4 / OpenGRM 1.3.17 / Phonetisaurus 0.3.0 as in V2. Review upstream path.sh and compile-graph.sh, set KALDI_ROOT. Append the reviewed Russian-first seed extra-ru.txt (or independently validated mixed seed) to the existing db/extra.txt, merge legacy-reviewed.dic into db/extra.dic without dropping original entries; generate G2P candidates for words absent in the compile dictionary and verify stress and phones against model inventory. Only after review, compile the matching lgraph (HCLr/Gr and associated symbol files). Keep original acoustic model and compatible i-vector/config files. Never mix graph files from incompatible acoustic models. Run decode.sh and Ada native smoke tests before packaging. The V3 candidate is not built yet. Upstream recipe: https://alphacephei.com/vosk/lm . Preserve separate V2 fallback; release only after license checks and independent audio validation.
 
 CI exports the seed in v2-vocabulary-report. It does not execute external training scripts or publish V3.
+
+## Russian gamer pronunciation
+
+New Cyrillic spoken variants are independent from canonical English labels. User-confirmed example: Glacier → глейсир; глейшер/глейсер/глейсиер are retained/proposed alternatives. Candidate phone rows follow the notation of the existing legacy dictionary, but are **not reviewed against the upstream acoustic phone inventory**. `--prepare-v3` exports `pronunciation-candidates-ru.dic` separately. Never concatenate this file automatically with legacy-reviewed.dic. Check exact symbol spellings against the actual upstream **base** phone table (not suffixed position-dependent symbols):
+
+```sh
+cargo run -p ada --locked -- --check-pronunciation-phones /path/to/base-phones.txt
+```
+
+Even an empty unknown-symbol list does not validate stress/phonology/acoustic behavior. Review each row, compare Russian spoken variants to real recordings and preserve known dictionary words, then compile a separate candidate graph. Russian-first and mixed seeds stay separate. Local validated alias profiles can be included using `--aliases private.tsv --prepare-v3 ...`; never publish personal files.

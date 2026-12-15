@@ -1,0 +1,523 @@
+item	id	classification	cost_metadata	quality_metadata	use_metadata	behavior_metadata	has_named_alias
+blink	1	priced_candidate	2250	component	active_metadata	Point Target	yes
+overwhelming_blink	600	priced_candidate	6800	component	active_metadata	Point Target	yes
+swift_blink	603	priced_candidate	6800	component	active_metadata	Point Target	yes
+arcane_blink	604	priced_candidate	6800	component	active_metadata	Point Target	yes
+recipe_arcane_blink	606	recipe	1750		unknown_use	false	no
+recipe_swift_blink	607	recipe	1750		unknown_use	false	no
+recipe_overwhelming_blink	608	recipe	1750		unknown_use	false	no
+blades_of_attack	2	priced_candidate	450	component	unknown_use		yes
+broadsword	3	priced_candidate	1000	component	unknown_use		yes
+chainmail	4	priced_candidate	500	component	unknown_use		yes
+splintmail	1847	priced_candidate	950	component	unknown_use		no
+claymore	5	priced_candidate	1350	component	unknown_use		yes
+helm_of_iron_will	6	priced_candidate	975	component	unknown_use		yes
+javelin	7	priced_candidate	900	component	passive_metadata		yes
+mithril_hammer	8	priced_candidate	1600	component	unknown_use		yes
+platemail	9	priced_candidate	1400	secret_shop	unknown_use		yes
+quarterstaff	10	priced_candidate	900	component	unknown_use		yes
+quelling_blade	11	priced_candidate	100	component	active_metadata	Unit Target	yes
+faerie_fire	237	priced_candidate	65	consumable	unknown_use	Instant Cast,No Target	yes
+infused_raindrop	265	priced_candidate	225	component	passive_metadata		yes
+wind_lace	244	priced_candidate	225	component	unknown_use		yes
+ring_of_protection	12	priced_candidate	175	component	unknown_use		yes
+stout_shield	182	priced_candidate	100	component	passive_metadata		no
+moon_shard	247	priced_candidate	4000	consumable	passive_metadata	Unit Target,Instant Cast	yes
+gauntlets	13	priced_candidate	140	component	unknown_use		yes
+slippers	14	priced_candidate	140	component	unknown_use		yes
+mantle	15	priced_candidate	140	component	unknown_use		yes
+branches	16	priced_candidate	55	consumable	unknown_use	Point Target	yes
+belt_of_strength	17	priced_candidate	450	component	unknown_use		yes
+boots_of_elves	18	priced_candidate	450	component	unknown_use		yes
+robe	19	priced_candidate	450	component	unknown_use		yes
+circlet	20	priced_candidate	155	component	unknown_use		yes
+crown	261	priced_candidate	450	component	unknown_use		yes
+diadem	1122	priced_candidate	1000	component	unknown_use		yes
+ogre_axe	21	priced_candidate	1000	component	unknown_use		yes
+blade_of_alacrity	22	priced_candidate	1000	component	unknown_use		yes
+staff_of_wizardry	23	priced_candidate	1000	component	unknown_use		yes
+ultimate_orb	24	priced_candidate	2800	secret_shop	unknown_use		yes
+gloves	25	priced_candidate	450	component	unknown_use		yes
+blitz_knuckles	485	priced_candidate	1000	component	unknown_use		yes
+lifesteal	26	priced_candidate	900	component	passive_metadata		yes
+voodoo_mask	473	priced_candidate	650	component	passive_metadata		yes
+ring_of_regen	27	priced_candidate	175	component	unknown_use		yes
+sobi_mask	28	priced_candidate	175	component	unknown_use		yes
+boots	29	priced_candidate	500	component	unknown_use		yes
+gem	30	priced_candidate	900	component	active_metadata	Point Target,AOE	yes
+shawl	1848	priced_candidate	450	component	unknown_use		no
+cloak	31	priced_candidate	900	component	unknown_use		yes
+talisman_of_evasion	32	priced_candidate	1300	secret_shop	unknown_use		yes
+cheese	33	priced_candidate	1000	consumable	unknown_use	Instant Cast,No Target	no
+magic_stick	34	priced_candidate	200	component	active_metadata	Instant Cast,No Target	yes
+recipe_magic_wand	35	recipe	150		unknown_use	false	no
+magic_wand	36	priced_candidate	460	common	active_metadata	Instant Cast,No Target	yes
+ghost	37	priced_candidate	1500	component	active_metadata	No Target,Instant Cast	yes
+clarity	38	priced_candidate	60	consumable	unknown_use	Unit Target,Instant Cast	yes
+enchanted_mango	216	priced_candidate	65	consumable	unknown_use	Instant Cast,No Target	yes
+famango	4204	zero_cost_or_nonshop	0	consumable	unknown_use	Instant Cast,No Target	no
+great_famango	4205	zero_cost_or_nonshop	0	consumable	unknown_use	Instant Cast,No Target	no
+greater_famango	4206	zero_cost_or_nonshop	0	consumable	unknown_use	Instant Cast,No Target	no
+blood_grenade	1123	priced_candidate	50	consumable	unknown_use	Point Target,AOE	yes
+recipe_bloodslinger	1941	recipe	420		unknown_use	false	no
+bloodslinger	1942	priced_candidate	925		active_metadata	Point Target,AOE	no
+royale_with_cheese	1154	priced_candidate	2	consumable	unknown_use	Instant Cast,No Target	no
+flask	39	priced_candidate	100	consumable	unknown_use	Unit Target,Instant Cast	yes
+dust	40	priced_candidate	80	consumable	unknown_use	Instant Cast,No Target	yes
+bottle	41	priced_candidate	675	common	active_metadata	Instant Cast,No Target	yes
+ward_observer	42	zero_cost_or_nonshop	0	consumable	unknown_use	Point Target,AOE	yes
+ward_sentry	43	priced_candidate	50	consumable	unknown_use	Point Target,AOE	yes
+ward_dispenser	218	priced_candidate	50	consumable;laning	unknown_use	Point Target,AOE	no
+tango	44	priced_candidate	90	consumable	unknown_use	Unit Target	yes
+tango_single	241	priced_candidate	30	consumable	unknown_use	Unit Target	no
+courier	45	priced_candidate	50	consumable	unknown_use	No Target	no
+flying_courier	286	priced_candidate	100	consumable	unknown_use	No Target	no
+tpscroll	46	priced_candidate	100	consumable	unknown_use	Point Target,Channeled	yes
+recipe_travel_boots	47	recipe	2000		unknown_use	false	no
+travel_boots	48	priced_candidate	2500	common	unknown_use		yes
+travel_boots_2	220	priced_candidate	4500	common	unknown_use		yes
+phase_boots	50	priced_candidate	1450	common	active_metadata	Instant Cast,No Target	yes
+demon_edge	51	priced_candidate	2200	secret_shop	unknown_use		yes
+eagle	52	priced_candidate	2800	secret_shop	unknown_use		yes
+reaver	53	priced_candidate	2800	secret_shop	unknown_use		yes
+relic	54	priced_candidate	3400	secret_shop	unknown_use		yes
+hyperstone	55	priced_candidate	2000	secret_shop	unknown_use		yes
+ring_of_health	56	priced_candidate	700	component	unknown_use		yes
+ring_of_tarrasque	279	priced_candidate	1700	component	unknown_use		yes
+void_stone	57	priced_candidate	700	component	unknown_use		yes
+tiara_of_selemene	1802	priced_candidate	1700	component	unknown_use		no
+mystic_staff	58	priced_candidate	2800	secret_shop	unknown_use		yes
+energy_booster	59	priced_candidate	800	secret_shop	unknown_use		yes
+point_booster	60	priced_candidate	1200	secret_shop	unknown_use		yes
+vitality_booster	61	priced_candidate	1000	secret_shop	unknown_use		yes
+fluffy_hat	593	priced_candidate	250	secret_shop	unknown_use		yes
+wizard_hat	1849	priced_candidate	250		unknown_use		no
+power_treads	63	priced_candidate	1400	common	active_metadata	Instant Cast,No Target	yes
+recipe_phylactery	1106	recipe	200		unknown_use	false	no
+phylactery	1107	priced_candidate	2600	common	passive_metadata		yes
+angels_demise	1808	priced_candidate	5600	common	passive_metadata		yes
+recipe_caduceus	1954	recipe	600		unknown_use	false	no
+caduceus	1955	priced_candidate	5400	rare	active_metadata	Unit Target	no
+recipe_hand_of_midas	64	recipe	1750		unknown_use	false	no
+hand_of_midas	65	priced_candidate	2200	common	active_metadata	Unit Target	yes
+oblivion_staff	67	priced_candidate	1625	common	unknown_use		yes
+recipe_witch_blade	533	recipe	650		unknown_use	false	no
+witch_blade	534	priced_candidate	2775	common	passive_metadata		yes
+pers	69	priced_candidate	1400	common	unknown_use		yes
+cornucopia	1125	priced_candidate	1200	common	unknown_use		yes
+poor_mans_shield	71	zero_cost_or_nonshop	0	common	passive_metadata		no
+recipe_bracer	72	recipe	210		unknown_use	false	no
+bracer	73	priced_candidate	505	common	unknown_use		yes
+recipe_wraith_band	74	recipe	210		unknown_use	false	no
+wraith_band	75	priced_candidate	505	common	unknown_use		yes
+recipe_null_talisman	76	recipe	210		unknown_use	false	no
+null_talisman	77	priced_candidate	505	common	unknown_use		yes
+recipe_mekansm	78	recipe	850		unknown_use	false	no
+mekansm	79	priced_candidate	1775	rare	active_metadata	Instant Cast,No Target	yes
+vladmir	81	priced_candidate	2200	rare	passive_metadata		yes
+ristuls_devotion	1944	priced_candidate	3800	rare	passive_metadata		no
+recipe_wraith_pact	907	recipe	400		unknown_use	false	no
+wraith_pact	908	priced_candidate	3800	rare	unknown_use	Point Target	no
+recipe_buckler	85	recipe	250		unknown_use	false	no
+buckler	86	priced_candidate	425	rare	passive_metadata		yes
+recipe_ring_of_basilius	87	recipe	250		unknown_use	false	no
+ring_of_basilius	88	priced_candidate	425	rare	passive_metadata		yes
+recipe_holy_locket	268	recipe	1340		unknown_use	false	no
+holy_locket	269	priced_candidate	2250	rare	active_metadata	Unit Target,Instant Cast	yes
+recipe_pipe	89	recipe	675		unknown_use	false	no
+pipe	90	priced_candidate	3725	rare	active_metadata	Instant Cast,No Target	yes
+recipe_urn_of_shadows	91	recipe	370		unknown_use	false	no
+urn_of_shadows	92	priced_candidate	875	rare	active_metadata	Unit Target	yes
+recipe_headdress	93	recipe	250		unknown_use	false	no
+headdress	94	priced_candidate	425	rare	passive_metadata		yes
+recipe_sheepstick	95	recipe	700		unknown_use	false	no
+sheepstick	96	priced_candidate	5200	rare	active_metadata	Unit Target	yes
+caster_rapier	1801	unnamed_metadata	5600	rare	unknown_use		no
+recipe_orchid	97	recipe	300		unknown_use	false	no
+orchid	98	priced_candidate	3275	rare	active_metadata	Unit Target	yes
+recipe_bloodthorn	245	recipe	1350		unknown_use	false	no
+bloodthorn	250	priced_candidate	6250	epic	active_metadata	Unit Target	yes
+echo_sabre	252	priced_candidate	2700	artifact	passive_metadata		yes
+recipe_cyclone	99	recipe	675		unknown_use	false	no
+cyclone	100	priced_candidate	2600	rare	active_metadata	Unit Target	yes
+recipe_wind_waker	612	recipe	1400		unknown_use	false	no
+wind_waker	610	priced_candidate	6800	rare	active_metadata	Unit Target	yes
+recipe_aether_lens	233	recipe	600		unknown_use	false	no
+aether_lens	232	priced_candidate	2100	rare	unknown_use		yes
+recipe_force_staff	101	recipe	950		unknown_use	false	no
+force_staff	102	priced_candidate	2200	rare	active_metadata	Unit Target	yes
+recipe_hurricane_pike	262	recipe	350		unknown_use	false	no
+hurricane_pike	263	priced_candidate	4550	epic	active_metadata	Unit Target	yes
+recipe_dagon	103	recipe	1100		unknown_use	false	no
+dagon	104	priced_candidate	3000	rare	active_metadata	Unit Target	yes
+dagon_2	201	priced_candidate	4100	rare	active_metadata	Unit Target	yes
+dagon_3	202	priced_candidate	5200	rare	active_metadata	Unit Target	yes
+dagon_4	203	priced_candidate	6300	rare	active_metadata	Unit Target	yes
+dagon_5	204	priced_candidate	7400	rare	active_metadata	Unit Target	yes
+recipe_necronomicon	105	recipe	1250		unknown_use	false	no
+necronomicon	106	priced_candidate	2700	rare	active_metadata	Instant Cast,No Target	no
+necronomicon_2	193	priced_candidate	3950	rare	active_metadata	Instant Cast,No Target	no
+necronomicon_3	194	priced_candidate	5200	rare	active_metadata	Instant Cast,No Target	no
+ultimate_scepter	108	priced_candidate	4200	rare	passive_metadata		yes
+recipe_ultimate_scepter_2	270	recipe	1600		unknown_use	false	no
+ultimate_scepter_2	271	priced_candidate	5800	rare	passive_metadata		yes
+ultimate_scepter_roshan	727	priced_candidate	5800	rare	passive_metadata	No Target	no
+aghanims_shard	609	priced_candidate	1400	rare	passive_metadata		yes
+aghanims_shard_roshan	725	priced_candidate	1400	rare	passive_metadata	No Target	no
+eldwurms_edda	1850	zero_cost_or_nonshop	0		passive_metadata		no
+recipe_refresher	109	recipe	1600		unknown_use	false	no
+refresher	110	priced_candidate	5000	rare	active_metadata	No Target	yes
+recipe_assault	111	recipe	1300		unknown_use	false	no
+assault	112	priced_candidate	5125	epic	passive_metadata		yes
+recipe_heart	113	recipe	800		unknown_use	false	no
+heart	114	priced_candidate	5300	epic	passive_metadata		yes
+recipe_black_king_bar	115	recipe	1450		unknown_use	false	no
+black_king_bar	116	priced_candidate	4050	epic	active_metadata	Instant Cast,No Target	yes
+aegis	117	zero_cost_or_nonshop	0	artifact	passive_metadata		no
+recipe_shivas_guard	118	recipe	1250		unknown_use	false	no
+shivas_guard	119	priced_candidate	4500	epic	active_metadata	Instant Cast,No Target	yes
+bloodstone	121	priced_candidate	4700	epic	active_metadata	No Target,Instant Cast	yes
+recipe_sphere	122	recipe	600		unknown_use	false	no
+sphere	123	priced_candidate	4800	epic	active_metadata	Unit Target	yes
+recipe_lotus_orb	221	recipe	250		unknown_use	false	no
+lotus_orb	226	priced_candidate	3850	epic	active_metadata	Unit Target	yes
+recipe_meteor_hammer	222	recipe	300		unknown_use	false	no
+meteor_hammer	223	priced_candidate	2750	epic	active_metadata	Point Target,AOE,Channeled	yes
+recipe_starforge	1945	recipe	450		unknown_use	false	no
+starforge	1946	priced_candidate	6000	epic	active_metadata	Point Target,AOE,Channeled	no
+nullifier	225	priced_candidate	4350	epic	active_metadata	Unit Target	yes
+recipe_aeon_disk	255	recipe	1200		unknown_use	false	no
+aeon_disk	256	priced_candidate	3000	epic	passive_metadata		yes
+recipe_kaya	258	recipe	550		unknown_use	false	no
+kaya	259	priced_candidate	2000	epic	unknown_use		yes
+trident	369	priced_candidate	6001		unknown_use		no
+refresher_shard	260	priced_candidate	1000	consumable	unknown_use	Instant Cast,No Target	no
+recipe_spirit_vessel	266	recipe	850		unknown_use	false	no
+spirit_vessel	267	priced_candidate	2725	rare	active_metadata	Unit Target	yes
+recipe_essence_distiller	1851	recipe	150		unknown_use	false	no
+essence_distiller	1852	priced_candidate	1775	rare	active_metadata	Point Target,Unit Target,AOE	no
+vanguard	125	priced_candidate	1700	epic	passive_metadata		yes
+recipe_crimson_guard	243	recipe	625		unknown_use	false	no
+crimson_guard	242	priced_candidate	3725	epic	active_metadata	Instant Cast,No Target	yes
+recipe_blade_mail	126	recipe	400		unknown_use	false	no
+blade_mail	127	priced_candidate	2350	epic	active_metadata	Instant Cast,No Target	yes
+soul_booster	129	priced_candidate	3000	epic	unknown_use		yes
+hood_of_defiance	131	zero_cost_or_nonshop	0	epic	active_metadata	Instant Cast,No Target	no
+recipe_eternal_shroud	691	recipe	900		unknown_use	false	no
+eternal_shroud	692	priced_candidate	3900	epic	passive_metadata		yes
+recipe_consecrated_wraps	1853	recipe	700		unknown_use	false	no
+consecrated_wraps	1854	priced_candidate	2600	epic	passive_metadata		no
+recipe_crellas_crozier	1855	recipe	300		unknown_use	false	no
+crellas_crozier	1856	priced_candidate	4800	epic	active_metadata	No Target,Instant Cast	no
+rapier	133	priced_candidate	5600	epic	passive_metadata		yes
+recipe_monkey_king_bar	134	recipe	900		unknown_use	false	no
+monkey_king_bar	135	priced_candidate	5000	epic	passive_metadata		yes
+radiance	137	priced_candidate	4700	epic	unknown_use	No Target	yes
+butterfly	139	priced_candidate	5000	epic	unknown_use		yes
+recipe_greater_crit	140	recipe	1000		unknown_use	false	no
+greater_crit	141	priced_candidate	5200	epic	passive_metadata		yes
+recipe_basher	142	recipe	825		unknown_use	false	no
+basher	143	priced_candidate	2875	epic	passive_metadata		yes
+recipe_bfury	144	recipe	400		unknown_use	false	no
+bfury	145	priced_candidate	3900	epic	active_metadata	Unit Target	yes
+recipe_manta	146	recipe	1550		unknown_use	false	no
+manta	147	priced_candidate	4550	epic	active_metadata	No Target	yes
+recipe_lesser_crit	148	recipe	200		unknown_use	false	no
+lesser_crit	149	priced_candidate	2000	epic	passive_metadata		yes
+recipe_dragon_lance	234	recipe	550		unknown_use	false	no
+dragon_lance	236	priced_candidate	2000	artifact	unknown_use		yes
+recipe_armlet	150	recipe	625		unknown_use	false	no
+armlet	151	priced_candidate	2500	epic	unknown_use	No Target	yes
+invis_sword	152	priced_candidate	3250	epic	active_metadata	Instant Cast,No Target	yes
+recipe_silver_edge	248	recipe	250		unknown_use	false	no
+silver_edge	249	priced_candidate	5700	epic	active_metadata	Instant Cast,No Target	yes
+sange_and_yasha	154	priced_candidate	4000	artifact	unknown_use		yes
+kaya_and_sange	273	priced_candidate	4000	artifact	unknown_use		yes
+yasha_and_kaya	277	priced_candidate	4000	artifact	unknown_use		yes
+satanic	156	priced_candidate	5050	artifact	active_metadata	Instant Cast,No Target	yes
+recipe_mjollnir	157	recipe	550		unknown_use	false	no
+mjollnir	158	priced_candidate	5500	artifact	active_metadata	Unit Target	yes
+skadi	160	priced_candidate	5900	artifact	passive_metadata		yes
+recipe_sange	161	recipe	550		unknown_use	false	no
+sange	162	priced_candidate	2000	artifact	unknown_use		yes
+recipe_helm_of_the_dominator	163	recipe	1125		unknown_use	false	no
+helm_of_the_dominator	164	priced_candidate	2550	artifact	active_metadata	Unit Target	yes
+recipe_helm_of_the_overlord	633	recipe	300		unknown_use	false	no
+helm_of_the_overlord	635	priced_candidate	5650	artifact	active_metadata	Unit Target	yes
+recipe_maelstrom	165	recipe	900		unknown_use	false	no
+maelstrom	166	priced_candidate	2950	artifact	passive_metadata		yes
+recipe_gungir	1565	recipe	300		unknown_use	false	no
+gungir	1466	priced_candidate	4650	artifact	active_metadata	Point Target,AOE	yes
+desolator	168	priced_candidate	3500	artifact	passive_metadata		yes
+recipe_yasha	169	recipe	550		unknown_use	false	no
+yasha	170	priced_candidate	2000	artifact	unknown_use		yes
+mask_of_madness	172	priced_candidate	1800	artifact	active_metadata	Instant Cast,No Target	yes
+recipe_diffusal_blade	173	recipe	1050		unknown_use	false	no
+diffusal_blade	174	priced_candidate	2500	artifact	active_metadata	Unit Target	yes
+recipe_disperser	1096	recipe	800		unknown_use	false	no
+disperser	1097	priced_candidate	6100	artifact	active_metadata	Unit Target,AOE	yes
+recipe_ethereal_blade	175	recipe	900		unknown_use	false	no
+ethereal_blade	176	priced_candidate	5200	epic	active_metadata	Unit Target	yes
+recipe_soul_ring	177	recipe	350		unknown_use	false	no
+soul_ring	178	priced_candidate	805	common	active_metadata	No Target,Instant Cast	yes
+recipe_arcane_boots	179	recipe	325		unknown_use	false	no
+arcane_boots	180	priced_candidate	1500	rare	active_metadata	Instant Cast,No Target	yes
+recipe_octarine_core	228	recipe	400		unknown_use	false	no
+octarine_core	235	priced_candidate	5100	rare	unknown_use		yes
+orb_of_venom	181	priced_candidate	350	component	passive_metadata		yes
+blight_stone	240	priced_candidate	300	component	passive_metadata		yes
+orb_of_corrosion	569	priced_candidate	880	rare	passive_metadata		yes
+orb_of_frost	1575	priced_candidate	300	rare	passive_metadata		yes
+recipe_falcon_blade	599	recipe	250		unknown_use	false	no
+falcon_blade	596	priced_candidate	1125	rare	unknown_use		yes
+mage_slayer	598	priced_candidate	3100	rare	passive_metadata		yes
+recipe_ancient_janggo	184	recipe	525		unknown_use	false	no
+ancient_janggo	185	priced_candidate	1625	rare	active_metadata	Instant Cast,No Target	yes
+boots_of_bearing	931	priced_candidate	4225	rare	active_metadata	Instant Cast,No Target	yes
+medallion_of_courage	187	zero_cost_or_nonshop	0		active_metadata	Unit Target	no
+recipe_solar_crest	227	recipe	600		unknown_use	false	no
+solar_crest	229	priced_candidate	2575	rare	active_metadata	Unit Target,Instant Cast	yes
+recipe_pavise	1127	recipe	575		unknown_use	false	no
+pavise	1128	priced_candidate	1250	rare	active_metadata	Unit Target,Instant Cast	yes
+smoke_of_deceit	188	priced_candidate	50	consumable	unknown_use	No Target	yes
+tome_of_knowledge	257	priced_candidate	75	consumable	unknown_use	Instant Cast,No Target	no
+recipe_veil_of_discord	189	recipe	350		unknown_use	false	no
+veil_of_discord	190	priced_candidate	1700	rare	active_metadata	AOE,No Target,Instant Cast	yes
+recipe_devastator	1805	recipe	400		unknown_use	false	no
+devastator	1806	priced_candidate	5975	rare	passive_metadata		yes
+recipe_guardian_greaves	230	recipe	1075		unknown_use	false	no
+guardian_greaves	231	priced_candidate	4350	rare	active_metadata	Instant Cast,No Target	yes
+recipe_rod_of_atos	205	recipe	250		unknown_use	false	no
+rod_of_atos	206	priced_candidate	2250	rare	active_metadata	Unit Target	yes
+recipe_iron_talon	238	recipe	125		unknown_use		no
+iron_talon	239	zero_cost_or_nonshop	0	common	active_metadata	Unit Target	no
+recipe_abyssal_blade	207	recipe	1275		unknown_use	false	no
+abyssal_blade	208	priced_candidate	6150	epic	active_metadata	Unit Target	yes
+recipe_heavens_halberd	209	recipe	425		unknown_use	false	no
+heavens_halberd	210	priced_candidate	2400	artifact	active_metadata	Unit Target	yes
+recipe_skypiercer	1947	recipe	300		unknown_use	false	no
+skypiercer	1948	priced_candidate	6000	artifact	active_metadata	Unit Target	yes
+ring_of_aquila	212	unknown_cost			passive_metadata	Instant Cast,No Target	no
+tranquil_boots	214	priced_candidate	900	rare	passive_metadata		yes
+shadow_amulet	215	priced_candidate	900		active_metadata	Instant Cast,Unit Target	no
+recipe_glimmer_cape	253	recipe	800		unknown_use	false	no
+glimmer_cape	254	priced_candidate	2150	rare	active_metadata	Instant Cast,Unit Target	yes
+river_painter	1021	zero_cost_or_nonshop	0	component	unknown_use	Point Target	no
+river_painter2	1022	zero_cost_or_nonshop	0	component	unknown_use	Point Target	no
+river_painter3	1023	zero_cost_or_nonshop	0	component	unknown_use	Point Target	no
+river_painter4	1024	zero_cost_or_nonshop	0	component	unknown_use	Point Target	no
+river_painter5	1025	zero_cost_or_nonshop	0	component	unknown_use	Point Target	no
+river_painter6	1026	zero_cost_or_nonshop	0	component	unknown_use	Point Target	no
+river_painter7	1027	zero_cost_or_nonshop	0	component	unknown_use	Point Target	no
+mutation_tombstone	1028	zero_cost_or_nonshop	0	consumable	unknown_use	No Target,Channeled	no
+super_blink	1029	unnamed_metadata			unknown_use	Point Target	no
+pocket_tower	1030	unknown_cost			unknown_use	Point Target	no
+pocket_roshan	1032	priced_candidate	1000	rare	unknown_use	Instant Cast,No Target	no
+keen_optic	287	zero_cost_or_nonshop	0		unknown_use		no
+grove_bow	288	zero_cost_or_nonshop	0		passive_metadata		no
+quickening_charm	289	zero_cost_or_nonshop	0		passive_metadata		no
+philosophers_stone	290	zero_cost_or_nonshop	0		unknown_use		no
+force_boots	291	zero_cost_or_nonshop	0		active_metadata	Unit Target	no
+stygian_desolator	292	zero_cost_or_nonshop	0		passive_metadata		no
+phoenix_ash	293	zero_cost_or_nonshop	0		passive_metadata		no
+seer_stone	294	zero_cost_or_nonshop	0		active_metadata	Point Target,AOE,Instant Cast	no
+greater_mango	295	unnamed_metadata	0		unknown_use	Instant Cast,No Target	no
+elixer	302	zero_cost_or_nonshop	0		unknown_use	Unit Target,Instant Cast	no
+vampire_fangs	297	zero_cost_or_nonshop	0		unknown_use		no
+force_field	829	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+black_powder_bag	834	zero_cost_or_nonshop	0		passive_metadata		no
+mechanical_arm	849	unnamed_metadata	0		unknown_use		no
+craggy_coat	298	zero_cost_or_nonshop	0		active_metadata	No Target,Instant Cast	no
+greater_faerie_fire	299	zero_cost_or_nonshop	0	consumable	unknown_use	Instant Cast,No Target	no
+timeless_relic	300	zero_cost_or_nonshop	0		unknown_use		no
+mirror_shield	301	zero_cost_or_nonshop	0		passive_metadata		no
+ironwood_tree	304	zero_cost_or_nonshop	0		unknown_use	Point Target	no
+mango_tree	328	unknown_cost		consumable	unknown_use	Point Target	no
+royal_jelly	305	zero_cost_or_nonshop	0	consumable	active_metadata	Unit Target,Instant Cast	no
+pupils_gift	306	zero_cost_or_nonshop	0		unknown_use		no
+tome_of_aghanim	307	zero_cost_or_nonshop	0		unknown_use	Unit Target,Instant Cast	no
+repair_kit	308	zero_cost_or_nonshop	0	consumable	unknown_use	Unit Target,Instant Cast	no
+mind_breaker	309	zero_cost_or_nonshop	0		passive_metadata		no
+third_eye	310	zero_cost_or_nonshop	0		passive_metadata		no
+spell_prism	311	zero_cost_or_nonshop	0		passive_metadata		no
+princes_knife	325	zero_cost_or_nonshop	0		passive_metadata		no
+witless_shako	330	zero_cost_or_nonshop	0		unknown_use		no
+imp_claw	334	zero_cost_or_nonshop	0		passive_metadata		no
+flicker	335	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+spy_gadget	336	zero_cost_or_nonshop	0		passive_metadata		no
+spider_legs	326	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+helm_of_the_undying	327	zero_cost_or_nonshop	0		passive_metadata		no
+vambrace	331	zero_cost_or_nonshop	0	common	active_metadata	Instant Cast,No Target	no
+horizon	312	unnamed_metadata	0		unknown_use	Unit Target	no
+fusion_rune	313	zero_cost_or_nonshop	0		unknown_use	Unit Target,Instant Cast	no
+ocean_heart	354	zero_cost_or_nonshop	0		passive_metadata		no
+spark_of_courage	1124	zero_cost_or_nonshop	0		passive_metadata		no
+broom_handle	355	zero_cost_or_nonshop	0		unknown_use		no
+trusty_shovel	356	zero_cost_or_nonshop	0		active_metadata	Point Target,Channeled	no
+nether_shawl	357	zero_cost_or_nonshop	0		unknown_use		no
+dragon_scale	358	zero_cost_or_nonshop	0		passive_metadata		no
+essence_ring	359	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+clumsy_net	360	zero_cost_or_nonshop	0		active_metadata	Unit Target	no
+enchanted_quiver	361	zero_cost_or_nonshop	0		passive_metadata		no
+ninja_gear	362	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+illusionsts_cape	363	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+havoc_hammer	364	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+panic_button	365	zero_cost_or_nonshop	0		passive_metadata		no
+apex	366	zero_cost_or_nonshop	0		unknown_use		no
+ballista	367	zero_cost_or_nonshop	0		passive_metadata		no
+woodland_striders	368	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+recipe_trident	275	recipe	1		unknown_use	false	no
+demonicon	370	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+fallen_sky	371	zero_cost_or_nonshop	0		active_metadata	Point Target	no
+pirate_hat	372	zero_cost_or_nonshop	0		passive_metadata		no
+ex_machina	374	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+faded_broach	375	zero_cost_or_nonshop	0		unknown_use		no
+paladin_sword	376	zero_cost_or_nonshop	0		unknown_use		no
+minotaur_horn	377	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+orb_of_destruction	378	zero_cost_or_nonshop	0		passive_metadata		no
+the_leveller	379	zero_cost_or_nonshop	0		passive_metadata		no
+arcane_ring	349	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+titan_sliver	381	zero_cost_or_nonshop	0		unknown_use		no
+chipped_vest	565	zero_cost_or_nonshop	0		passive_metadata		no
+elven_tunic	573	zero_cost_or_nonshop	0		unknown_use		no
+cloak_of_flames	574	zero_cost_or_nonshop	0		passive_metadata		no
+trickster_cloak	571	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+possessed_mask	577	zero_cost_or_nonshop	0		passive_metadata		no
+penta_edged_sword	638	zero_cost_or_nonshop	0		passive_metadata		no
+bullwhip	680	zero_cost_or_nonshop	0		active_metadata	Unit Target,Instant Cast	no
+psychic_headband	675	zero_cost_or_nonshop	0		active_metadata	Unit Target	no
+ceremonial_robe	676	zero_cost_or_nonshop	0		passive_metadata		no
+quicksilver_amulet	686	zero_cost_or_nonshop	0		passive_metadata		no
+book_of_shadows	677	zero_cost_or_nonshop	0		active_metadata	Unit Target	no
+giants_ring	678	zero_cost_or_nonshop	0		passive_metadata		no
+stormcrafter	585	zero_cost_or_nonshop	0		passive_metadata		no
+mysterious_hat	589	zero_cost_or_nonshop	0		unknown_use		no
+ascetic_cap	825	zero_cost_or_nonshop	0		passive_metadata		no
+misericorde	828	zero_cost_or_nonshop	0		passive_metadata		no
+heavy_blade	837	zero_cost_or_nonshop	0		active_metadata	Point Target,AOE	no
+unstable_wand	838	zero_cost_or_nonshop	0		active_metadata	No Target	no
+pogo_stick	840	zero_cost_or_nonshop	0		active_metadata	No Target	no
+paintball	835	zero_cost_or_nonshop	0		active_metadata	Unit Target	no
+seeds_of_serenity	945	zero_cost_or_nonshop	0		active_metadata	Point Target,AOE	no
+lance_of_pursuit	946	zero_cost_or_nonshop	0		passive_metadata		no
+occult_bracelet	947	zero_cost_or_nonshop	0		passive_metadata		no
+ogre_seal_totem	949	zero_cost_or_nonshop	0		active_metadata	No Target	no
+harpoon	939	priced_candidate	4700		active_metadata	Unit Target	no
+defiant_shell	950	zero_cost_or_nonshop	0		passive_metadata		no
+eye_of_the_vizier	990	zero_cost_or_nonshop	0		unknown_use		no
+bottomless_chalice	1000	unnamed_metadata	0		unknown_use	Instant Cast,No Target	no
+dagger_of_ristul	1077	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+ofrenda	4300	zero_cost_or_nonshop	0		active_metadata	Unit Target	no
+ofrenda_shovel	4301	zero_cost_or_nonshop	0		active_metadata	Point Target,Channeled	no
+ofrenda_pledge	4302	zero_cost_or_nonshop	0		active_metadata	Point Target	no
+muertas_gun	1090	zero_cost_or_nonshop	0		active_metadata	Unit Target	no
+tier1_token	2091	tier_token			unknown_use	No Target	no
+tier2_token	2092	tier_token			unknown_use	No Target	no
+tier3_token	2093	tier_token			unknown_use	No Target	no
+tier4_token	2094	tier_token			unknown_use	No Target	no
+tier5_token	2095	tier_token			unknown_use	No Target	no
+vindicators_axe	2096	zero_cost_or_nonshop	0		passive_metadata		no
+revenants_brooch	911	zero_cost_or_nonshop	0		passive_metadata		no
+duelist_gloves	2097	zero_cost_or_nonshop	0		passive_metadata		no
+ancient_guardian	1156	zero_cost_or_nonshop	0		passive_metadata		no
+safety_bubble	1157	zero_cost_or_nonshop	0		passive_metadata		no
+whisper_of_the_dread	1158	zero_cost_or_nonshop	0		passive_metadata		no
+nemesis_curse	1159	zero_cost_or_nonshop	0		passive_metadata		no
+avianas_feather	1160	zero_cost_or_nonshop	0		passive_metadata		no
+unwavering_condition	1161	zero_cost_or_nonshop	0		passive_metadata		no
+dandelion_amulet	2190	zero_cost_or_nonshop	0		passive_metadata		no
+martyrs_plate	2192	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+gossamer_cape	2193	zero_cost_or_nonshop	0		passive_metadata		no
+light_collector	1167	zero_cost_or_nonshop	0		unknown_use	Instant Cast,No Target	no
+rattlecage	1168	zero_cost_or_nonshop	0		passive_metadata		no
+doubloon	1803	zero_cost_or_nonshop	0		unknown_use	No Target	no
+roshans_banner	1804	zero_cost_or_nonshop	0	consumable	unknown_use	Point Target,AOE	no
+stone_of_recall	1949	zero_cost_or_nonshop	0	consumable	unknown_use	Point Target,AOE	no
+horn_of_battle	1950	zero_cost_or_nonshop	0	consumable	unknown_use	Unit Target	no
+horn_of_battle_greater	1951	zero_cost_or_nonshop	0	consumable	unknown_use	No Target,Instant Cast	no
+black_grimoire	1440	zero_cost_or_nonshop	0		unknown_use		no
+grisgris	1441	zero_cost_or_nonshop	0		unknown_use		no
+enhancement_vast	1576	enhancement	0		unknown_use		no
+enhancement_quickened	1577	enhancement	0		unknown_use		no
+enhancement_audacious	1581	enhancement	0		unknown_use		no
+enhancement_mystical	1583	enhancement	0		unknown_use		no
+enhancement_alert	1584	enhancement	0		unknown_use		no
+enhancement_brawny	1585	enhancement	0		unknown_use		no
+enhancement_tough	1586	enhancement	0		unknown_use		no
+enhancement_feverish	1587	enhancement	0		unknown_use		no
+enhancement_fleetfooted	1588	enhancement	0		unknown_use		no
+enhancement_crude	1589	enhancement	0		unknown_use		no
+enhancement_boundless	1590	enhancement	0		unknown_use		no
+enhancement_wise	1591	enhancement	0		unknown_use		no
+enhancement_timeless	1592	enhancement	0		unknown_use		no
+enhancement_greedy	1593	enhancement	0		unknown_use		no
+enhancement_vampiric	1594	enhancement	0		unknown_use		no
+enhancement_keen_eyed	1595	enhancement	0		unknown_use		no
+enhancement_evolved	1596	enhancement	0		unknown_use		no
+enhancement_titanic	1597	enhancement	0		unknown_use		no
+unrelenting_eye	1598	zero_cost_or_nonshop	0		passive_metadata		no
+mana_draught	1599	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+rippers_lash	1600	zero_cost_or_nonshop	0		active_metadata	Point Target,AOE	no
+crippling_crossbow	1601	zero_cost_or_nonshop	0		active_metadata	Unit Target	no
+gale_guard	1602	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+gunpowder_gauntlets	1603	zero_cost_or_nonshop	0		passive_metadata		no
+searing_signet	1604	zero_cost_or_nonshop	0		passive_metadata		no
+serrated_shiv	1605	zero_cost_or_nonshop	0		passive_metadata		no
+polliwog_charm	1606	zero_cost_or_nonshop	0		active_metadata	Unit Target,Instant Cast	no
+magnifying_monocle	1607	zero_cost_or_nonshop	0		passive_metadata		no
+pyrrhic_cloak	1608	zero_cost_or_nonshop	0		active_metadata	Unit Target	no
+madstone_bundle	1609	zero_cost_or_nonshop	0	consumable	unknown_use	No Target,Instant Cast	no
+miniboss_minion_summoner	1610	unnamed_metadata		artifact	unknown_use	Unit Target,Instant Cast	no
+kobold_cup	1637	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+dormant_curio	1638	zero_cost_or_nonshop	0		passive_metadata		no
+sisters_shroud	1639	zero_cost_or_nonshop	0		passive_metadata		no
+jidi_pollen_bag	1640	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+outworld_staff	1641	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+dezun_bloodrite	1642	zero_cost_or_nonshop	0		passive_metadata		no
+giant_maul	1643	zero_cost_or_nonshop	0		passive_metadata		no
+divine_regalia	1644	zero_cost_or_nonshop	0		passive_metadata		no
+divine_regalia_broken	1645	zero_cost_or_nonshop	0		passive_metadata		no
+enhancement_fierce	1647	enhancement	0		unknown_use		no
+enhancement_dominant	1648	enhancement	0		unknown_use		no
+enhancement_restorative	1649	enhancement	0		unknown_use		no
+enhancement_thick	1650	enhancement	0		unknown_use		no
+enhancement_curious	1651	enhancement	0		unknown_use		no
+furion_gold_bag	1652	zero_cost_or_nonshop	0		unknown_use	No Target,Instant Cast	no
+recipe_specialists_array	1715	recipe	550		unknown_use	false	no
+specialists_array	1076	priced_candidate	2550	rare	passive_metadata		no
+recipe_hydras_breath	1857	recipe	1000		unknown_use	false	no
+hydras_breath	1858	priced_candidate	5900	rare	passive_metadata		no
+weighted_dice	1716	zero_cost_or_nonshop	0		passive_metadata		no
+ash_legion_shield	1717	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+riftshadow_prism	1718	zero_cost_or_nonshop	0		active_metadata	Instant Cast,No Target	no
+metamorphic_mandible	1719	zero_cost_or_nonshop	0		active_metadata	No Target	no
+idol_of_screeauk	1720	zero_cost_or_nonshop	0		active_metadata	No Target	no
+flayers_bota	1721	zero_cost_or_nonshop	0		active_metadata	No Target	no
+spellslinger	1859	zero_cost_or_nonshop	0		passive_metadata		no
+prophets_pendulum	1860	zero_cost_or_nonshop	0		passive_metadata		no
+stonefeather_satchel	1861	zero_cost_or_nonshop	0		unknown_use	Instant Cast,No Target	no
+enchanters_bauble	1862	zero_cost_or_nonshop	0		passive_metadata		no
+harmonizer	1863	zero_cost_or_nonshop	0		passive_metadata		no
+helm_of_the_hivemind	1911	zero_cost_or_nonshop	0		passive_metadata		no
+claszian_timepiece	1884	zero_cost_or_nonshop	0		passive_metadata		no
+brick	1916	zero_cost_or_nonshop	0		active_metadata	Unit Target	no
+balmhook	1917	zero_cost_or_nonshop	0		passive_metadata		no
+conjurers_catalyst	1864	zero_cost_or_nonshop	0		passive_metadata		no
+enhancement_vital	1865	enhancement	0		unknown_use		no
+enhancement_hulking	1866	enhancement	0		unknown_use		no
+enhancement_manic	1867	enhancement	0		unknown_use		no
+foragers_kit	1868	zero_cost_or_nonshop	0		passive_metadata		no
+foragers_health	1869	zero_cost_or_nonshop	0		unknown_use	Unit Target,Instant Cast	no
+foragers_stats	1870	zero_cost_or_nonshop	0		unknown_use	Instant Cast,No Target	no
+foragers_mana	1871	zero_cost_or_nonshop	0		unknown_use	Instant Cast,No Target	no
+chasm_stone	1872	priced_candidate	900	component	unknown_use		no
+partisans_brand	1873	zero_cost_or_nonshop	0		passive_metadata		no
+enhancement_nimble	1874	enhancement	0		unknown_use		no
+tidehunter_fish	1875	zero_cost_or_nonshop	0		unknown_use	No Target,Instant Cast	no
+red_ledger	1880	zero_cost_or_nonshop	0		active_metadata	No Target,Instant Cast	no
+berserkers_hood	1881	zero_cost_or_nonshop	0		active_metadata	No Target,Instant Cast	no
+vile_phial	1882	zero_cost_or_nonshop	0		passive_metadata		no
+nothl_sigil	1883	zero_cost_or_nonshop	0		passive_metadata		no
+recipe_berserkers_sabatons	1952	recipe	2000		unknown_use	false	no
+berserkers_sabatons	1953	priced_candidate	5950		unknown_use	No Target	no
+diffusal_blade_2	196	priced_candidate	3850	artifact	unknown_use		no
