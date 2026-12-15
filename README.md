@@ -69,3 +69,10 @@ Windows diagnostic: `ada-native-probe window-probe 30 mouse4` (or `f8`, `mouse5`
 Экспериментальный сравнительный стенд V2/Zipformer CPU: [описание](docs/ASR_CANDIDATES.md), [workflow](.github/workflows/asr-comparison.yml). Python только для разработки.
 
 **Правила для всех будущих изменений:** [AGENTS.md](AGENTS.md), [аудит справочных приложений](docs/REFERENCE_AUDIT.md). Ada не требует установленного Voice Invoker / Voice Invoke, их JS, настроек или runtime. Прежние механики и UX — только кандидаты, независимые решения выбираются по тестам.
+
+## Актуальные планы и результаты
+
+- [Единый статус проекта](docs/PROJECT_STATUS.md) — что реализовано, проверено и чего ещё нет.
+- [Консолидированный план разработки](docs/MASTER_PLAN.md) — текущие приоритеты всех частей самостоятельной Ады.
+- [Аудит ASR 66666](docs/audits/ASR_66666.ru.md) — новые реальные метрики и ограничения.
+- [743 голосовых алиаса для проверки словаря](assets/dota/asr-coverage-aliases-743.tsv).

@@ -1,6 +1,6 @@
 # План разработки Ады / Ada
 
-Самостоятельная универсальная платформа; Инвокер — один из модулей. Правила обязательны для всех следующих аудитов: [AGENTS.md](../AGENTS.md). [Концепция](ADA.md) · [Исследование](RESEARCH.md). Первый текстовый прототип реализован; CI и реальная интеграция проверяются отдельно.
+Самостоятельная универсальная платформа; Инвокер — один из модулей. Правила обязательны для всех следующих аудитов: [AGENTS.md](../AGENTS.md). [Концепция](ADA.md) · [Исследование](RESEARCH.md). Первый текстовый прототип реализован; CI и реальная интеграция проверяются отдельно. **Актуальный статус: [PROJECT_STATUS.md](PROJECT_STATUS.md); консолидированный план и текущие приоритеты: [MASTER_PLAN.md](MASTER_PLAN.md).** Исторические записи ниже сохраняются как хронология, не как актуальная оценка.
 
 ## P0 — независимая основа и технические прототипы
 - [ ] Зафиксировать исходный коммит 1.1.2a: 311d71e1a72848c1476744a9a077dc83db0b3247 (старый репозиторий не изменять).
@@ -103,3 +103,7 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [ ] Verify T-one CTC graph against pinned decoder implementation; compare constrained and background-aware graph and optional smaller KenLM, no graph-only forced command acceptance.
 
 - [x] Pin isolated TinyASR native acoustic experiment, two CPU profiles and same 27 synthetic fixtures in addressed/bare modes; compile/CI results pending. No user audio in CI.
+
+- [x] Сохранить обезличенный аудит 66666 (8 полных режимов, 6 сравнений по клипам, GigaAM short-stream и V2 chunk variants) с агрегатами и блокерами: [ASR_66666](audits/ASR_66666.ru.md).
+- [x] Проверить завершившийся CI TinyASR, CPU comparison и словаря; качество addressed/PTT synthetic низкое, см. PROJECT_STATUS.
+- [ ] P0: исправить oracle A05/A08 после проверки, activation, bounded sequence, named item gaps; grammar false accept D04, wake MissingAddress. Далее согласно MASTER_PLAN.

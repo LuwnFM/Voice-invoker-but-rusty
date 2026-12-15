@@ -1,0 +1,37 @@
+# Ада — единый актуальный статус (15.12.2026)
+
+Снимок кода проверен на 87d1b2382b2d148ff38d03c884d7dae25b4f53fb. Это НЕ готовый релиз, а документация разработки. [MASTER_PLAN.md](MASTER_PLAN.md) — консолидированные будущие задачи; [ROADMAP.md](ROADMAP.md) — исторические этапы; [AGENTS.md](../AGENTS.md) — обязательные правила; [аудит 66666](audits/ASR_66666.ru.md) — новые результаты. Если старый чекбокс противоречит этому статусу, актуален данный документ.
+
+| Компонент | Состояние | Что отсутствует |
+|---|---|---|
+| Rust core/app | Реализован текстовый CLI preview, независимый нейтральный default, явный выбор/сброс героя; команды/цели/сетка 3/5/7/9, подготовка Invoker, стоп/отмена | Реальные действия, составные намерения, универсальные способности, режимы драфта, named items, покупка, ответы о состоянии, валидация плана |
+| Каталог Dota | 128 hero IDs, 798 hero-ability associations, 522 items; 600 алиасов 127 героев + 143 Invoker = 743 строки, 772 уникальных слова. [Точный TSV](../assets/dota/asr-coverage-aliases-743.tsv) | Покрытие всех способностей/патчей и всех возможных форм, предметы и мемы, семантика типов целей; не путать число алиасов с числом уникальных фраз глобально |
+| RU контекст | v0.3 358 терминов и 1100 отрицательных текстовых примеров; glossary и «кура» | Живой корпус, разметка и проверка сленга/мемов в контексте, полноценный retrieval |
+| ASR contract | Recognizer + FinalGate, partial preview, monotonic utterance, stale/duplicate reject, preparation cue guard | Полноценная активация/voice gate; утрата отрицания ASR; кросс-сессионная отмена и timestamp semantics; переключаемый production registry |
+| Vosk native | CPAL/WASAPI shared probe, F32/I16/U16 downmix, SPSC 2s, 20ms блоки; dynamic grammar/OOV/[unk], full/grammar WAV, Windows/Linux smoke | Физический микрофон, reconnect, интеграция pre-roll/PTT, live resampling, согласованный CPU/DSP |
+| GSI | Локальный authenticated receiver, known hero/playing, freshness 5s, revision, диагностическое переключение decoder с reuse model | Реальный Dota payload, draft/alive/abilities/items/ownership, chat unknown, достоверность и динамические bindings; не путать с готовым game controller |
+| Windows desktop | Read-only PID/exe/focus/DPI/client rectangle/selected key F8/Mouse4/Mouse5 probe; PttGate и проекция сетки | Интегрированное PTT, реальные Win10/11, нативный GUI/tray/overlay, управление в согласованной кастомке, без обходов |
+| Resampling | Изолированный rubato 44.1/48→16k PCM, тесты сигнала/хвоста, locked CI | Live path, latency/CPU A/B |
+| V2/V3 | V2 46,102,389 bytes archive, неизменённая акустика 0.22; V3 seed 8422 строки, 163 OOV слова, 44 legacy pronunciation rows восстановлены | Сборка совместимых HCLr/Gr, review pronunciation, background corpus/reject, acoustic adaptation только при доказанной необходимости |
+| Zipformer | Public CPU smoke, greedy/hotwords, BPE 743/743 exact, отдельный Python стенд | Production adapter, качество команд и endpoint; в реальном аудите пока ниже V2 |
+| TinyASR | Russian token audit 743/743 aliases, 772/772 words, isolated Rust probe с default/fast, CI build/exec, Work full-file | Нет положительных результатов synthetic intent, отдельные клипы/real latency/Windows adapter, лицензирование поставки |
+| T-one | Истинный CTC streaming greedy испытан; исходники sherpa показывают возможность FST config | Реальный совместимый HLG/KenLM и INT8 НЕ построены/не проверены |
+| GigaAM v4 RNN-T | Work short clips 160/320/640ms, true create_stream; full-file SIGKILL 137 | Причина остановки, bounded streaming, export, сравнительная точность/ресурсы |
+| Semantic/LLM/TTS | Концепция, не реализация | Benchmark шаблонов/малых моделей, typed JSON + validator, TTS, feedback isolation |
+| Release | Нет функциональной alpha Ada | Native GUI, inputs/permissions, installer, logs, Win10/11 and private test gates; старый Voice Invoker 1.1.2b независим и не изменён этой работой |
+
+## Последние проверенные CI (до снимка)
+
+- 49566829097 core, 49566829045 native, 49566828911 resample, 49566829041 vocabulary: success. 49566829071 comparison failed: ffmpeg missing; исправлено.
+- 49567145268 core success, 49567145253 TinyASR acoustic success (стенд выполнен); 49567145159 comparison failed по той же отсутствующей зависимости до исправления.
+- 49567221291 core, 49567221425 comparison: success после явной установки ffmpeg.
+- 49571294409 core, 49571294397 TinyASR vocabulary: success на экспорте 743 алиасов.
+- Проверки не являются доказательством качества ASR. Итоги 49567221425: addressed V2/Zipformer greedy/bias 0/16 каждый; PTT simulation V2 3/16, greedy 0/16, bias 2/16. У всех 11/11 rejects, wrong intents 0. TinyASR 49567145253: default/fast × addressed/PTT — 0/16 в каждом, 11/11 rejects. Не трактовать отсутствие ложных принятий у модели, почти ничего не распознающей, как победу. Разобрать публичные synthetic гипотезы и стенд, отдельно проверить естественный голос.
+
+## Текущее решение ASR
+
+PTT: V2 full reference (11/12 на новом реальном наборе, 7/7 прежнем). Addressed: нет победителя. Grammar 12/12 PTT и 8/19 addressed, но D04 false cast, не default. TinyASR 109–110 MiB peak в Work, 743/743 tokenization не равно accuracy; T-one greedy 3/12 и 559 MiB peak; граф ещё не испытан. GigaAM RNN-T частичный результат, полный файл не завершился. V2 frames-per-chunk 6/9 перспективны для отдельного A/B, штатный не изменять. См. аудит с численными таблицами.
+
+## Материалы для продолжения
+
+Первый пакет Work: 3 голосовых (128.4 s), 24 перекрывающихся фрагмента, 69 реплик сценария, предыдущий отчёт. Новый архив 66666 содержит отчёт и события нового прогона. Оригинальные записи, сырые тексты, метки, fingerprints и личные датасеты остаются приватно; в Git только обезличенные метрики/методика. Не считать, что все три старые записи были повторно проверены TinyASR/T-one/GigaAM: это ещё не подтверждено. Новая запись не вложена в архив отчёта. Все будущие сравнения различают развитие и holdout.

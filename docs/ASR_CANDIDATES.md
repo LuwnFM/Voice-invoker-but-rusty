@@ -22,3 +22,5 @@ TinyASR vocabulary-only evaluation approved by project owner. Pinned upstream 16
 ## Current decision supersedes preliminary rankings
 
 See [ASR_DECISION.md](ASR_DECISION.md). Supplied real command audit favors V2; TinyASR acoustic testing and T-one CTC graph adaptation are next candidates, not proven replacements. Addressed synthetic test returned 0/16 in every engine; CI success is not a quality threshold. The revised test separates modes.
+
+Latest real-audio evidence: [ASR_66666.ru.md](audits/ASR_66666.ru.md). TinyASR full-stream audio now tested in external Work (not clip-scored); T-one adapted graph and GigaAM stable complete run remain open. V2 full PTT reference; no addressed winner. Earlier candidate rankings are historical.
