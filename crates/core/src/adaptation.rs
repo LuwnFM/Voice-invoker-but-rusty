@@ -31,6 +31,17 @@ pub fn build(vocab: &Vocabulary) -> Seed {
     text.insert("ада айс волл".into());
     // Preserve each word as a unigram in the seed, including numbers needed by larger grids.
     text.extend(vocab.missing_required());
+    summarize(text, vocab)
+}
+
+/// Separate complete lines for a Russian-first graph review. Do not silently
+/// drop individual English words from mixed-language commands.
+pub fn without_latin(seed: &Seed, vocab: &Vocabulary) -> Seed {
+    let text = seed.text.iter().filter(|line| !line.chars().any(|c| c.is_ascii_alphabetic())).cloned().collect();
+    summarize(text, vocab)
+}
+
+fn summarize(text: BTreeSet<String>, vocab: &Vocabulary) -> Seed {
     let mut missing = BTreeMap::new();
     for phrase in &text {
         let unique: BTreeSet<_> = phrase.split_whitespace().filter(|word| !vocab.contains(word)).collect();
@@ -63,5 +74,12 @@ mod tests {
         assert!(seed.missing.contains_key("хук"));
         assert!(seed.missing.contains_key("курьерчика"));
         assert!(seed.text.len() < 30_000);
+        let ru = without_latin(&seed, &vocab);
+        assert!(ru.text.contains("ада примени глейшер"));
+        assert!(!ru.text.contains("ада примени glacier"));
+        assert!(!ru.text.contains("ада примени"));
+        assert!(!ru.missing.contains_key("glacier"));
+        assert!(ru.text.is_subset(&seed.text));
+        assert!(ru.text.iter().all(|line| !line.chars().any(|c| c.is_ascii_alphabetic())));
     }
 }

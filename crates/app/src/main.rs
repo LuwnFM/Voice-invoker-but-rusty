@@ -70,7 +70,15 @@ fn main() -> io::Result<()> {
                 std::fs::write(output.join("oov.txt"), format!("{missing}\n"))?;
                 std::fs::write(output.join("oov-frequency.tsv"), format!("word\tseed_lines\n{report}"))?;
                 std::fs::write(output.join("legacy-reviewed.dic"), ada_core::adaptation::V2_PRONUNCIATIONS)?;
+                let ru = ada_core::adaptation::without_latin(&seed, &words);
+                let ru_text = ru.text.iter().cloned().collect::<Vec<_>>().join("\n");
+                let ru_missing = ru.missing.keys().cloned().collect::<Vec<_>>().join("\n");
+                let ru_report = ru.missing.iter().map(|(word, count)| format!("{word}\t{count}\n")).collect::<String>();
+                std::fs::write(output.join("extra-ru.txt"), format!("{ru_text}\n"))?;
+                std::fs::write(output.join("oov-ru.txt"), format!("{ru_missing}\n"))?;
+                std::fs::write(output.join("oov-ru-frequency.tsv"), format!("word\tseed_lines\n{ru_report}"))?;
                 println!("V3_SEED lines={} missing_words={}", seed.text.len(), seed.missing.len());
+                println!("V3_SEED_RU lines={} missing_words={}", ru.text.len(), ru.missing.len());
                 return Ok(());
             }
             Some("--export-hotwords") => {
