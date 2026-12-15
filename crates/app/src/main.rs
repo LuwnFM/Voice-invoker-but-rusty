@@ -72,6 +72,25 @@ fn main() -> io::Result<()> {
                 println!("V3_SEED lines={} missing_words={}", seed.text.len(), seed.missing.len());
                 return Ok(());
             }
+            Some("--export-hotwords") => {
+                let hero = args.next().and_then(|v| v.into_string().ok()).ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected hero ID"))?;
+                if !parser.select_hero(&hero) || args.next().is_some() {
+                    return Err(io::Error::new(io::ErrorKind::InvalidInput, "unknown hero or unexpected argument"));
+                }
+                parser.address = AddressMode::Required;
+                for line in ada_core::grammar::hotwords(&parser) { println!("{line}"); }
+                return Ok(());
+            }
+            Some("--export-aliases") => {
+                if args.next().is_some() { return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument")); }
+                for spell in ada_core::catalog::SPELLS {
+                    for phrase in spell.phrases(true) { println!("invoker\t{}\t{phrase}", spell.id); }
+                }
+                for alias in ada_core::hero_alias::entries() {
+                    println!("{}\t{}\t{}", alias.hero, alias.ability, alias.phrase);
+                }
+                return Ok(());
+            }
             Some("--meaning") => {
                 let term = args.next().and_then(|v| v.into_string().ok())
                     .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected term"))?;

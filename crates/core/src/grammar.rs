@@ -67,6 +67,26 @@ pub fn candidates(parser: &Interpreter) -> BTreeSet<String> {
     phrases
 }
 
+/// Compact contextual bias seed: full addressed casts, not a Cartesian product of targets.
+pub fn hotwords(parser: &Interpreter) -> BTreeSet<String> {
+    let mut phrases = BTreeSet::new();
+    let mut add = |body: &str| {
+        let addressed = format!("{ADDRESS} {body}");
+        if parser.parse_final(&addressed).is_ok() { phrases.insert(addressed); }
+    };
+    for (phrase, _) in FIXED { add(phrase); }
+    add("отмена");
+    for spell in parser.hero_spells {
+        for phrase in spell.phrases(parser.expanded_model) { add(phrase); }
+    }
+    if let Some(hero) = parser.selected_hero {
+        for alias in crate::hero_alias::for_hero(hero) {
+            add(&format!("примени {}", alias.phrase));
+        }
+    }
+    phrases
+}
+
 pub fn plan(parser: &Interpreter, mut known: impl FnMut(&str) -> bool) -> GrammarPlan {
     let mut phrases = Vec::new();
     let mut omitted = BTreeMap::new();
@@ -111,5 +131,11 @@ mod tests {
         assert!(all.contains("ада примени хук шесть"));
         assert!(!all.contains("ада метеор"));
         assert!(!all.contains("ада примени хекс"));
+        let bias = hotwords(&pudge);
+        assert!(bias.contains("ада примени хук"));
+        assert!(!bias.contains("ада примени хекс"));
+        assert!(!bias.contains("ада метеор"));
+        assert!(bias.iter().all(|p| pudge.parse_final(p).is_ok()));
+        assert!(bias.len() < all.len());
     }
 }

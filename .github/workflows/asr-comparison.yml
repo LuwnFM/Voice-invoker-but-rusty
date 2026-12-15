@@ -2,7 +2,7 @@ name: Ada CPU ASR comparison
 on:
   workflow_dispatch:
   push:
-    paths: ['model-tools/compare_asr.py', 'model-tools/requirements-eval.txt', '.github/workflows/asr-comparison.yml']
+    paths: ['model-tools/**', 'crates/core/**', 'crates/app/**', '.github/workflows/asr-comparison.yml']
 permissions:
   contents: read
 jobs:
@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           mkdir -p zipformer/test_wavs model
           base=https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ru-vosk-int8-2025-08-16/resolve/31fa603e4f31279c6e1f7600fed13dc4312663ab
-          for file in encoder.int8.onnx decoder.onnx joiner.int8.onnx tokens.txt test_wavs/0.wav test_wavs/1.wav; do
+          for file in encoder.int8.onnx decoder.onnx joiner.int8.onnx tokens.txt bpe.model test_wavs/0.wav test_wavs/1.wav; do
             curl --fail --location --retry 2 --max-time 120 "$base/$file" -o "zipformer/$file"
           done
           echo '89b3088a9e20e1ef7f2e85ce1a3478afe6a9c4ac57369cabcc4beb8e95328ea0  zipformer/decoder.onnx' | sha256sum --check
@@ -45,6 +45,15 @@ jobs:
               if x["type"]=="sample":
                   print(f'ASR_BENCH {x["engine"]} {x["file"]} RTF={x["rtf"]:.4f} decode_ms={x["decode_ms"]:.1f}')
           PY
+      - name: Audit Russian subword coverage and contextual bias
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo run -p ada --locked -- --export-aliases > aliases.tsv
+          cargo run -p ada --locked -- --export-hotwords invoker > invoker-hotwords.txt
+          cargo run -p ada --locked -- --export-hotwords pudge > pudge-hotwords.txt
+          python model-tools/audit_bpe.py zipformer aliases.tsv bpe-audit.json --export-vocab zipformer/bpe.vocab | tee bpe-audit.txt
+          python model-tools/compare_asr.py zipformer zipformer zipformer/test_wavs/*.wav --hotwords invoker-hotwords.txt --smoke | tee zipformer-biased.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -53,3 +62,8 @@ jobs:
             vosk.jsonl
             zipformer.jsonl
             zipformer-sha256.txt
+            bpe-audit.json
+            bpe-audit.txt
+            invoker-hotwords.txt
+            pudge-hotwords.txt
+            zipformer-biased.jsonl

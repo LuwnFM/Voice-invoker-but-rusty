@@ -30,7 +30,7 @@ def read_pcm(path):
         return rate, data
 
 
-def make_decoder(engine, model, threads):
+def make_decoder(engine, model, threads, hotwords=None, hotword_score=1.5):
     if engine == "vosk":
         import vosk
         vosk.SetLogLevel(-1)
@@ -48,13 +48,19 @@ def make_decoder(engine, model, threads):
         return decode
 
     import sherpa_onnx
+    bias = {}
+    if hotwords is not None:
+        bias = dict(hotwords_file=str(hotwords), hotwords_score=hotword_score,
+                    modeling_unit="bpe", bpe_vocab=str(model / "bpe.vocab"),
+                    max_active_paths=4)
     rec = sherpa_onnx.OnlineRecognizer.from_transducer(
         tokens=str(model / "tokens.txt"),
         encoder=str(model / "encoder.int8.onnx"),
         decoder=str(model / "decoder.onnx"),
         joiner=str(model / "joiner.int8.onnx"),
         num_threads=threads, provider="cpu", sample_rate=16000,
-        feature_dim=80, decoding_method="greedy_search",
+        feature_dim=80, decoding_method="modified_beam_search" if hotwords is not None else "greedy_search",
+        **bias,
     )
 
     def decode(rate, data):
@@ -80,17 +86,21 @@ def main():
     parser.add_argument("model", type=Path)
     parser.add_argument("wav", type=Path, nargs="+")
     parser.add_argument("--threads", type=int, choices=[1, 2, 4], default=1)
+    parser.add_argument("--hotwords", type=Path)
+    parser.add_argument("--hotword-score", type=float, default=1.5)
     parser.add_argument("--smoke", action="store_true", help="Require nonempty output on public speech")
     args = parser.parse_args()
     if args.engine == "vosk" and args.threads != 1:
         parser.error("Vosk thread setting is not exposed here")
+    if args.hotwords is not None and (args.engine != "zipformer" or not 0 < args.hotword_score <= 3):
+        parser.error("hotwords require Zipformer and score in (0, 3]")
     start = time.perf_counter()
-    decode = make_decoder(args.engine, args.model, args.threads)
+    decode = make_decoder(args.engine, args.model, args.threads, args.hotwords, args.hotword_score)
     load_ms = (time.perf_counter() - start) * 1000
     print(json.dumps({"type": "model", "engine": args.engine, "load_ms": load_ms,
                       "threads": args.threads if args.engine == "zipformer" else None,
                       "tail_padding_s": 0.66 if args.engine == "zipformer" else 0,
-                      "pid": os.getpid()}), flush=True)
+                      "pid": os.getpid(), "hotwords": args.hotwords is not None}), flush=True)
     for path in args.wav:
         rate, samples = read_pcm(path)
         start = time.perf_counter()
