@@ -118,7 +118,7 @@ fn main() -> io::Result<()> {
                 }
                 return Ok(());
             }
-            Some("--universal") => { parser.hero_spells = &[]; parser.selected_hero = None; }
+            Some("--universal") => parser.clear_hero(),
             Some("--hero") => {
                 let hero = args.next().and_then(|v| v.into_string().ok()).ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected hero ID"))?;
                 if !parser.select_hero(&hero) { return Err(io::Error::new(io::ErrorKind::InvalidInput, "unknown hero ID")); }

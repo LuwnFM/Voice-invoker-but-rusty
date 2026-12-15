@@ -47,7 +47,7 @@ fn describe(state: State) {
     match state {
         State::Unavailable => println!("GSI unavailable; no hero-specific grammar selected"),
         State::Hero(id) => {
-            let mut parser = Interpreter { address: AddressMode::Required, hero_spells: &[], ..Interpreter::default() };
+            let mut parser = Interpreter { address: AddressMode::Required, ..Interpreter::default() };
             if parser.select_hero(id) {
                 println!("GSI hero={id} candidate_phrases={}", grammar::candidates(&parser).len());
             }

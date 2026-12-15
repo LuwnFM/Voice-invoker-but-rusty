@@ -105,7 +105,8 @@ mod tests {
 
     #[test]
     fn partials_never_dispatch_and_duplicate_finals_are_ignored() {
-        let parser = Interpreter::default();
+        let mut parser = Interpreter::default();
+        assert!(parser.select_hero("invoker"));
         let mut gate = FinalGate::default();
         assert_eq!(gate.read(&parser, &event(1, TranscriptKind::Partial, "ада метеор")), Decision::Preview);
         assert!(matches!(gate.read(&parser, &event(1, TranscriptKind::Final, "ада метеор шесть два")), Decision::Accepted(Command::Cast { .. })));
@@ -116,7 +117,8 @@ mod tests {
 
     #[test]
     fn preparation_must_not_turn_into_cast_when_hypothesis_changes() {
-        let parser = Interpreter::default();
+        let mut parser = Interpreter::default();
+        assert!(parser.select_hero("invoker"));
         let mut gate = FinalGate::default();
         gate.read(&parser, &event(1, TranscriptKind::Partial, "ада подготовь"));
         assert_eq!(gate.read(&parser, &event(1, TranscriptKind::Final, "ада метеор")), Decision::PreparationCueLost);

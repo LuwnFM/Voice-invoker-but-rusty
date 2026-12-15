@@ -19,7 +19,7 @@ pub fn candidates(parser: &Interpreter) -> BTreeSet<String> {
     let mut bodies = BTreeSet::new();
     bodies.insert("отмена".to_owned());
     bodies.extend(FIXED.iter().map(|(phrase, _)| (*phrase).to_owned()));
-    for spell in parser.hero_spells {
+    for spell in parser.invoker_spells() {
         for phrase in spell.phrases(parser.expanded_model) {
             bodies.insert(phrase.to_owned());
             for prefix in PREPARE_PREFIXES {
@@ -76,7 +76,7 @@ pub fn hotwords(parser: &Interpreter) -> BTreeSet<String> {
     };
     for (phrase, _) in FIXED { add(phrase); }
     add("отмена");
-    for spell in parser.hero_spells {
+    for spell in parser.invoker_spells() {
         for phrase in spell.phrases(parser.expanded_model) { add(phrase); }
     }
     if let Some(hero) = parser.selected_hero {
@@ -109,7 +109,7 @@ mod tests {
     use super::*;
     #[test]
     fn candidate_modes_and_whole_phrase_oov_filtering() {
-        let parser = Interpreter { address: AddressMode::Required, hero_spells: &[], ..Interpreter::default() };
+        let parser = Interpreter { address: AddressMode::Required, ..Interpreter::default() };
         let all = candidates(&parser);
         assert!(all.contains("ада выбери куру"));
         assert!(!all.contains("выбери куру"));
@@ -120,7 +120,8 @@ mod tests {
         assert!(!filtered.phrases.iter().any(|p| p.contains("куру")));
         assert_eq!(filtered.omitted["ада выбери куру"], ["куру"]);
         assert!(filtered.phrases.iter().any(|p| p == "ада выбери курьера"));
-        let invoker = Interpreter::default();
+        let mut invoker = Interpreter::default();
+        assert!(invoker.select_hero("invoker"));
         let all = candidates(&invoker);
         assert!(all.contains("метеор шесть"));
         assert!(all.contains("ада подготовь метеор"));

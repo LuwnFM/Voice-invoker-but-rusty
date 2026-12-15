@@ -25,8 +25,7 @@ impl Diagnostics {
     }
 
     fn set_gsi(&mut self, state: gsi::State) {
-        self.parser.selected_hero = None;
-        self.parser.hero_spells = &[];
+        self.parser.clear_hero();
         if let gsi::State::Hero(id) = state { self.parser.select_hero(id); }
         self.gate.reset();
     }
@@ -286,7 +285,7 @@ mod tests {
 
     #[test]
     fn native_diagnostics_gates_transcripts_without_dispatch() {
-        let mut d = Diagnostics::new(None).unwrap();
+        let mut d = Diagnostics::new(Some("invoker")).unwrap();
         let event = |utterance, kind, text: &str| Transcript { utterance, kind, text: text.into() };
         assert_eq!(d.observe(&event(1, TranscriptKind::Partial, "ада выбери куру")), Decision::Preview);
         assert_eq!(d.observe(&event(1, TranscriptKind::Final, "ада выбери куру")), Decision::Accepted(Command::SelectCourier));

@@ -62,7 +62,6 @@ pub struct Interpreter {
     pub address: AddressMode,
     pub grid_size: u8,
     pub expanded_model: bool,
-    pub hero_spells: &'static [Spell],
     pub selected_hero: Option<&'static str>,
 }
 
@@ -72,7 +71,6 @@ impl Default for Interpreter {
             address: AddressMode::Optional,
             grid_size: 3,
             expanded_model: true,
-            hero_spells: SPELLS,
             selected_hero: None,
         }
     }
@@ -133,8 +131,15 @@ impl Interpreter {
     pub fn select_hero(&mut self, value: &str) -> bool {
         let Some(hero) = crate::hero_alias::hero_id(value) else { return false; };
         self.selected_hero = Some(hero);
-        self.hero_spells = if hero == "npc_dota_hero_invoker" { SPELLS } else { &[] };
         true
+    }
+
+    /// Clear all hero-specific behavior, including the Invoker compatibility module.
+    pub fn clear_hero(&mut self) { self.selected_hero = None; }
+
+    /// The historical Invoker catalog is an explicit module, not a universal default.
+    pub fn invoker_spells(&self) -> &'static [Spell] {
+        if self.selected_hero == Some("npc_dota_hero_invoker") { SPELLS } else { &[] }
     }
 
     pub(crate) fn target(&self, words: &[&str]) -> Result<Target, ParseError> {
@@ -224,7 +229,7 @@ impl Interpreter {
         }
         // Longest exact phrase wins; the remaining words must be a valid target.
         let mut matched = None;
-        for spell in self.hero_spells {
+        for spell in self.invoker_spells() {
             for phrase in spell.phrases(self.expanded_model) {
                 let tokens: Vec<_> = phrase.split_whitespace().collect();
                 if words.starts_with(&tokens)
@@ -256,9 +261,32 @@ impl Interpreter {
 mod tests {
     use super::*;
 
+    fn invoker() -> Interpreter {
+        let mut p = Interpreter::default();
+        assert!(p.select_hero("invoker"));
+        p
+    }
+
+    #[test]
+    fn no_implicit_hero_and_clear_removes_all_hero_intents() {
+        let mut p = Interpreter::default();
+        assert_eq!(p.selected_hero, None);
+        assert!(p.parse_final("метеор").is_err());
+        assert!(p.parse_final("примени хук").is_err());
+        assert_eq!(p.parse_final("стоп"), Ok(Command::Stop));
+        assert!(p.select_hero("invoker"));
+        assert!(p.parse_final("метеор").is_ok());
+        assert!(p.select_hero("pudge"));
+        assert!(p.parse_final("метеор").is_err());
+        assert!(p.parse_final("примени хук").is_ok());
+        p.clear_hero();
+        assert!(p.parse_final("примени хук").is_err());
+        assert_eq!(p.parse_final("стоп"), Ok(Command::Stop));
+    }
+
     #[test]
     fn address_optional_or_required() {
-        let parser = Interpreter::default();
+        let parser = invoker();
         assert_eq!(
             parser.parse_final("Ада, метеор, шесть два"),
             parser.parse_final("метеор шесть два")
@@ -274,7 +302,7 @@ mod tests {
 
     #[test]
     fn all_original_phrases_and_preparation_prefixes() {
-        let parser = Interpreter::default();
+        let parser = invoker();
         for spell in SPELLS {
             for phrase in spell.phrases(true) {
                 assert_eq!(
@@ -293,7 +321,7 @@ mod tests {
 
     #[test]
     fn rejects_unknown_words_and_invalid_targets() {
-        let parser = Interpreter::default();
+        let parser = invoker();
         assert!(parser.parse_final("запиши метеор").is_err());
         assert!(parser.parse_final("метеор [unk]").is_err());
         assert!(parser.parse_final("метеор 10").is_err());
@@ -304,7 +332,7 @@ mod tests {
 
     #[test]
     fn large_grid_supports_spoken_compound_numbers() {
-        let parser = Interpreter { grid_size: 9, ..Interpreter::default() };
+        let parser = Interpreter { grid_size: 9, ..invoker() };
         assert_eq!(
             parser.parse_final("метеор восемьдесят один шесть"),
             Ok(Command::Cast {
@@ -322,14 +350,14 @@ mod tests {
 
     #[test]
     fn hero_catalog_can_be_swapped_without_changing_universal_commands() {
-        let parser = Interpreter { hero_spells: &[], ..Interpreter::default() };
+        let parser = Interpreter::default();
         assert_eq!(parser.parse_final("метеор"), Err(ParseError::UnknownCommand));
         assert_eq!(parser.parse_final("стоп"), Ok(Command::Stop));
     }
 
     #[test]
     fn universal_and_gaze_commands_are_typed_intents() {
-        let parser = Interpreter::default();
+        let parser = invoker();
         assert_eq!(parser.parse_final("ада стоп"), Ok(Command::Stop));
         assert_eq!(
             parser.parse_final("ада метеор по взгляду"),

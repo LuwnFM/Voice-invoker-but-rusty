@@ -71,7 +71,7 @@ mod tests {
 
     #[test]
     fn universal_works_without_any_hero_module() {
-        let p = Interpreter { hero_spells: &[], address: AddressMode::Required, ..Interpreter::default() };
+        let p = Interpreter { address: AddressMode::Required, ..Interpreter::default() };
         for (phrase, expected) in FIXED {
             assert_eq!(p.parse_final(&format!("ада {phrase}")), Ok(expected.clone()));
         }
