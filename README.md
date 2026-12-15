@@ -1,11 +1,11 @@
 # Ада / Ada
 
-Универсальная локальная платформа голосового управления Dota 2, основанная на Voice Invoker 1.1.2a и переписываемая на Rust с нативными C/C++ библиотеками при необходимости.
+Универсальная локальная платформа голосового управления Dota 2, самостоятельно разработанная на Rust с нативными C/C++ библиотеками при необходимости. Voice Invoker 1.1.2a и Voice Invoke QueenOfPain — только справочные реализации и эталоны наблюдаемого поведения, не ядро и не обязательные зависимости.
 
 **Статус: текстовое ядро и отдельный нативный эксперимент с микрофоном.** Нет GUI, игровых нажатий и установщика. Не предназначен для матчей.
 
 ```sh
-cargo run -p ada
+cargo run -p ada -- --hero invoker
 ```
 
 Ввести текст: «Ада, метеор, шесть два», «метеор шесть два», «подготовь торнадо», «ада стоп». Программа печатает типизированную команду и ничего не отправляет в игру. Сетка 3×3 по умолчанию, поддерживает 3/5/7/9 и до трёх уровней. Режим обращения optional/required в ядре; gaze — пока только тип цели. Голосовое распознавание слова Ада требует отдельной проверки.
@@ -34,7 +34,7 @@ cargo run -p ada
 
 ## Универсальные команды и корпус
 
-`cargo run -p ada -- --universal --required-address` — проверка общих команд без модуля Инвокера: «Ада способность два», «Ада предмет шесть», «Ада атакуй шесть два», «Ада выбери курьера» / «Ада выбери куру», «Ада камера вправо». Это только типизированные намерения, без нажатий. `--catalog` выводит героев и связанные способности из закреплённого снимка OpenDota.
+`cargo run -p ada -- --required-address` (или явный `--universal`) — проверка общих команд без модуля Инвокера: «Ада способность два», «Ада предмет шесть», «Ада атакуй шесть два», «Ада выбери курьера» / «Ада выбери куру», «Ада камера вправо». Это только типизированные намерения, без нажатий. `--catalog` выводит героев и связанные способности из закреплённого снимка OpenDota.
 
 [Русскоязычный корпус Dota](datasets/ru-dota/README.md) содержит 358 словарных статей, исходные определения, синтетические вопросы и отрицательные примеры для тестов. Корпус знаний отделён от управляющей грамматики. Он не означает дообучение V2 или LLM.
 
@@ -50,11 +50,11 @@ cargo run -p ada
 
 ### Герои
 
-`cargo run -p ada -- --hero pudge --required-address` — «Ада примени хук шесть». `--hero lion` — «Ада примени хекс». Native probe accepts trailing `--hero pudge` in mic, wav and smoke modes. 215 original manually curated spoken aliases for 39 heroes, tied to pinned IDs; not official localization or acoustic validation. Named abilities are intents, not a guarantee of cast availability, target mode or slot. Other heroes retain universal numbered slots. Legacy Invoker phrases remain unchanged. No automatic hero detection yet.
+`cargo run -p ada -- --hero pudge --required-address` — «Ада примени хук шесть». `--hero lion` — «Ада примени хекс». Native probe accepts trailing `--hero pudge` in mic, wav and smoke modes. Named abilities are intents, not a guarantee of cast availability, target mode or slot. Explicit hero selection is required for hero-specific commands. The default is universal, with no active hero; legacy Invoker phrases remain unchanged in its optional module.
 
 Russian spoken aliases seed expanded to 600 manually curated aliases for 468 ability IDs on all 127 non-Invoker heroes; Invoker retains 143 original phrases. Coverage means at least one named intent per hero, not every ability, patch state, official localization or acoustic support. New aliases are provisional and must be reviewed against V2 and speech samples.
 
-[Локальный прототип GSI](docs/GSI.md): автоматически определяет героя по полученному снимку, показывает число фраз его грамматики; не управляет игрой и пока не переключает активный ASR.
+[Локальный прототип GSI](docs/GSI.md): автоматически определяет героя по полученному снимку, показывает число фраз его грамматики; интегрированный диагностический режим переключает декодер, но не управляет игрой.
 
 `cargo run -p ada -- --audit-hero-graph model-Gr.fst` — аудит точного словарного покрытия 743 алиасов по каждому герою. Отчёт CI включает отсутствующие слова; не проверяет акустику или целые команды с префиксом.
 
@@ -67,3 +67,5 @@ Windows diagnostic: `ada-native-probe window-probe 30 mouse4` (or `f8`, `mouse5`
 [Адаптация V3](model-tools/README.md) и [лёгкие альтернативы ASR](docs/ASR_CANDIDATES.md): корпус и список отсутствующих слов генерируются CI; модель ещё не пересобрана. V2 сохранена без изменений.
 
 Экспериментальный сравнительный стенд V2/Zipformer CPU: [описание](docs/ASR_CANDIDATES.md), [workflow](.github/workflows/asr-comparison.yml). Python только для разработки.
+
+**Правила для всех будущих изменений:** [AGENTS.md](AGENTS.md), [аудит справочных приложений](docs/REFERENCE_AUDIT.md). Ada не требует установленного Voice Invoker / Voice Invoke, их JS, настроек или runtime. Прежние механики и UX — только кандидаты, независимые решения выбираются по тестам.

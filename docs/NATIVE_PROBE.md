@@ -24,3 +24,5 @@ Use `wav <trusted-libvosk> <model-dir> <file.wav>` and `grammar-wav` with the sa
 `ada-native-probe devices` lists available inputs and native formats without starting capture. `mic ... 20 --device "exact name" --hero pudge` or `grammar-mic` selects an explicit unique endpoint name; missing/duplicate names fail without silently switching. Omitting --device keeps the OS default. Endpoint IDs, reconnect and real hardware tests remain open. CI adds a Pudge grammar initialization smoke using original V2.
 
 Local GSI diagnostic: see [GSI](GSI.md). Uses existing serde_json and standard library only.
+
+Default diagnostic context is now universal (no hero); for Invoker examples add `--hero invoker` explicitly. GSI mode chooses a validated current hero; manual hero selection and GSI are mutually exclusive. No old application must be installed.

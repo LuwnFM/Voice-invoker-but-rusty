@@ -1,21 +1,21 @@
 # План разработки Ады / Ada
 
-Универсальная платформа; Инвокер — первый модуль. [Концепция](ADA.md) · [Исследование](RESEARCH.md). Первый текстовый прототип реализован; CI и реальная интеграция проверяются отдельно.
+Самостоятельная универсальная платформа; Инвокер — один из модулей. Правила обязательны для всех следующих аудитов: [AGENTS.md](../AGENTS.md). [Концепция](ADA.md) · [Исследование](RESEARCH.md). Первый текстовый прототип реализован; CI и реальная интеграция проверяются отдельно.
 
-## P0 — эталон и технические прототипы
+## P0 — независимая основа и технические прототипы
 - [ ] Зафиксировать исходный коммит 1.1.2a: 311d71e1a72848c1476744a9a077dc83db0b3247 (старый репозиторий не изменять).
-- [ ] Инвентаризировать 143 фразы, 11 способностей, 6 префиксов, предметы, касты, очередь, хоткеи, настройки и диагностические сценарии; переносить данные без изменения значений, проверить права распространения.
+- [ ] Инвентаризировать 143 фразы, 11 способностей, 6 префиксов, предметы, касты, очередь, хоткеи, настройки и диагностические сценарии; сохранить контрольные примеры для совместимости при необходимости; не переносить архитектуру, проверить права распространения.
 - [ ] Проверить native Vosk x64 с Invoker V2: 46 102 389 bytes, SHA256 dcba103f27b209415fae50065d420ab59f171bff7da047f60f3801c09de8ba90. Сравнить native decoder с WASM на одинаковых WAV; проверить зависимые DLL, лицензии и воспроизводимость.
 - [ ] WASAPI shared capture, native formats, 250 ms pre-roll, resampler and no-input speech test. Compare raw capture and optional DSP with existing Chromium echo/noise processing.
 - [ ] Model registry and interchangeable recognizer interface; validated import, selection, rollback, V2 fallback, model test without game actions.
 - [ ] Native GUI/GDI overlay prototype on Windows 10/11, no GPU requirement.
 - [ ] Cargo workspace, CI and mock integrations.
 
-## P1 — ядро и совместимость
+## P1 — универсальное ядро и независимые адаптеры
 - [ ] Typed configuration with migration, safe defaults, bounded queues and errors.
-- [ ] Exact command/phrase parity, custom phrases, dictionary validation, preparation, item slots/named items, deduplication.
+- [ ] Optional reference phrase parity within Invoker module, custom phrases, dictionary validation, preparation, item slots/named items, deduplication.
 - [ ] External model toolkit: manifest/pack/validate, offline PCM/WAV evaluation, pronunciation/graph adaptation recipe, documented acoustic adaptation prerequisites; compare additional engines only after V2 baseline.
-- [ ] Preserve normal 35/90/60/30/40, fast 20/90/30/20/20, turbo 10/90/10/10/10 ms (key/cast/click/alt/chain) and slot wait 1500 ms before benchmarking; optional held input 0/40 ms as legacy.
+- [ ] Benchmark reference timings (35/90/60/30/40, 20/90/30/20/20, 10/90/10/10/10 ms, 1500 ms slot wait, optional held 0/40 ms); choose Ada-owned defaults from measured reliability, not mandatory parity.
 - [ ] GSI parser, mock fixtures, stale/no-hero/chat/focus cases, read-only binding import, manual modes and actual cast mode diagnostics.
 - [ ] Standard Windows permissions detection, explicit UAC relaunch or normal game restart; verify with local test application, never bypass integrity restrictions.
 - [ ] Training-only game validation, stop/cancel and cleanup, no input on unknown target or unsafe state.
@@ -37,7 +37,7 @@ No kernel driver, injection, VAC bypass, silent privilege escalation, automatic 
 
 Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning-only commits.
 
-## Универсальная платформа после паритета Invoker
+## Универсальная платформа — без зависимости от паритета Invoker
 
 - [ ] Optional/required wake address, акустическая проверка слова «Ада», русских чисел и уточнений.
 - [ ] Независимые модульные каталоги героев и статические данные с привязкой к патчу.
@@ -91,3 +91,9 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [x] Add 27 synthetic command/conversation smoke fixtures and intent-level comparison of V2, Zipformer greedy and hero bias via the same Rust interpreter. Real microphone corpus remains required.
 
 - [x] Add pinned tinyasr Russian token reachability audit of all aliases and unique words; no audio inference or release integration.
+
+- [x] Static review of user-supplied QueenOfPain portable archive; no binaries executed or imported. Reference-only policy and neutral default interpreter; explicit hero selection; see [REFERENCE_AUDIT.md](REFERENCE_AUDIT.md).
+- [ ] Define neutral binding schema and typed per-hero capabilities (target/cast/prepare/toggle/channel, availability and dynamic slot resolution). No reuse of Invoker keys for unrelated heroes.
+- [ ] Implement bounded cancellation-aware intent scheduler with context revision, TTL, verified postconditions and release-all cleanup; reference behavior only, independent design.
+- [ ] Compare Vosk frames-per-chunk tuning on separately built model variant; no mutation at startup. Compare TinyASR / Zipformer / Vosk by real data rather than reference implementation.
+- [ ] Native UI with generic device and game status, hero chooser, custom phrases, binding preview, diagnostics; no per-hero executable/profile requirement, no hardwired Invoker overlay.
