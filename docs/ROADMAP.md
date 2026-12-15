@@ -97,3 +97,7 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [ ] Implement bounded cancellation-aware intent scheduler with context revision, TTL, verified postconditions and release-all cleanup; reference behavior only, independent design.
 - [ ] Compare Vosk frames-per-chunk tuning on separately built model variant; no mutation at startup. Compare TinyASR / Zipformer / Vosk by real data rather than reference implementation.
 - [ ] Native UI with generic device and game status, hero chooser, custom phrases, binding preview, diagnostics; no per-hero executable/profile requirement, no hardwired Invoker overlay.
+
+- [x] Reassess ASR using supplied real command audit and CI findings; V2 remains reference, T-one WFST and TinyASR acoustic evaluation are independent experiments. See [ASR_DECISION.md](ASR_DECISION.md).
+- [x] Separate addressed and bare/PTT-simulated synthetic tests; normalize identical 16 kHz PCM and assert matching hashes. Await CI.
+- [ ] Verify T-one CTC graph against pinned decoder implementation; compare constrained and background-aware graph and optional smaller KenLM, no graph-only forced command acceptance.

@@ -74,10 +74,15 @@ fn main() -> io::Result<()> {
             }
             Some("--export-hotwords") => {
                 let hero = args.next().and_then(|v| v.into_string().ok()).ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "expected hero ID"))?;
-                if !parser.select_hero(&hero) || args.next().is_some() {
-                    return Err(io::Error::new(io::ErrorKind::InvalidInput, "unknown hero or unexpected argument"));
+                if !parser.select_hero(&hero) {
+                    return Err(io::Error::new(io::ErrorKind::InvalidInput, "unknown hero"));
                 }
-                parser.address = AddressMode::Required;
+                parser.address = match args.next().as_deref().and_then(|v| v.to_str()) {
+                    None => AddressMode::Required,
+                    Some("--ptt") => AddressMode::Optional,
+                    _ => return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument")),
+                };
+                if args.next().is_some() { return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument")); }
                 for line in ada_core::grammar::hotwords(&parser) { println!("{line}"); }
                 return Ok(());
             }

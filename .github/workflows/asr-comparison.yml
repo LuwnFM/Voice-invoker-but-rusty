@@ -60,11 +60,22 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends espeak-ng
-          for engine in vosk zipformer zipformer-bias; do
-            model=zipformer
-            if [ "$engine" = vosk ]; then model=model/vosk-model-small-ru-0.22; fi
-            python model-tools/eval_commands.py "$engine" "$model" target/debug/ada model-tools/command-smoke.tsv "$engine-commands.json"
+          for mode in addressed ptt; do
+            for engine in vosk zipformer zipformer-bias; do
+              model=zipformer
+              if [ "$engine" = vosk ]; then model=model/vosk-model-small-ru-0.22; fi
+              python model-tools/eval_commands.py "$engine" "$model" target/debug/ada model-tools/command-smoke.tsv "$engine-$mode-commands.json" --mode "$mode"
+            done
           done
+          python - <<'PY'
+          import json
+          for mode in ("addressed", "ptt"):
+              hashes = []
+              for engine in ("vosk", "zipformer", "zipformer-bias"):
+                  with open(f"{engine}-{mode}-commands.json") as f:
+                      hashes.append([r["pcm_sha256"] for r in json.load(f)])
+              assert hashes[0] == hashes[1] == hashes[2], "PCM mismatch"
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -78,4 +89,4 @@ jobs:
             invoker-hotwords.txt
             pudge-hotwords.txt
             zipformer-biased.jsonl
-            '*-commands.json'
+            *-commands.json

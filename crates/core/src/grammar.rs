@@ -73,6 +73,9 @@ pub fn hotwords(parser: &Interpreter) -> BTreeSet<String> {
     let mut add = |body: &str| {
         let addressed = format!("{ADDRESS} {body}");
         if parser.parse_final(&addressed).is_ok() { phrases.insert(addressed); }
+        if parser.address == AddressMode::Optional && parser.parse_final(body).is_ok() {
+            phrases.insert(body.to_owned());
+        }
     };
     for (phrase, _) in FIXED { add(phrase); }
     add("отмена");
@@ -138,5 +141,8 @@ mod tests {
         assert!(!bias.contains("ада метеор"));
         assert!(bias.iter().all(|p| pudge.parse_final(p).is_ok()));
         assert!(bias.len() < all.len());
+        pudge.address = AddressMode::Optional;
+        assert!(hotwords(&pudge).contains("примени хук"));
+        assert!(!hotwords(&pudge).contains("примени хекс"));
     }
 }
