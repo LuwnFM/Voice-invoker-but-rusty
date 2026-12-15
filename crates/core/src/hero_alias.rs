@@ -59,7 +59,14 @@ mod tests {
             }
         }
         assert_eq!(active, 506);
-        assert_eq!(seen.len(), 1285);
+        assert_eq!(seen.len(), 1391);
+        let mut p = Interpreter::default();
+        assert!(p.select_hero("pudge"));
+        assert!(matches!(p.parse_final("ада примени вонючки"),
+            Ok(Command::NamedAbility { ability: "pudge_rot", .. })));
+        assert!(p.parse_final("ада не примени вонючки").is_err());
+        assert!(p.select_hero("skywrath_mage"));
+        assert!(p.parse_final("ада примени вонючки").is_err());
         for a in language_only() {
             assert!(game_catalog::hero_abilities(a.hero).any(|(id, _)| id == a.ability), "{a:?}");
         }

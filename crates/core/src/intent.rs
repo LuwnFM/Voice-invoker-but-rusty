@@ -86,7 +86,12 @@ mod tests {
         let heroes: BTreeSet<_> = game_catalog::heroes().map(|h| h.internal).collect();
         let items: BTreeSet<_> = game_catalog::items().map(|(id, _)| id).collect();
         let mut seen = BTreeSet::new();
-        for (id, alias) in hero_names() { assert!(heroes.contains(id)); assert!(seen.insert(alias)); }
+        for (id, alias) in hero_names() {
+            assert!(heroes.contains(id));
+            assert!(seen.insert(alias));
+            let p = Interpreter { phase: Phase::Draft, ..Interpreter::default() };
+            assert_eq!(p.parse_final(&format!("пикни {alias}")), Ok(Command::PickHero { hero: id }));
+        }
         assert_eq!(hero_names().map(|(id, _)| id).collect::<BTreeSet<_>>(), heroes);
         seen.clear();
         for (id, alias) in item_names() {
@@ -96,7 +101,7 @@ mod tests {
             assert_eq!(p.parse_final(&format!("купи {alias}")), Ok(Command::BuyItem { item: id }));
             assert_eq!(p.parse_final(&format!("прожми {alias}")), Ok(Command::NamedItem { item: id, target: crate::command::Target::CurrentCursor }));
         }
-        assert_eq!(seen.len(), 533);
+        assert_eq!(seen.len(), 582);
         assert_eq!(item_names().map(|(id, _)| id).collect::<BTreeSet<_>>().len(), 179);
     }
     #[test]
@@ -109,6 +114,13 @@ mod tests {
         assert_eq!(p.parse_final("блайндпикни мне похуй кого"), Ok(Command::BlindPick));
         assert_eq!(p.parse_final("пикни квопу"), Ok(Command::PickHero { hero: "npc_dota_hero_queenofpain" }));
         assert_eq!(p.parse_final("купи дагер"), Ok(Command::BuyItem { item: "blink" }));
+        assert_eq!(p.parse_final("ада пикни петуха"), Ok(Command::PickHero { hero: "npc_dota_hero_skywrath_mage" }));
+        assert_eq!(p.parse_final("купи лотар"), Ok(Command::BuyItem { item: "invis_sword" }));
+        assert_eq!(p.parse_final("купи шб"), Ok(Command::BuyItem { item: "invis_sword" }));
+        assert_eq!(p.parse_final("купи сильвер"), Ok(Command::BuyItem { item: "silver_edge" }));
+        for text in ["купи молнии", "купи стики", "купи молчанку", "пикни бист", "пикни змею"] {
+            assert!(p.parse_final(text).is_err(), "{text}");
+        }
         assert_eq!(p.parse_final("прожми бкб"), Ok(Command::NamedItem { item: "black_king_bar", target: crate::command::Target::CurrentCursor }));
         assert_eq!(p.parse_final("какие шмотки у вражеской квопы"), Ok(Command::QueryItems { hero: "npc_dota_hero_queenofpain", side: Side::Enemy }));
         for text in ["не хочу пива", "хочу пива после игры", "пикни бару или квопу", "не прожми бкб", "купи дагер или бкб", "какие шмотки у квопы", "прожми бкб пожалуйста потом"] { assert!(p.parse_final(text).is_err(), "{text}"); }

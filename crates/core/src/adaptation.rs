@@ -31,6 +31,8 @@ pub fn build_with_profile(vocab: &Vocabulary, profile: &crate::user_alias::Profi
     text.extend(hero_alias::runtime_entries().map(|a| a.phrase.to_owned()));
     // Include non-executable terms as ordinary vocabulary, never command templates.
     text.extend(hero_alias::language_only().map(|a| a.phrase.to_owned()));
+    // Conversation, map calls, and ambiguous nicknames: LM only.
+    text.extend(include_str!("../../../assets/dota/gameplay-language-ru.txt").lines().map(str::to_owned));
     for hero in game_catalog::heroes() {
         let mut parser = Interpreter { address: AddressMode::Required, ..Interpreter::default() };
         if parser.select_hero(hero.internal) {
@@ -95,6 +97,12 @@ mod tests {
         assert!(seed.text.contains("метеор"));
         assert!(seed.text.contains("ада примени глейшер"));
         assert!(seed.text.contains("ада примени глейсир"));
+        assert!(seed.text.contains("ада примени вонючки"));
+        assert!(seed.text.contains("ада пикни петуха"));
+        assert!(seed.text.contains("ада купи лотар"));
+        assert!(seed.text.contains("тильтанул"));
+        assert!(seed.text.contains("молнии"));
+        assert!(!seed.text.contains("ада купи молнии"));
         assert!(seed.text.contains("ада купи дайгон второй"));
         assert!(RU_PHONE_CANDIDATES.lines().filter(|l| l.starts_with("глейсир ")).count() == 2);
         assert!(seed.text.contains("ада примени glacier"));

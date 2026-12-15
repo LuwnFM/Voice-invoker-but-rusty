@@ -19,9 +19,26 @@ jobs:
         run: |
           curl --fail --location --retry 2 --max-time 180 --output v2.tar.gz 'https://github.com/LuwnFM/Voice-invoker/releases/download/v1.1.0-rc.6/vosk-model-small-ru-invoker.tar.gz'
           echo 'dcba103f27b209415fae50065d420ab59f171bff7da047f60f3801c09de8ba90  v2.tar.gz' | sha256sum --check
+      - name: Download candidate small compile kit
+        run: |
+          curl --fail --location --retry 2 --max-time 240 --max-filesize 536870912 --output small-compile.zip 'https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22-compile.zip'
+          sha256sum small-compile.zip
       - name: Audit phoneme inventory and acoustic identity
-        run: python3 model-tools/v3_preflight.py --v2 v2.tar.gz --kit-url 'https://alphacephei.com/vosk/models/vosk-model-ru-0.22-compile.zip' --candidates model-tools/pronunciation-candidates-ru.dic --output v3-preflight.json
+        run: python3 model-tools/v3_preflight.py --v2 v2.tar.gz --kit small-compile.zip --candidates model-tools/pronunciation-candidates-ru.dic --output v3-preflight.json
+      - name: Print candidate recipe for manual review (no execution)
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import PurePosixPath
+          with zipfile.ZipFile("small-compile.zip") as z:
+              for m in z.infolist():
+                  if PurePosixPath(m.filename).name in {"path.sh", "compile-graph.sh", "decode.sh"} and m.file_size < 65536:
+                      print(m.filename, z.read(m).decode("utf-8", errors="replace"), sep="\n")
+          PY
+      - name: Reject acoustic mismatch before graph compilation
+        run: python3 -c 'import json; d=json.load(open("v3-preflight.json")); assert d["acoustic_sha256_match"], "Wrong acoustic model; do not compile for V2"'
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: v3-preflight
           path: v3-preflight.json
