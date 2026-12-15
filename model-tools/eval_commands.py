@@ -27,13 +27,18 @@ def interpret(app, hero, lines, mode):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("engine", choices=["vosk", "zipformer", "zipformer-bias"])
+    parser.add_argument("engine", choices=["vosk", "zipformer", "zipformer-bias", "tinyasr"])
     parser.add_argument("model", type=Path)
     parser.add_argument("app", type=Path)
     parser.add_argument("fixtures", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--mode", choices=["addressed", "ptt"], default="addressed")
+    parser.add_argument("--tiny-probe", type=Path)
+    parser.add_argument("--tiny-vad", type=Path)
+    parser.add_argument("--tiny-profile", choices=["default", "fast"], default="default")
     args = parser.parse_args()
+    if args.engine == "tinyasr" and (args.tiny_probe is None or args.tiny_vad is None):
+        parser.error("tinyasr requires --tiny-probe and --tiny-vad")
     app = args.app.resolve()
     rows = list(csv.DictReader(args.fixtures.open(encoding="utf-8"), delimiter="\t"))
     if args.mode == "ptt":
@@ -69,14 +74,29 @@ def main():
                     bias_cmd.append("--ptt")
                 bias.write_text(subprocess.run(bias_cmd, check=True,
                                 capture_output=True, encoding="utf-8", timeout=30).stdout, encoding="utf-8")
-            engine = "vosk" if args.engine == "vosk" else "zipformer"
-            decode = make_decoder(engine, args.model, 1, bias)
             texts, elapsed = [], []
-            for row in subset:
-                rate, samples = read_pcm(row["path"])
-                start = time.perf_counter()
-                texts.append(decode(rate, samples))
-                elapsed.append((time.perf_counter() - start) * 1000)
+            if args.engine == "tinyasr":
+                cmd = [str(args.tiny_probe.resolve()), str(args.model), str(args.tiny_vad),
+                       args.tiny_profile, *[str(row["path"]) for row in subset]]
+                run = subprocess.run(cmd, check=True, capture_output=True, encoding="utf-8", timeout=180)
+                for line in run.stdout.splitlines():
+                    if not line.startswith("TINY_RESULT\t"):
+                        continue
+                    _, index, ms, text = line.split("\t", 3)
+                    assert int(index) == len(texts)
+                    texts.append(text)
+                    elapsed.append(float(ms))
+                if len(texts) != len(subset):
+                    raise ValueError("unexpected TinyASR probe output")
+            else:
+                engine = "vosk" if args.engine == "vosk" else "zipformer"
+                decode = make_decoder(engine, args.model, 1, bias)
+                for row in subset:
+                    rate, samples = read_pcm(row["path"])
+                    start = time.perf_counter()
+                    texts.append(decode(rate, samples))
+                    elapsed.append((time.perf_counter() - start) * 1000)
+                del decode
             predicted = interpret(app, hero, [text.replace("\n", " ") for text in texts], args.mode)
             for row, ref, hyp, text, ms in zip(subset, expected, predicted, texts, elapsed):
                 if row["kind"] == "negative":
@@ -90,7 +110,6 @@ def main():
                 results.append(dict(hero=hero, kind=row["kind"], reference=row["text"], transcript=text,
                                     mode=args.mode, pcm_sha256=row["pcm_sha256"],
                                     expected=ref, predicted=hyp, outcome=outcome, decode_ms=ms))
-            del decode
     with args.output.open("x", encoding="utf-8") as file:
         json.dump(results, file, ensure_ascii=False, indent=2)
     summary = {k: sum(row["outcome"] == k for row in results) for k in

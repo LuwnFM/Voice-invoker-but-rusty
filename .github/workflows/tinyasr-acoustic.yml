@@ -1,0 +1,45 @@
+name: TinyASR isolated acoustic experiment
+on:
+  workflow_dispatch:
+  push:
+    paths: ['crates/tinyasr-probe/**', 'model-tools/eval_commands.py', '.github/workflows/tinyasr-acoustic.yml']
+permissions:
+  contents: read
+jobs:
+  acoustic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg
+      - run: cargo build --locked -p ada
+      - run: cargo build --release --locked --manifest-path crates/tinyasr-probe/Cargo.toml
+      - name: Fetch and verify pinned upstream data
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://raw.githubusercontent.com/dkaraush/tinyasr/169abbc3984a909935e89b4b538fa70844863233/models
+          curl --fail --location --retry 2 --max-time 120 "$base/en-ru-uk.tzf.gz" -o tiny.tzf.gz
+          curl --fail --location --retry 2 --max-time 120 "$base/silero_vad.onnx.gz" -o vad.onnx.gz
+          test "$(git hash-object tiny.tzf.gz)" = b3c9fc7d8f0270eaeae847dfb85d43e81450308f
+          test "$(git hash-object vad.onnx.gz)" = a7c248644718ed29544de783889463a292995045
+          gzip -dk tiny.tzf.gz
+          gzip -dk vad.onnx.gz
+      - name: Compare profiles on identical synthetic command fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in addressed ptt; do
+            for profile in default fast; do
+              python model-tools/eval_commands.py tinyasr tiny.tzf target/debug/ada model-tools/command-smoke.tsv "tiny-$mode-$profile-commands.json" --mode "$mode" --tiny-probe crates/tinyasr-probe/target/release/ada-tinyasr-probe --tiny-vad vad.onnx --tiny-profile "$profile"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tinyasr-synthetic-commands
+          path: '*-commands.json'

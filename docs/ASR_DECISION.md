@@ -24,3 +24,7 @@ Sources:
 - https://k2-fsa.github.io/sherpa/onnx/c-api/html/online_asr.html
 - https://github.com/dkaraush/tinyasr
 - https://huggingface.co/ai-sage/GigaAM-v4
+
+## Source verification and isolated TinyASR probe
+
+Checked sherpa-onnx v1.12.40 source: online-recognizer-ctc-impl.h selects OnlineCtcFstDecoder when graph is nonempty and has a T-one-specific feature path. Python from_t_one_ctc does not expose graph arguments. Use lower-level OnlineRecognizerConfig/C API/CLI for graph experiments; an actual compatible graph has not yet been loaded. The dedicated TinyASR development probe pins upstream source and both ASR/VAD data blobs, uses 16 kHz PCM, fixed Russian language, one thread, separate sessions, committed words only; compare default beam 4 and fast beam 1/low_cpu with the same parser. Offline throughput includes finalization, not realtime latency; monotonic clock under fast file feeding is not a wall-clock replay. Public synthetic CI only. No private recordings or transcripts included. Run locally with `cargo run --release --locked --manifest-path crates/tinyasr-probe/Cargo.toml -- model.tzf vad.onnx default recording-16k.wav`. Use ffmpeg locally to convert M4A: `ffmpeg -i input.m4a -ac 1 -ar 16000 -c:a pcm_s16le output.wav`. No release integration yet.

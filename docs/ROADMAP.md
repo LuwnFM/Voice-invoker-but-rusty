@@ -101,3 +101,5 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [x] Reassess ASR using supplied real command audit and CI findings; V2 remains reference, T-one WFST and TinyASR acoustic evaluation are independent experiments. See [ASR_DECISION.md](ASR_DECISION.md).
 - [x] Separate addressed and bare/PTT-simulated synthetic tests; normalize identical 16 kHz PCM and assert matching hashes. Await CI.
 - [ ] Verify T-one CTC graph against pinned decoder implementation; compare constrained and background-aware graph and optional smaller KenLM, no graph-only forced command acceptance.
+
+- [x] Pin isolated TinyASR native acoustic experiment, two CPU profiles and same 27 synthetic fixtures in addressed/bare modes; compile/CI results pending. No user audio in CI.

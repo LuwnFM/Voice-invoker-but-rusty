@@ -1,0 +1,17 @@
+[package]
+name = "ada-tinyasr-probe"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-or-later"
+
+[workspace]
+
+[dependencies]
+ada-core = { path = "../core" }
+tinyasr = { git = "https://github.com/dkaraush/tinyasr", rev = "169abbc3984a909935e89b4b538fa70844863233" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
