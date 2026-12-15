@@ -3,12 +3,39 @@ from pathlib import Path
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
+import re
 import zipfile
 
-from v3_preflight import audit
+from v3_preflight import audit, RemoteZip
 
 
 class PreflightTest(unittest.TestCase):
+    def test_range_reader_and_full_response_refusal(self):
+        source = io.BytesIO()
+        with zipfile.ZipFile(source, "w") as archive:
+            archive.writestr("kit/nonsilence_phones.txt", "a0 a1")
+        payload = source.getvalue()
+
+        def mock_open(request, timeout):
+            first, last = map(int, re.fullmatch(r"bytes=(\d+)-(\d+)", request.get_header("Range")).groups())
+            response = io.BytesIO(payload[first:last + 1])
+            response.status = 206
+            response.headers = {"Content-Range": f"bytes {first}-{last}/{len(payload)}", "ETag": '"test"'}
+            return response
+
+        with patch("v3_preflight.urlopen", side_effect=mock_open):
+            with io.BufferedReader(RemoteZip("https://example.invalid/kit.zip")) as reader:
+                with zipfile.ZipFile(reader) as archive:
+                    self.assertEqual(archive.read("kit/nonsilence_phones.txt"), b"a0 a1")
+
+        response = io.BytesIO(payload)
+        response.status = 200
+        response.headers = {}
+        with patch("v3_preflight.urlopen", return_value=response):
+            with self.assertRaisesRegex(ValueError, "did not honor HTTP Range"):
+                RemoteZip("https://example.invalid/kit.zip")
+
     def test_inventory_and_hash_are_not_graph_validation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
