@@ -1,0 +1,28 @@
+name: Vosk V3 compile package preflight
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/v3-preflight.yml'
+      - 'model-tools/v3_preflight.py'
+      - 'model-tools/test_v3_preflight.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s model-tools -p test_v3_preflight.py
+      - name: Fetch official compile kit and pinned V2 reference (no execution)
+        run: |
+          curl --fail --location --retry 1 --max-time 240 --max-filesize 1073741824 --output compile.zip 'https://alphacephei.com/vosk/models/vosk-model-ru-0.22-compile.zip'
+          curl --fail --location --retry 2 --max-time 180 --output v2.tar.gz 'https://github.com/LuwnFM/Voice-invoker/releases/download/v1.1.0-rc.6/vosk-model-small-ru-invoker.tar.gz'
+          echo 'dcba103f27b209415fae50065d420ab59f171bff7da047f60f3801c09de8ba90  v2.tar.gz' | sha256sum --check
+      - name: Audit phoneme inventory and acoustic identity
+        run: python3 model-tools/v3_preflight.py --v2 v2.tar.gz --kit compile.zip --candidates model-tools/pronunciation-candidates-ru.dic --output v3-preflight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3-preflight
+          path: v3-preflight.json
