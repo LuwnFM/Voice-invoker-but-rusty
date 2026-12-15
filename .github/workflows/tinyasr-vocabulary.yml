@@ -1,0 +1,28 @@
+name: TinyASR Russian vocabulary audit
+on:
+  workflow_dispatch:
+  push:
+    paths: ['model-tools/audit_tinyasr.py', 'model-tools/test_audit_tinyasr.py', 'crates/core/**', 'crates/app/**', 'assets/dota/**', '.github/workflows/tinyasr-vocabulary.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s model-tools -p test_audit_tinyasr.py
+      - name: Fetch pinned model and audit actual Russian output tokens
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --max-time 120 -o en-ru-uk.tzf.gz 'https://raw.githubusercontent.com/dkaraush/tinyasr/169abbc3984a909935e89b4b538fa70844863233/models/en-ru-uk.tzf.gz'
+          cargo run -p ada --locked -- --export-aliases > aliases.tsv
+          python model-tools/audit_tinyasr.py en-ru-uk.tzf.gz aliases.tsv tinyasr-audit.json | tee tinyasr-audit.txt
+          cat tinyasr-audit.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tinyasr-russian-vocabulary
+          path: |
+            tinyasr-audit.json
+            tinyasr-audit.txt

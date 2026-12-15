@@ -89,3 +89,5 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [x] Record successful V2/Zipformer baseline throughput and extend comparison with BPE coverage and parser-generated per-hero hotwords. CI results pending; tinyasr GPL candidate only, no bundling.
 
 - [x] Add 27 synthetic command/conversation smoke fixtures and intent-level comparison of V2, Zipformer greedy and hero bias via the same Rust interpreter. Real microphone corpus remains required.
+
+- [x] Add pinned tinyasr Russian token reachability audit of all aliases and unique words; no audio inference or release integration.
