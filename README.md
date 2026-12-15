@@ -76,3 +76,5 @@ Windows diagnostic: `ada-native-probe window-probe 30 mouse4` (or `f8`, `mouse5`
 - [Консолидированный план разработки](docs/MASTER_PLAN.md) — текущие приоритеты всех частей самостоятельной Ады.
 - [Аудит ASR 66666](docs/audits/ASR_66666.ru.md) — новые реальные метрики и ограничения.
 - [743 голосовых алиаса для проверки словаря](assets/dota/asr-coverage-aliases-743.tsv).
+
+Text-only new intent preview: `cargo run -p ada -- --draft-preview --required-address` or `--hero invoker --sequence-preview`. `--export-intent-seed` emits new offline adaptation phrases. [Alias audit](docs/ALIAS_AUDIT.md). Not live dispatch.

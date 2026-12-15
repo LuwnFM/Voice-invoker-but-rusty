@@ -20,6 +20,13 @@ pub fn build(vocab: &Vocabulary) -> Seed {
             text.extend(grammar::candidates(&parser));
         }
     }
+    // New intent phrases are offline LM candidates, not a live grammar expansion.
+    for phrase in crate::intent::seed() {
+        text.insert(format!("ада {phrase}"));
+        text.insert(phrase);
+    }
+    text.insert("айс волл".into());
+    text.insert("ада айс волл".into());
     // Preserve each word as a unigram in the seed, including numbers needed by larger grids.
     text.extend(vocab.missing_required());
     let mut missing = BTreeMap::new();

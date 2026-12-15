@@ -54,3 +54,6 @@ Fast path: exact typed parser/grammar, semantic aliases, table/templates/finite-
 ## Обязательный handoff после каждого этапа
 
 Обновить PROJECT_STATUS и relevant docs: commit, what implemented, what tested (platform/model/fixture/denominator), CI links/conclusion, blockers, remaining tasks. Не помечать успешный CI как доказательство качества. Сравнивать альтернативы и сохранять отрицательные результаты, не скрывать failed runs. При внешнем аудите сохранять provenance и различать supplied report vs rerun. Все новые планы сверять с AGENTS; old reference application is not the core.
+
+### Implementation progress
+Initial exact named item/draft/query intents and sequence preview implemented; full context validation, live activation, tests and all-ability capability review remain. See [ALIAS_AUDIT.md](ALIAS_AUDIT.md). Preserve explicit phase, no game input yet.

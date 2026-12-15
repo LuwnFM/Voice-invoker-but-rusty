@@ -14,3 +14,5 @@ pub mod wav;
 pub mod hero_alias;
 pub mod desktop;
 pub mod adaptation;
+pub mod intent;
+pub mod sequence;

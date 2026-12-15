@@ -45,6 +45,12 @@ pub enum Command {
     CloseShop,
     Scoreboard,
     PanCamera(Direction),
+    NamedItem { item: &'static str, target: Target },
+    BuyItem { item: &'static str },
+    PickHero { hero: &'static str },
+    BlindPick,
+    QueryItems { hero: &'static str, side: crate::intent::Side },
+    QueryScore,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -56,6 +62,8 @@ pub enum ParseError {
     IncompletePreparation,
     UnrecognizedSpeech,
     TooLong,
+    InvalidPhase,
+    AmbiguousSequence,
 }
 
 pub struct Interpreter {
@@ -63,6 +71,7 @@ pub struct Interpreter {
     pub grid_size: u8,
     pub expanded_model: bool,
     pub selected_hero: Option<&'static str>,
+    pub phase: crate::intent::Phase,
 }
 
 impl Default for Interpreter {
@@ -72,6 +81,7 @@ impl Default for Interpreter {
             grid_size: 3,
             expanded_model: true,
             selected_hero: None,
+            phase: crate::intent::Phase::Unknown,
         }
     }
 }
@@ -197,6 +207,9 @@ impl Interpreter {
         if words.is_empty() {
             return Err(ParseError::Empty);
         }
+        if let Some(result) = crate::intent::parse(self, &words) {
+            return result;
+        }
         if let Some(result) = universal::parse(self, &words) {
             return result;
         }
@@ -212,6 +225,10 @@ impl Interpreter {
             }
             let (ability, used) = matched.ok_or(ParseError::UnknownCommand)?;
             return Ok(Command::NamedAbility { hero, ability, target: self.target(&rest[used..])? });
+        }
+        // Explicit audited variant; historical 743-row corpus stays immutable.
+        if words == ["айс", "волл"] && self.selected_hero == Some("npc_dota_hero_invoker") {
+            return Ok(Command::Cast { ability: "invoker_ice_wall", target: Target::CurrentCursor });
         }
         let mut prepare = false;
         for prefix in PREPARE_PREFIXES {

@@ -35,3 +35,6 @@ PTT: V2 full reference (11/12 на новом реальном наборе, 7/7
 ## Материалы для продолжения
 
 Первый пакет Work: 3 голосовых (128.4 s), 24 перекрывающихся фрагмента, 69 реплик сценария, предыдущий отчёт. Новый архив 66666 содержит отчёт и события нового прогона. Оригинальные записи, сырые тексты, метки, fingerprints и личные датасеты остаются приватно; в Git только обезличенные метрики/методика. Не считать, что все три старые записи были повторно проверены TinyASR/T-one/GigaAM: это ещё не подтверждено. Новая запись не вложена в архив отчёта. Все будущие сравнения различают развитие и holdout.
+
+## Intent preview and alias expansion (new development)
+New exact hero/item aliases, explicit draft preview phase and typed purchase/use/query intents; bounded sequence preview is opt-in and not connected to FinalGate or native input. New offline seed only, historical 743 unchanged. See [ALIAS_AUDIT.md](ALIAS_AUDIT.md). CI pending; no claim of acoustic or game execution validation.

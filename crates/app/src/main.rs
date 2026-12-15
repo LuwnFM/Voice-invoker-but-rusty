@@ -6,6 +6,7 @@ use std::{fs::File, io::{self, BufRead}, path::PathBuf};
 fn main() -> io::Result<()> {
     let mut args = std::env::args_os().skip(1);
     let mut parser = Interpreter::default();
+    let mut sequences = false;
     while let Some(arg) = args.next() {
         match arg.to_str() {
             Some("--check-words" | "--check-graph") => {
@@ -129,6 +130,13 @@ fn main() -> io::Result<()> {
                 if !parser.select_hero(&hero) { return Err(io::Error::new(io::ErrorKind::InvalidInput, "unknown hero ID")); }
             }
             Some("--required-address") => parser.address = AddressMode::Required,
+            Some("--draft-preview") => parser.phase = ada_core::intent::Phase::Draft,
+            Some("--sequence-preview") => sequences = true,
+            Some("--export-intent-seed") => {
+                if args.next().is_some() { return Err(io::Error::new(io::ErrorKind::InvalidInput, "unexpected argument")); }
+                for phrase in ada_core::intent::seed() { println!("{phrase}"); }
+                return Ok(());
+            }
             Some("--grid") => {
                 let size = args.next().and_then(|v| v.into_string().ok()).and_then(|v| v.parse::<u8>().ok());
                 parser.grid_size = size.filter(|n| [3, 5, 7, 9].contains(n)).ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "grid must be 3, 5, 7 or 9"))?;
@@ -139,7 +147,8 @@ fn main() -> io::Result<()> {
     println!("Ada — text preview only. No microphone or game input.");
     for line in io::stdin().lock().lines() {
         let line = line?;
-        println!("{:?}", parser.parse_final(&line));
+        if sequences { println!("{:?}", ada_core::sequence::preview(&parser, &line)); }
+        else { println!("{:?}", parser.parse_final(&line)); }
     }
     Ok(())
 }
