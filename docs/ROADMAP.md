@@ -87,3 +87,5 @@ Version proposal: 2.0.0-alpha.1 for first working Rust edition, not for planning
 - [x] External opt-in CPU V2/Zipformer streaming-chunk WAV comparison runner; CI smoke with pinned public model snapshot and identical PCM hashes. Actual gaming corpus evaluation and native backend remain pending.
 
 - [x] Record successful V2/Zipformer baseline throughput and extend comparison with BPE coverage and parser-generated per-hero hotwords. CI results pending; tinyasr GPL candidate only, no bundling.
+
+- [x] Add 27 synthetic command/conversation smoke fixtures and intent-level comparison of V2, Zipformer greedy and hero bias via the same Rust interpreter. Real microphone corpus remains required.

@@ -54,6 +54,17 @@ jobs:
           cargo run -p ada --locked -- --export-hotwords pudge > pudge-hotwords.txt
           python model-tools/audit_bpe.py zipformer aliases.tsv bpe-audit.json --export-vocab zipformer/bpe.vocab | tee bpe-audit.txt
           python model-tools/compare_asr.py zipformer zipformer zipformer/test_wavs/*.wav --hotwords invoker-hotwords.txt --smoke | tee zipformer-biased.jsonl
+      - name: Synthetic command and conversation smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends espeak-ng
+          for engine in vosk zipformer zipformer-bias; do
+            model=zipformer
+            if [ "$engine" = vosk ]; then model=model/vosk-model-small-ru-0.22; fi
+            python model-tools/eval_commands.py "$engine" "$model" target/debug/ada model-tools/command-smoke.tsv "$engine-commands.json"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -67,3 +78,4 @@ jobs:
             invoker-hotwords.txt
             pudge-hotwords.txt
             zipformer-biased.jsonl
+            '*-commands.json'

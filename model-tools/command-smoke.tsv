@@ -1,0 +1,28 @@
+hero	kind	text
+invoker	command	ада метеор
+invoker	command	ада подготовь метеор
+invoker	command	ада санстрайк
+invoker	command	ада инвиз
+invoker	command	ада метеор шесть два
+invoker	negative	не надо метеор
+invoker	negative	ада метеор уже упал
+invoker	negative	у него есть санстрайк
+pudge	command	ада примени хук
+pudge	command	ада примени гниль
+pudge	command	ада примени дисмембер
+pudge	command	ада примени хук шесть
+pudge	negative	ада примени хекс
+pudge	negative	кура умерла
+pudge	negative	ада не примени хук
+nevermore	command	ада примени ближний койл
+nevermore	command	ада примени дальний койл
+nevermore	command	ада примени реквием
+nevermore	negative	ада примени койл
+nevermore	negative	он дал дальний койл
+lion	command	ада примени хекс
+lion	command	ада примени палец смерти
+lion	command	ада примени мана дрейн
+lion	command	ада выбери куру
+lion	negative	ада примени хук
+lion	negative	надо выбрать куру
+lion	negative	ада не примени хекс
