@@ -1,0 +1,47 @@
+name: Vosk V3 Russian G2P candidate audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/v3-g2p.yml'
+      - 'model-tools/v3_g2p.py'
+      - 'model-tools/pronunciation-candidates-ru.dic'
+permissions:
+  contents: read
+jobs:
+  g2p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal
+      - name: Fetch pinned upstream model package and prior graph
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 --max-time 240 -o small-compile.zip 'https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22-compile.zip'
+          echo '1da19d530a42dd72c93f13d07b91a0e843cb5b5f17769b3a80b556b275b04822  small-compile.zip' | sha256sum -c
+          curl -fL --retry 2 --max-time 180 -o v2.tar.gz 'https://github.com/LuwnFM/Voice-invoker/releases/download/v1.1.0-rc.6/vosk-model-small-ru-invoker.tar.gz'
+          echo 'dcba103f27b209415fae50065d420ab59f171bff7da047f60f3801c09de8ba90  v2.tar.gz' | sha256sum -c
+          unzip -q small-compile.zip
+          tar -xOf v2.tar.gz vosk-model-small-ru-0.22/graph/Gr.fst > model-Gr.fst
+          cargo +stable run -p ada --locked -- --prepare-v3 model-Gr.fst v3-seed
+          python3 model-tools/v3_prepare_graph.py --kit vosk-model-small-ru-0.22-compile --seed v3-seed/extra-ru.txt --reviewed model-tools/legacy-v2/reviewed-stress-additions.dic --output v3-work
+      - name: Retrieve and verify Phonetisaurus wheel
+        run: |
+          set -euo pipefail
+          python3 -m pip download --only-binary=:all: --no-deps phonetisaurus==0.3.0 -d /tmp/g2p-wheel
+          echo '4ad830d748234d778c9e55da731df319f92805120d158825cf8162616bbccc09  /tmp/g2p-wheel/phonetisaurus-0.3.0-py3-none-manylinux1_x86_64.whl' | sha256sum -c
+          python3 -m pip install /tmp/g2p-wheel/phonetisaurus-0.3.0-py3-none-manylinux1_x86_64.whl
+      - name: Generate and validate against the exact phone symbols
+        run: |
+          set -euo pipefail
+          python3 model-tools/v3_g2p.py --kit vosk-model-small-ru-0.22-compile --work v3-work --manual model-tools/pronunciation-candidates-ru.dic --output v3-g2p
+          cat v3-g2p/g2p-report.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-russian-g2p-candidates-unreviewed
+          path: |
+            v3-g2p/
+            v3-work/coverage.json
+            v3-work/unresolved-oov.txt
