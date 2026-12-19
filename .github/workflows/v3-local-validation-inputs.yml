@@ -1,0 +1,26 @@
+name: Private local Vosk validation inputs
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/v3-local-validation-inputs.yml']
+permissions:
+  contents: read
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch public V2 baseline and pinned Python runtime
+        run: |
+          set -euo pipefail
+          mkdir -p validation-inputs
+          curl -fL --retry 2 --max-time 180 -o validation-inputs/v2.tar.gz 'https://github.com/LuwnFM/Voice-invoker/releases/download/v1.1.0-rc.6/vosk-model-small-ru-invoker.tar.gz'
+          echo 'dcba103f27b209415fae50065d420ab59f171bff7da047f60f3801c09de8ba90  validation-inputs/v2.tar.gz' | sha256sum -c
+          python3 -m pip download --only-binary=:all: --no-deps vosk==0.3.45 -d validation-inputs
+          sha256sum validation-inputs/* > validation-inputs/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3-private-benchmark-public-inputs
+          path: validation-inputs/
+          retention-days: 7
