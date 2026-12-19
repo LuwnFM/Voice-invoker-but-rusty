@@ -7,7 +7,7 @@ from pathlib import Path
 def read_rows(path):
     return [line.split() for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
 
-def prepare(kit, seed, reviewed, output, experimental=()):
+def prepare(kit, seed, reviewed, output, experimental=(), priority=None):
     output.mkdir(parents=True, exist_ok=True)
     source = kit / "data/dict/lexicon.txt"
     rows = read_rows(source)
@@ -35,6 +35,17 @@ def prepare(kit, seed, reviewed, output, experimental=()):
         raise ValueError("empty accepted corpus")
     (output / "lexicon.txt").write_text("\n".join(sorted(lexicon, key=lambda x: x.encode("utf-8"))) + "\n", encoding="utf-8")
     (output / "extra-known.txt").write_text("\n".join(accepted) + "\n", encoding="utf-8")
+    # Repeat only explicitly weighted domain words, not all grammar sentences.
+    # This changes the n-gram counts, not the underlying pronunciation lexicon.
+    weights = {}
+    if priority:
+        for word, count in read_rows(priority):
+            count = int(count)
+            if not 1 <= count <= 8 or word in weights:
+                raise ValueError(f"invalid priority: {word} {count}")
+            weights[word] = count
+    weighted = [line for line in accepted for _ in range(max((weights.get(w,1) for w in line.split()), default=1))]
+    (output / "extra-weighted.txt").write_text("\n".join(weighted) + "\n", encoding="utf-8")
     (output / "unresolved-oov.txt").write_text("\n".join(missing) + "\n", encoding="utf-8")
     with gzip.open(kit / "db/ru-small-250k.lm.gz", "rt", encoding="utf-8") as stream:
         unigrams = []
@@ -53,7 +64,7 @@ def prepare(kit, seed, reviewed, output, experimental=()):
         raise ValueError("base language model unigram section missing")
     symbols = sorted((set(unigrams) | {word for line in accepted for word in line.split()} | {"<unk>"}) - {"<eps>", "<epsilon>"})
     (output / "symbols.txt").write_text("<epsilon> 0\n" + "".join(f"{word} {index}\n" for index, word in enumerate(symbols, 1)), encoding="utf-8")
-    report = {"proposed_lines": len(corpus), "accepted_lines": len(accepted), "unresolved_unique_words": len(missing), "base_lexicon_rows": len(rows), "reviewed_rows": len(additions), "experimental_rows": len(guesses), "experimental_unique_words": len({row[0] for row in guesses}), "candidate_phones_merged": bool(guesses), "full_v3": False}
+    report = {"proposed_lines": len(corpus), "accepted_lines": len(accepted), "weighted_lines": len(weighted), "priority_weights": weights, "unresolved_unique_words": len(missing), "base_lexicon_rows": len(rows), "reviewed_rows": len(additions), "experimental_rows": len(guesses), "experimental_unique_words": len({row[0] for row in guesses}), "candidate_phones_merged": bool(guesses), "full_v3": False}
     (output / "coverage.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report))
 
@@ -62,5 +73,6 @@ if __name__ == "__main__":
     for name in ("kit", "seed", "reviewed", "output"):
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument('--experimental-additions', type=Path, action='append', default=[])
+    p.add_argument('--priority', type=Path)
     a = p.parse_args()
-    prepare(a.kit, a.seed, a.reviewed, a.output, a.experimental_additions)
+    prepare(a.kit, a.seed, a.reviewed, a.output, a.experimental_additions, a.priority)

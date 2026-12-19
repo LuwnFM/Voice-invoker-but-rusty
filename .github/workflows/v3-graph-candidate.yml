@@ -7,6 +7,7 @@ on:
       - 'model-tools/v3_prepare_graph.py'
       - 'model-tools/v3_smoke.py'
       - 'model-tools/v3_g2p.py'
+      - 'model-tools/v3-priority-ru.tsv'
       - 'model-tools/pronunciation-candidates-ru.dic'
       - 'model-tools/legacy-v2/reviewed-stress-additions.dic'
       - 'assets/dota/**'
@@ -47,7 +48,7 @@ jobs:
           echo '4ad830d748234d778c9e55da731df319f92805120d158825cf8162616bbccc09  /tmp/g2p-wheel/phonetisaurus-0.3.0-py3-none-manylinux1_x86_64.whl' | sha256sum -c
           python3 -m pip install /tmp/g2p-wheel/phonetisaurus-0.3.0-py3-none-manylinux1_x86_64.whl
           python3 model-tools/v3_g2p.py --kit vosk-model-small-ru-0.22-compile --work v3-work --manual model-tools/pronunciation-candidates-ru.dic --output v3-g2p
-          python3 model-tools/v3_prepare_graph.py --kit vosk-model-small-ru-0.22-compile --seed v3-seed/extra-ru.txt --reviewed model-tools/legacy-v2/reviewed-stress-additions.dic --experimental-additions v3-g2p/g2p-candidates.dic --experimental-additions v3-g2p/manual-candidates.dic --output v3-work
+          python3 model-tools/v3_prepare_graph.py --kit vosk-model-small-ru-0.22-compile --seed v3-seed/extra-ru.txt --reviewed model-tools/legacy-v2/reviewed-stress-additions.dic --experimental-additions v3-g2p/g2p-candidates.dic --experimental-additions v3-g2p/manual-candidates.dic --priority model-tools/v3-priority-ru.tsv --output v3-work
           cat v3-g2p/g2p-report.json v3-work/coverage.json >> "$GITHUB_STEP_SUMMARY"
           # Refuse the full-vocabulary candidate if any corpus word is missing.
           test ! -s v3-work/unresolved-oov.txt || test -z "$(tr -d '[:space:]' < v3-work/unresolved-oov.txt)"
@@ -70,7 +71,7 @@ jobs:
           for exe in ngramread ngrammake ngramcount ngrammerge ngramprint farcompilestrings fstcompile arpa2fst; do command -v "$exe"; done
           gzip -dc vosk-model-small-ru-0.22-compile/db/ru-small-250k.lm.gz > v3-work/base.arpa
           ngramread --ARPA --symbols=v3-work/symbols.txt v3-work/base.arpa v3-work/base.fst
-          farcompilestrings --fst_type=compact --symbols=v3-work/symbols.txt --keep_symbols v3-work/extra-known.txt v3-work/extra.far
+          farcompilestrings --fst_type=compact --symbols=v3-work/symbols.txt --keep_symbols v3-work/extra-weighted.txt v3-work/extra.far
           ngramcount --order=3 v3-work/extra.far v3-work/extra.counts
           ngrammake --method=witten_bell v3-work/extra.counts v3-work/extra.fst
           ngrammerge --method=model_merge --alpha=0.95 --beta=0.05 v3-work/base.fst v3-work/extra.fst v3-work/mixed.fst
