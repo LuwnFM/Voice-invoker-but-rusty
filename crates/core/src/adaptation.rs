@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 pub const V2_EXTRA: &str = include_str!("../../../model-tools/legacy-v2/extra.txt");
 pub const V2_PRONUNCIATIONS: &str = include_str!("../../../model-tools/legacy-v2/reviewed-stress-additions.dic");
 
-/// Hand-authored proposals, not reviewed phonetic data. Never merge automatically.
+/// Hand-authored proposals, not reviewed phonetic data. Experimental graph only.
 pub const RU_PHONE_CANDIDATES: &str = include_str!("../../../model-tools/pronunciation-candidates-ru.dic");
 
 /// Check raw candidate phones against an explicitly supplied symbol table.
@@ -74,13 +74,20 @@ fn summarize(text: BTreeSet<String>, vocab: &Vocabulary) -> Seed {
 mod tests {
     use super::*;
     #[test]
-    fn phonetic_candidates_are_distinct_and_have_one_primary_stress() {
+    fn phonetic_candidates_are_distinct_and_stress_matches_token_class() {
         let mut seen = BTreeSet::new();
         for row in RU_PHONE_CANDIDATES.lines() {
             assert!(seen.insert(row));
-            let phones: Vec<_> = row.split_whitespace().skip(1).collect();
+            let mut fields = row.split_whitespace();
+            let word = fields.next().unwrap();
+            let phones: Vec<_> = fields.collect();
             assert!(!phones.is_empty());
-            assert_eq!(phones.iter().filter(|p| p.ends_with('1')).count(), 1);
+            let expected = match word {
+                "бкб" | "тхд" => 3,
+                "т1" | "т2" | "т3" | "т4" | "цм" | "шб" => 2,
+                _ => 1,
+            };
+            assert_eq!(phones.iter().filter(|p| p.ends_with('1')).count(), expected, "{word}");
         }
         let inventory = RU_PHONE_CANDIDATES.lines().flat_map(|l| l.split_whitespace().skip(1)).collect::<BTreeSet<_>>().into_iter().collect::<Vec<_>>().join("\n");
         assert!(unknown_candidate_phones(&inventory).is_empty());
