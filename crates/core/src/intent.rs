@@ -101,8 +101,8 @@ mod tests {
             assert_eq!(p.parse_final(&format!("купи {alias}")), Ok(Command::BuyItem { item: id }));
             assert_eq!(p.parse_final(&format!("прожми {alias}")), Ok(Command::NamedItem { item: id, target: crate::command::Target::CurrentCursor }));
         }
-        assert_eq!(seen.len(), 582);
-        assert_eq!(item_names().map(|(id, _)| id).collect::<BTreeSet<_>>().len(), 179);
+        assert_eq!(seen.len(), 589);
+        assert_eq!(item_names().map(|(id, _)| id).collect::<BTreeSet<_>>().len(), 180);
     }
     #[test]
     fn context_and_negation() {
@@ -115,6 +115,8 @@ mod tests {
         assert_eq!(p.parse_final("пикни квопу"), Ok(Command::PickHero { hero: "npc_dota_hero_queenofpain" }));
         assert_eq!(p.parse_final("купи дагер"), Ok(Command::BuyItem { item: "blink" }));
         assert_eq!(p.parse_final("ада пикни петуха"), Ok(Command::PickHero { hero: "npc_dota_hero_skywrath_mage" }));
+        assert_eq!(p.parse_final("пикни фуру"), Ok(Command::PickHero { hero: "npc_dota_hero_furion" }));
+        assert_eq!(p.parse_final("купи гарпун"), Ok(Command::BuyItem { item: "harpoon" }));
         assert_eq!(p.parse_final("купи лотар"), Ok(Command::BuyItem { item: "invis_sword" }));
         assert_eq!(p.parse_final("купи шб"), Ok(Command::BuyItem { item: "invis_sword" }));
         assert_eq!(p.parse_final("купи сильвер"), Ok(Command::BuyItem { item: "silver_edge" }));
