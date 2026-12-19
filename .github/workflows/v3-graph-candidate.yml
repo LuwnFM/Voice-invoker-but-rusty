@@ -6,6 +6,8 @@ on:
       - '.github/workflows/v3-graph-candidate.yml'
       - 'model-tools/v3_prepare_graph.py'
       - 'model-tools/v3_smoke.py'
+      - 'model-tools/v3_g2p.py'
+      - 'model-tools/pronunciation-candidates-ru.dic'
       - 'model-tools/legacy-v2/reviewed-stress-additions.dic'
       - 'assets/dota/**'
 permissions:
@@ -38,6 +40,17 @@ jobs:
           ls -l vosk-model-small-ru-0.22-compile/db
           find vosk-model-small-ru-0.22-compile/db/g2p -maxdepth 2 -type f -printf '%P %s bytes\n'
           cat v3-work/coverage.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Generate full experimental Russian vocabulary
+        run: |
+          set -euo pipefail
+          python3 -m pip download --only-binary=:all: --no-deps phonetisaurus==0.3.0 -d /tmp/g2p-wheel
+          echo '4ad830d748234d778c9e55da731df319f92805120d158825cf8162616bbccc09  /tmp/g2p-wheel/phonetisaurus-0.3.0-py3-none-manylinux1_x86_64.whl' | sha256sum -c
+          python3 -m pip install /tmp/g2p-wheel/phonetisaurus-0.3.0-py3-none-manylinux1_x86_64.whl
+          python3 model-tools/v3_g2p.py --kit vosk-model-small-ru-0.22-compile --work v3-work --manual model-tools/pronunciation-candidates-ru.dic --output v3-g2p
+          python3 model-tools/v3_prepare_graph.py --kit vosk-model-small-ru-0.22-compile --seed v3-seed/extra-ru.txt --reviewed model-tools/legacy-v2/reviewed-stress-additions.dic --experimental-additions v3-g2p/g2p-candidates.dic --experimental-additions v3-g2p/manual-candidates.dic --output v3-work
+          cat v3-g2p/g2p-report.json v3-work/coverage.json >> "$GITHUB_STEP_SUMMARY"
+          # Refuse the full-vocabulary candidate if any corpus word is missing.
+          test ! -s v3-work/unresolved-oov.txt || test -z "$(tr -d '[:space:]' < v3-work/unresolved-oov.txt)"
       - uses: conda-incubator/setup-miniconda@v3
         with:
           miniconda-version: latest
@@ -110,6 +123,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --disable-pip-version-check 'vosk==0.3.45'
+          python3 -m pip download --only-binary=:all: --no-deps 'vosk==0.3.45' -d v3-runtime-wheel
           mkdir -p v3-model
           tar -xzf v2.tar.gz -C v3-model
           model=v3-model/vosk-model-small-ru-0.22
@@ -138,14 +152,21 @@ jobs:
             v3-work/ngram-plugins.txt
             v3-work/ngram-ldd.txt
             v3-work/ngram-smoke.txt
+            v3-g2p/
             v3-work/native-smoke.json
             v3-work/model-sha256.txt
       - name: Upload initial graph, not a released model
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: v3-known-pronunciation-experimental-graph
+          name: v3-full-vocabulary-experimental-model
           path: |
             v3-graph-preview/
             vosk-model-small-ru-dota-v3-preview.tar.gz
             v3-work/model-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-local-private-validation-runtime
+          path: v3-runtime-wheel/
+          if-no-files-found: warn

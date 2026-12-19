@@ -1,4 +1,4 @@
-"""Prepare an experimental known-lexicon graph without guessing pronunciations."""
+"""Prepare independent lexicon and corpus; optional G2P additions are explicitly experimental."""
 import argparse
 import gzip
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 def read_rows(path):
     return [line.split() for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
 
-def prepare(kit, seed, reviewed, output):
+def prepare(kit, seed, reviewed, output, experimental=()):
     output.mkdir(parents=True, exist_ok=True)
     source = kit / "data/dict/lexicon.txt"
     rows = read_rows(source)
@@ -20,7 +20,11 @@ def prepare(kit, seed, reviewed, output):
     for row in additions:
         if len(row) < 2 or not set(row[1:]) <= phones:
             raise ValueError(f"invalid reviewed pronunciation: {row}")
-    lexicon = {" ".join(row) for row in rows + additions}
+    guesses = [row for path in experimental for row in read_rows(path)]
+    for row in guesses:
+        if len(row) < 2 or not set(row[1:]) <= phones:
+            raise ValueError(f"invalid experimental pronunciation: {row}")
+    lexicon = {" ".join(row) for row in rows + additions + guesses}
     known = {row.split()[0] for row in lexicon}
     original = (kit / "db/extra.txt").read_text(encoding="utf-8-sig").splitlines()
     proposed = seed.read_text(encoding="utf-8").splitlines()
@@ -49,7 +53,7 @@ def prepare(kit, seed, reviewed, output):
         raise ValueError("base language model unigram section missing")
     symbols = sorted((set(unigrams) | {word for line in accepted for word in line.split()} | {"<unk>"}) - {"<eps>", "<epsilon>"})
     (output / "symbols.txt").write_text("<epsilon> 0\n" + "".join(f"{word} {index}\n" for index, word in enumerate(symbols, 1)), encoding="utf-8")
-    report = {"proposed_lines": len(corpus), "accepted_lines": len(accepted), "unresolved_unique_words": len(missing), "base_lexicon_rows": len(rows), "reviewed_rows": len(additions), "candidate_phones_merged": False, "full_v3": False}
+    report = {"proposed_lines": len(corpus), "accepted_lines": len(accepted), "unresolved_unique_words": len(missing), "base_lexicon_rows": len(rows), "reviewed_rows": len(additions), "experimental_rows": len(guesses), "experimental_unique_words": len({row[0] for row in guesses}), "candidate_phones_merged": bool(guesses), "full_v3": False}
     (output / "coverage.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report))
 
@@ -57,5 +61,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("kit", "seed", "reviewed", "output"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument('--experimental-additions', type=Path, action='append', default=[])
     a = p.parse_args()
-    prepare(a.kit, a.seed, a.reviewed, a.output)
+    prepare(a.kit, a.seed, a.reviewed, a.output, a.experimental_additions)

@@ -10,13 +10,15 @@ import re
 
 RUSSIAN = re.compile(r"[а-яё]+")
 VOWEL = re.compile("[аеёиоуыэюя]")
+# These are spoken letter/digit sequences, not ordinary one-stress words.
+SPOKEN_ABBREVIATIONS = {"бкб", "т1", "т2", "т3", "т4", "тхд", "цм", "шб"}
 
 def eligible(word):
     return bool(RUSSIAN.fullmatch(word) and VOWEL.search(word))
 
-def valid_phones(phones, inventory):
+def valid_phones(phones, inventory, multiple_stresses=False):
     return bool(phones and set(phones) <= inventory and len(phones) <= 64
-                and sum(p.endswith("1") for p in phones) == 1)
+                and (1 <= sum(p.endswith("1") for p in phones) <= (4 if multiple_stresses else 1)))
 
 def read_lexicon(path):
     words = defaultdict(set)
@@ -49,7 +51,7 @@ def generate(kit, work, manual, output, predict_fn):
     for word in sorted(words | set(custom)):
         if word in custom:
             for p in sorted(custom[word]):
-                if not valid_phones(p, phones):
+                if not valid_phones(p, phones, multiple_stresses=word in SPOKEN_ABBREVIATIONS):
                     raise ValueError(f"manual candidate has incompatible phones: {word} {p}")
                 manual_rows.append((word, p))
         elif word in words and hypotheses[word]:
