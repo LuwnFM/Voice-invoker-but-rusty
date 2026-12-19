@@ -33,6 +33,7 @@ jobs:
         run: |
           python3 model-tools/v3_prepare_graph.py --kit vosk-model-small-ru-0.22-compile --seed v3-seed/extra-ru.txt --reviewed model-tools/legacy-v2/reviewed-stress-additions.dic --output v3-work
           ls -l vosk-model-small-ru-0.22-compile/db
+          find vosk-model-small-ru-0.22-compile/db/g2p -maxdepth 2 -type f -printf '%P %s bytes\n'
           cat v3-work/coverage.json >> "$GITHUB_STEP_SUMMARY"
       - uses: conda-incubator/setup-miniconda@v3
         with:
@@ -66,6 +67,12 @@ jobs:
           export LC_ALL=C
           cd vosk-model-small-ru-0.22-compile
           export PATH="$PWD/utils:$PATH"
+          # OpenFST loads registered lookahead plugins via dlopen.
+          plugin=$(find "$RUNNER_TEMP/kaldi-v3" -name olabel_lookahead-fst.so -print -quit)
+          test -n "$plugin" || { echo "OpenFST lookahead plugin absent"; find "$RUNNER_TEMP/kaldi-v3/lib" -iname "*lookahead*"; exit 1; }
+          export LD_LIBRARY_PATH="$(dirname "$plugin"):$RUNNER_TEMP/kaldi-v3/lib:${LD_LIBRARY_PATH:-}"
+          echo "Lookahead plugin: $plugin"
+          fstconvert --help >/dev/null 2>&1 || true
           mkdir -p v3-data/dict
           cp db/phone/* v3-data/dict/
           cp ../v3-work/lexicon.txt v3-data/dict/lexicon.txt
@@ -74,7 +81,10 @@ jobs:
           for name in Gr.fst HCLr.fst disambig_tid.int; do test -s "exp/tdnn/v3-lgraph/$name"; done
           mkdir -p ../v3-graph-preview
           cp exp/tdnn/v3-lgraph/{Gr.fst,HCLr.fst,disambig_tid.int} ../v3-graph-preview/
-          cp exp/tdnn/v3-lgraph/words.txt ../v3-graph-preview/ 2>/dev/null || true
+          cp v3-data/lang/words.txt ../v3-graph-preview/
+          test -s ../v3-graph-preview/words.txt
+          # Verify original positional phone IDs did not change.
+          python3 -c 'from pathlib import Path; a=dict(x.split() for x in Path("data/lang/phones.txt").read_text().splitlines()); b=dict(x.split() for x in Path("v3-data/lang/phones.txt").read_text().splitlines()); assert all(b.get(k)==v for k,v in a.items() if not k.startswith("#"))'
           sha256sum ../v3-graph-preview/* > ../v3-work/graph-sha256.txt
       - name: Upload diagnostics (even on failed compile)
         if: always()
