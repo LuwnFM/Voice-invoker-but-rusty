@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/v3-graph-candidate.yml'
       - 'model-tools/v3_prepare_graph.py'
+      - 'model-tools/v3_smoke.py'
+      - 'model-tools/legacy-v2/reviewed-stress-additions.dic'
+      - 'assets/dota/**'
 permissions:
   contents: read
 jobs:
@@ -75,7 +78,18 @@ jobs:
           # Preload by absolute filename: upstream recipe may reset LD_LIBRARY_PATH.
           ldd "$plugin" | tee ../v3-work/lookahead-ldd.txt
           ! grep -q 'not found' ../v3-work/lookahead-ldd.txt
-          export LD_PRELOAD="$plugin${LD_PRELOAD:+:$LD_PRELOAD}"
+          ngram_plugin=$(find "$RUNNER_TEMP/kaldi-v3" -name ngram-fst.so -print -quit)
+          if [ -z "$ngram_plugin" ]; then
+            find "$RUNNER_TEMP/kaldi-v3/lib" -iname '*ngram*' | tee ../v3-work/ngram-plugins.txt
+            exit 1
+          fi
+          ldd "$ngram_plugin" | tee ../v3-work/ngram-ldd.txt
+          ! grep -q 'not found' ../v3-work/ngram-ldd.txt
+          export LD_LIBRARY_PATH="$(dirname "$ngram_plugin"):$LD_LIBRARY_PATH"
+          export LD_PRELOAD="$plugin:$ngram_plugin${LD_PRELOAD:+:$LD_PRELOAD}"
+          # Test reading an actual OpenGrm LM with the same fstconvert invoked by the recipe.
+          fstconvert --fst_type=vector ../v3-work/mixed.fst ../v3-work/ngram-smoke-vector.fst
+          fstinfo ../v3-work/ngram-smoke-vector.fst | tee ../v3-work/ngram-smoke.txt
           printf '0 1 1 1\n1\n' | fstcompile > ../v3-work/plugin-smoke.fst
           fstconvert --fst_type=olabel_lookahead ../v3-work/plugin-smoke.fst ../v3-work/plugin-smoke-lookahead.fst
           fstinfo ../v3-work/plugin-smoke-lookahead.fst | tee ../v3-work/lookahead-smoke.txt
@@ -92,6 +106,20 @@ jobs:
           # Verify original positional phone IDs did not change.
           python3 -c 'from pathlib import Path; a=dict(x.split() for x in Path("data/lang/phones.txt").read_text().splitlines()); b=dict(x.split() for x in Path("v3-data/lang/phones.txt").read_text().splitlines()); assert all(b.get(k)==v for k,v in a.items() if not k.startswith("#"))'
           sha256sum ../v3-graph-preview/* > ../v3-work/graph-sha256.txt
+      - name: Package candidate and load in native Vosk
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check 'vosk==0.3.45'
+          mkdir -p v3-model
+          tar -xzf v2.tar.gz -C v3-model
+          model=v3-model/vosk-model-small-ru-0.22
+          for name in Gr.fst HCLr.fst disambig_tid.int words.txt; do
+            cp "v3-graph-preview/$name" "$model/graph/$name"
+          done
+          # Never publish an archive unless acoustic and word tests run against it.
+          python3 model-tools/v3_smoke.py "$model" v3-work/extra-known.txt | tee v3-work/native-smoke.json
+          tar -czf vosk-model-small-ru-dota-v3-preview.tar.gz -C v3-model vosk-model-small-ru-0.22
+          sha256sum vosk-model-small-ru-dota-v3-preview.tar.gz > v3-work/model-sha256.txt
       - name: Upload diagnostics (even on failed compile)
         if: always()
         uses: actions/upload-artifact@v4
@@ -107,9 +135,17 @@ jobs:
             v3-work/graph-sha256.txt
             v3-work/lookahead-ldd.txt
             v3-work/lookahead-smoke.txt
+            v3-work/ngram-plugins.txt
+            v3-work/ngram-ldd.txt
+            v3-work/ngram-smoke.txt
+            v3-work/native-smoke.json
+            v3-work/model-sha256.txt
       - name: Upload initial graph, not a released model
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: v3-known-pronunciation-experimental-graph
-          path: v3-graph-preview/
+          path: |
+            v3-graph-preview/
+            vosk-model-small-ru-dota-v3-preview.tar.gz
+            v3-work/model-sha256.txt
