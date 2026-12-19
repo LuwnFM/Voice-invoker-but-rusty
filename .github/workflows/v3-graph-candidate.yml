@@ -72,7 +72,13 @@ jobs:
           test -n "$plugin" || { echo "OpenFST lookahead plugin absent"; find "$RUNNER_TEMP/kaldi-v3/lib" -iname "*lookahead*"; exit 1; }
           export LD_LIBRARY_PATH="$(dirname "$plugin"):$RUNNER_TEMP/kaldi-v3/lib:${LD_LIBRARY_PATH:-}"
           echo "Lookahead plugin: $plugin"
-          fstconvert --help >/dev/null 2>&1 || true
+          # Preload by absolute filename: upstream recipe may reset LD_LIBRARY_PATH.
+          ldd "$plugin" | tee ../v3-work/lookahead-ldd.txt
+          ! grep -q 'not found' ../v3-work/lookahead-ldd.txt
+          export LD_PRELOAD="$plugin${LD_PRELOAD:+:$LD_PRELOAD}"
+          printf '0 1 1 1\n1\n' | fstcompile > ../v3-work/plugin-smoke.fst
+          fstconvert --fst_type=olabel_lookahead ../v3-work/plugin-smoke.fst ../v3-work/plugin-smoke-lookahead.fst
+          fstinfo ../v3-work/plugin-smoke-lookahead.fst | tee ../v3-work/lookahead-smoke.txt
           mkdir -p v3-data/dict
           cp db/phone/* v3-data/dict/
           cp ../v3-work/lexicon.txt v3-data/dict/lexicon.txt
@@ -99,6 +105,8 @@ jobs:
             v3-work/toolchain-lock.txt
             v3-work/lm-info.txt
             v3-work/graph-sha256.txt
+            v3-work/lookahead-ldd.txt
+            v3-work/lookahead-smoke.txt
       - name: Upload initial graph, not a released model
         if: success()
         uses: actions/upload-artifact@v4
