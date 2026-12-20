@@ -1,0 +1,209 @@
+name: Vosk V3 full model build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal
+      - name: Fetch and verify exact small kit, V2 and hero profile vocabulary
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 --max-time 240 --max-filesize 536870912 -o small-compile.zip 'https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22-compile.zip'
+          echo '1da19d530a42dd72c93f13d07b91a0e843cb5b5f17769b3a80b556b275b04822  small-compile.zip' | sha256sum -c
+          curl -fL --retry 2 --max-time 180 -o v2.tar.gz 'https://github.com/LuwnFM/Voice-invoker/releases/download/v1.1.0-rc.6/vosk-model-small-ru-invoker.tar.gz'
+          echo 'dcba103f27b209415fae50065d420ab59f171bff7da047f60f3801c09de8ba90  v2.tar.gz' | sha256sum -c
+          curl -fL --retry 2 --max-time 120 -o hero-profiles.json 'https://raw.githubusercontent.com/LuwnFM/Voice-invoker/6568aecc908fdaf44db7f2009c2b59c0c3d3277c/hero-profiles.json'
+          curl -fL --retry 2 --max-time 120 -o neutral-profiles.json 'https://raw.githubusercontent.com/LuwnFM/Voice-invoker/6568aecc908fdaf44db7f2009c2b59c0c3d3277c/neutral-profiles.json'
+          python3 model-tools/v3_preflight.py --v2 v2.tar.gz --kit small-compile.zip --candidates model-tools/pronunciation-candidates-ru.dic --output preflight.json
+          python3 -c 'import json; d=json.load(open("preflight.json")); assert d["acoustic_sha256_match"] and all(not x["unknown"] for x in d["base_phone_inventories"])'
+          unzip -q small-compile.zip
+          tar -xOf v2.tar.gz vosk-model-small-ru-0.22/graph/Gr.fst > model-Gr.fst
+          cargo +stable run -p ada --locked -- --prepare-v3 model-Gr.fst v3-seed
+      - name: Extract Russian hero profile phrases and merge the full seed
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          phrases = set()
+          for name in ('hero-profiles.json', 'neutral-profiles.json'):
+              data = json.loads(Path(name).read_text(encoding='utf-8'))
+              if name == 'hero-profiles.json':
+                  for profile in data.values():
+                      for ability in profile.get('abilities', {}).values():
+                          for phrase in ability.get('phrases', []):
+                              if re.search('[а-яё]', phrase, re.I):
+                                  phrases.add(' '.join(phrase.lower().replace('ё', 'е').split()))
+              else:
+                  for ability in data.values():
+                      for phrase in ability.get('phrases', []):
+                          if re.search('[а-яё]', phrase, re.I):
+                              phrases.add(' '.join(phrase.lower().replace('ё', 'е').split()))
+          Path('v3-seed/hero-profiles-ru.txt').write_text('\n'.join(sorted(phrases)) + '\n', encoding='utf-8')
+          lines = set()
+          for path in ('v3-seed/extra-ru.txt', 'v3-seed/hero-profiles-ru.txt'):
+              for line in Path(path).read_text(encoding='utf-8').splitlines():
+                  line = ' '.join(line.split())
+                  if line:
+                      lines.add(line)
+          Path('v3-seed/extra-full-ru.txt').write_text('\n'.join(sorted(lines)) + '\n', encoding='utf-8')
+          print('hero profile phrases:', len(phrases), 'merged lines:', len(lines))
+          PY
+      - name: Prepare known-pronunciation seed and record unresolved words
+        run: |
+          python3 model-tools/v3_prepare_graph.py --kit vosk-model-small-ru-0.22-compile --seed v3-seed/extra-full-ru.txt --reviewed model-tools/legacy-v2/reviewed-stress-additions.dic --output v3-work
+          ls -l vosk-model-small-ru-0.22-compile/db
+          find vosk-model-small-ru-0.22-compile/db/g2p -maxdepth 2 -type f -printf '%P %s bytes\n'
+          cat v3-work/coverage.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Generate full Russian vocabulary
+        run: |
+          set -euo pipefail
+          python3 -m pip download --only-binary=:all: --no-deps phonetisaurus==0.3.0 -d /tmp/g2p-wheel
+          echo '4ad830d748234d778c9e55da731df319f92805120d158825cf8162616bbccc09  /tmp/g2p-wheel/phonetisaurus-0.3.0-py3-none-manylinux1_x86_64.whl' | sha256sum -c
+          python3 -m pip install /tmp/g2p-wheel/phonetisaurus-0.3.0-py3-none-manylinux1_x86_64.whl
+          python3 model-tools/v3_g2p.py --kit vosk-model-small-ru-0.22-compile --work v3-work --manual model-tools/pronunciation-candidates-ru.dic --output v3-g2p
+          python3 model-tools/v3_prepare_graph.py --kit vosk-model-small-ru-0.22-compile --seed v3-seed/extra-full-ru.txt --reviewed model-tools/legacy-v2/reviewed-stress-additions.dic --experimental-additions v3-g2p/g2p-candidates.dic --experimental-additions v3-g2p/manual-candidates.dic --priority model-tools/v3-priority-ru.tsv --full --output v3-work
+          cat v3-g2p/g2p-report.json v3-work/coverage.json >> "$GITHUB_STEP_SUMMARY"
+          # Refuse the full-vocabulary candidate if any corpus word is missing.
+          test ! -s v3-work/unresolved-oov.txt || test -z "$(tr -d '[:space:]' < v3-work/unresolved-oov.txt)"
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniconda-version: latest
+          activate-environment: base
+          auto-activate-base: false
+      - name: Install pinned open source graph toolchain
+        run: |
+          set -euo pipefail
+          source "$CONDA/etc/profile.d/conda.sh"
+          conda create -y -p "$RUNNER_TEMP/kaldi-v3" --override-channels -c conda-forge 'kaldi=5.5.1172=cpu_*' 'openfst=1.8.4' 'ngram=1.3.17' python=3.10
+          echo "$RUNNER_TEMP/kaldi-v3/bin" >> "$GITHUB_PATH"
+          conda list -p "$RUNNER_TEMP/kaldi-v3" --explicit > v3-work/toolchain-lock.txt
+      - name: Compile independent interpolated language model
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          for exe in ngramread ngrammake ngramcount ngrammerge ngramprint farcompilestrings fstcompile arpa2fst; do command -v "$exe"; done
+          gzip -dc vosk-model-small-ru-0.22-compile/db/ru-small-250k.lm.gz > v3-work/base.arpa
+          ngramread --ARPA --symbols=v3-work/symbols.txt v3-work/base.arpa v3-work/base.fst
+          farcompilestrings --fst_type=compact --symbols=v3-work/symbols.txt --keep_symbols v3-work/extra-weighted.txt v3-work/extra.far
+          ngramcount --order=3 v3-work/extra.far v3-work/extra.counts
+          ngrammake --method=witten_bell v3-work/extra.counts v3-work/extra.fst
+          ngrammerge --method=model_merge --alpha=0.95 --beta=0.05 v3-work/base.fst v3-work/extra.fst v3-work/mixed.fst
+          ngraminfo v3-work/mixed.fst | tee v3-work/lm-info.txt
+          ngramprint --ARPA v3-work/mixed.fst v3-work/mixed.arpa
+          gzip -c v3-work/mixed.arpa > v3-work/mixed.arpa.gz
+      - name: Compile lookahead graph from inspected upstream recipe
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          cd vosk-model-small-ru-0.22-compile
+          export PATH="$PWD/utils:$PATH"
+          plugin=$(find "$RUNNER_TEMP/kaldi-v3" -name olabel_lookahead-fst.so -print -quit)
+          test -n "$plugin" || { echo "OpenFST lookahead plugin absent"; find "$RUNNER_TEMP/kaldi-v3/lib" -iname "*lookahead*"; exit 1; }
+          export LD_LIBRARY_PATH="$(dirname "$plugin"):$RUNNER_TEMP/kaldi-v3/lib:${LD_LIBRARY_PATH:-}"
+          echo "Lookahead plugin: $plugin"
+          ldd "$plugin" | tee ../v3-work/lookahead-ldd.txt
+          ! grep -q 'not found' ../v3-work/lookahead-ldd.txt
+          ngram_plugin=$(find "$RUNNER_TEMP/kaldi-v3" -name ngram-fst.so -print -quit)
+          if [ -z "$ngram_plugin" ]; then
+            find "$RUNNER_TEMP/kaldi-v3/lib" -iname '*ngram*' | tee ../v3-work/ngram-plugins.txt
+            exit 1
+          fi
+          ldd "$ngram_plugin" | tee ../v3-work/ngram-ldd.txt
+          ! grep -q 'not found' ../v3-work/ngram-ldd.txt
+          export LD_LIBRARY_PATH="$(dirname "$ngram_plugin"):$LD_LIBRARY_PATH"
+          export LD_PRELOAD="$plugin:$ngram_plugin${LD_PRELOAD:+:$LD_PRELOAD}"
+          fstconvert --fst_type=vector ../v3-work/mixed.fst ../v3-work/ngram-smoke-vector.fst
+          fstinfo ../v3-work/ngram-smoke-vector.fst | tee ../v3-work/ngram-smoke.txt
+          printf '0 1 1 1\n1\n' | fstcompile > ../v3-work/plugin-smoke.fst
+          fstconvert --fst_type=olabel_lookahead ../v3-work/plugin-smoke.fst ../v3-work/plugin-smoke-lookahead.fst
+          fstinfo ../v3-work/plugin-smoke-lookahead.fst | tee ../v3-work/lookahead-smoke.txt
+          mkdir -p v3-data/dict
+          cp db/phone/* v3-data/dict/
+          cp ../v3-work/lexicon.txt v3-data/dict/lexicon.txt
+          bash utils/prepare_lang.sh v3-data/dict '[unk]' v3-data/lang_local v3-data/lang
+          bash utils/mkgraph_lookahead.sh --self-loop-scale 1.0 v3-data/lang exp/tdnn ../v3-work/mixed.arpa.gz exp/tdnn/v3-lgraph
+          for name in Gr.fst HCLr.fst disambig_tid.int; do test -s "exp/tdnn/v3-lgraph/$name"; done
+          mkdir -p ../v3-graph-full
+          cp exp/tdnn/v3-lgraph/{Gr.fst,HCLr.fst,disambig_tid.int} ../v3-graph-full/
+          cp v3-data/lang/words.txt ../v3-graph-full/
+          test -s ../v3-graph-full/words.txt
+          python3 -c 'from pathlib import Path; a=dict(x.split() for x in Path("data/lang/phones.txt").read_text().splitlines()); b=dict(x.split() for x in Path("v3-data/lang/phones.txt").read_text().splitlines()); assert all(b.get(k)==v for k,v in a.items() if not k.startswith("#"))'
+          sha256sum ../v3-graph-full/* > ../v3-work/graph-sha256.txt
+      - name: Verify every hero profile word is in the full V3 vocabulary
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          vocab = {line.split()[0] for line in Path('v3-graph-full/words.txt').read_text(encoding='utf-8').splitlines() if line.strip()}
+          missing = set()
+          for name in ('hero-profiles.json', 'neutral-profiles.json'):
+              data = json.loads(Path(name).read_text(encoding='utf-8'))
+              abilities = [a for p in data.values() for a in p.get('abilities', {}).values()] if name == 'hero-profiles.json' else list(data.values())
+              for ability in abilities:
+                  for phrase in ability.get('phrases', []):
+                      if not re.search('[а-яё]', phrase, re.I):
+                          continue
+                      for word in phrase.lower().replace('ё', 'е').split():
+                          if word not in vocab:
+                              missing.add(word)
+          oov = [w for w in Path('model-tools/hero-profile-v3-oov.txt').read_text(encoding='utf-8').split() if w]
+          missing_oov = [w for w in oov if w not in vocab]
+          if missing or missing_oov:
+              raise SystemExit('Missing hero profile words: ' + ', '.join(sorted(missing | set(missing_oov))))
+          print('All hero profile words are present in the full V3 vocabulary')
+          PY
+      - name: Package full V3 model and load in native Vosk
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check 'vosk==0.3.45'
+          python3 -m pip download --only-binary=:all: --no-deps 'vosk==0.3.45' -d v3-runtime-wheel
+          mkdir -p v3-model
+          tar -xzf v2.tar.gz -C v3-model
+          model=v3-model/vosk-model-small-ru-0.22
+          for name in Gr.fst HCLr.fst disambig_tid.int words.txt; do
+            cp "v3-graph-full/$name" "$model/graph/$name"
+          done
+          python3 model-tools/v3_smoke.py "$model" v3-work/extra-known.txt | tee v3-work/native-smoke.json
+          tar -czf vosk-model-small-ru-dota-v3.tar.gz -C v3-model vosk-model-small-ru-0.22
+          sha256sum vosk-model-small-ru-dota-v3.tar.gz > v3-work/model-sha256.txt
+          cat v3-work/model-sha256.txt
+      - name: Upload diagnostics (even on failed compile)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-full-build-diagnostics
+          path: |
+            preflight.json
+            v3-seed/
+            v3-work/coverage.json
+            v3-work/unresolved-oov.txt
+            v3-work/toolchain-lock.txt
+            v3-work/lm-info.txt
+            v3-work/graph-sha256.txt
+            v3-work/lookahead-ldd.txt
+            v3-work/lookahead-smoke.txt
+            v3-work/ngram-plugins.txt
+            v3-work/ngram-ldd.txt
+            v3-work/ngram-smoke.txt
+            v3-g2p/
+            v3-work/native-smoke.json
+            v3-work/model-sha256.txt
+      - name: Upload full V3 model
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-full-model
+          path: |
+            v3-graph-full/
+            vosk-model-small-ru-dota-v3.tar.gz
+            v3-work/model-sha256.txt

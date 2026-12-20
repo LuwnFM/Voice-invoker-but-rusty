@@ -7,7 +7,7 @@ from pathlib import Path
 def read_rows(path):
     return [line.split() for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
 
-def prepare(kit, seed, reviewed, output, experimental=(), priority=None):
+def prepare(kit, seed, reviewed, output, experimental=(), priority=None, full=False):
     output.mkdir(parents=True, exist_ok=True)
     source = kit / "data/dict/lexicon.txt"
     rows = read_rows(source)
@@ -64,7 +64,7 @@ def prepare(kit, seed, reviewed, output, experimental=(), priority=None):
         raise ValueError("base language model unigram section missing")
     symbols = sorted((set(unigrams) | {word for line in accepted for word in line.split()} | {"<unk>"}) - {"<eps>", "<epsilon>"})
     (output / "symbols.txt").write_text("<epsilon> 0\n" + "".join(f"{word} {index}\n" for index, word in enumerate(symbols, 1)), encoding="utf-8")
-    report = {"proposed_lines": len(corpus), "accepted_lines": len(accepted), "weighted_lines": len(weighted), "priority_weights": weights, "unresolved_unique_words": len(missing), "base_lexicon_rows": len(rows), "reviewed_rows": len(additions), "experimental_rows": len(guesses), "experimental_unique_words": len({row[0] for row in guesses}), "candidate_phones_merged": bool(guesses), "full_v3": False}
+    report = {"proposed_lines": len(corpus), "accepted_lines": len(accepted), "weighted_lines": len(weighted), "priority_weights": weights, "unresolved_unique_words": len(missing), "base_lexicon_rows": len(rows), "reviewed_rows": len(additions), "experimental_rows": len(guesses), "experimental_unique_words": len({row[0] for row in guesses}), "candidate_phones_merged": bool(guesses), "full_v3": bool(full)}
     (output / "coverage.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report))
 
@@ -74,5 +74,6 @@ if __name__ == "__main__":
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument('--experimental-additions', type=Path, action='append', default=[])
     p.add_argument('--priority', type=Path)
+    p.add_argument('--full', action='store_true', help='mark the build as a full V3 release candidate')
     a = p.parse_args()
-    prepare(a.kit, a.seed, a.reviewed, a.output, a.experimental_additions, a.priority)
+    prepare(a.kit, a.seed, a.reviewed, a.output, a.experimental_additions, a.priority, a.full)
