@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: python3 -m unittest discover -s model-tools -p test_v3_preflight.py
       - name: Fetch pinned V2 reference (no execution)
         run: |
@@ -37,7 +37,7 @@ jobs:
           PY
       - name: Reject acoustic mismatch before graph compilation
         run: python3 -c 'import json; d=json.load(open("v3-preflight.json")); assert d["acoustic_sha256_match"], "Wrong acoustic model; do not compile for V2"'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: v3-preflight

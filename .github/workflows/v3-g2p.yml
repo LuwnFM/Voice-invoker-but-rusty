@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: rustup toolchain install stable --profile minimal
       - name: Fetch pinned upstream model package and prior graph
         run: |
@@ -37,7 +37,7 @@ jobs:
           set -euo pipefail
           python3 model-tools/v3_g2p.py --kit vosk-model-small-ru-0.22-compile --work v3-work --manual model-tools/pronunciation-candidates-ru.dic --output v3-g2p
           cat v3-g2p/g2p-report.json >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: v3-russian-g2p-candidates-unreviewed

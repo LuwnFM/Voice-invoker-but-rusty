@@ -14,7 +14,7 @@ jobs:
         os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: rustup toolchain install stable --profile minimal --component clippy
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
@@ -26,7 +26,7 @@ jobs:
           cargo +stable clippy --locked --all-targets -- -D warnings
           cargo +stable test --locked
           cargo +stable build --locked
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: native-lock-${{ runner.os }}
           path: crates/native-probe/Cargo.lock

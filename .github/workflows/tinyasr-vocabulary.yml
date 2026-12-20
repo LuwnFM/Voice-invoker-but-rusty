@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: python -m unittest discover -s model-tools -p test_audit_tinyasr.py
       - name: Fetch pinned model and audit actual Russian output tokens
         shell: bash
@@ -20,7 +20,7 @@ jobs:
           cargo run -p ada --locked -- --export-aliases > aliases.tsv
           python model-tools/audit_tinyasr.py en-ru-uk.tzf.gz aliases.tsv tinyasr-audit.json | tee tinyasr-audit.txt
           cat tinyasr-audit.txt >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: tinyasr-russian-vocabulary
           path: |

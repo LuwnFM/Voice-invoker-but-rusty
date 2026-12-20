@@ -14,7 +14,7 @@ jobs:
         os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: rustup toolchain install stable --profile minimal --component clippy --component rustfmt
       - run: cargo +stable test --workspace --locked
       - run: cargo +stable clippy --workspace --all-targets --locked -- -D warnings
@@ -23,7 +23,7 @@ jobs:
   model-vocabulary:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: rustup toolchain install stable --profile minimal
       - name: Verify unchanged V2 archive and inspect embedded vocabulary
         shell: bash
@@ -39,7 +39,7 @@ jobs:
           cat v3-seed-report.txt >> "$GITHUB_STEP_SUMMARY"
           cat model-vocabulary.txt >> "$GITHUB_STEP_SUMMARY"
           grep "^AUDIT " hero-vocabulary.txt >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: v2-vocabulary-report
           path: |
